@@ -79,14 +79,14 @@ Process discipline for day-to-day development: brainstorming, planning, TDD, deb
 
 | Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| brainstorming | Turns ideas into validated designs through collaborative dialogue before any code | auto | ✅ any | ~3.1k / ~40 | stable | MIT | 2026-07-10 | [obra/superpowers](https://github.com/obra/superpowers) |
+| brainstorming | Turns ideas into validated designs through collaborative dialogue before any code | auto | ✅ any | ~3.5k / ~40 | stable | MIT | 2026-07-10 | [obra/superpowers](https://github.com/obra/superpowers) |
 | karpathy-guidelines | Behavioral guardrails against common LLM coding mistakes: overcomplication, non-surgical edits | auto | ✅ any | ~480 / ~40 | stable | — | 2026-04-20 | [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) |
 | ponytail-lite | Single AGENTS.md that stops agents over-engineering — think like a lazy senior dev. Lite, plugin-free fork of ponytail | always-on | ✅ any | ~540 / ~540 | stable | MIT | 2026-06-28 | [ilindaniel/ponytail-lite](https://github.com/ilindaniel/ponytail-lite) |
 | systematic-debugging | Root-cause-first debugging discipline; forbids guess-and-check fixes | auto | ✅ any | ~1.9k / ~20 | stable | MIT | 2026-07-10 | [obra/superpowers](https://github.com/obra/superpowers) |
 | test-driven-development | Red-green-refactor loop enforcement for every feature and bugfix | auto | ✅ any | ~1.9k / ~20 | stable | MIT | 2026-07-10 | [obra/superpowers](https://github.com/obra/superpowers) |
 | writing-plans | Produces bite-sized, zero-context implementation plans from specs | auto | ✅ any | ~2.1k / ~20 | stable | MIT | 2026-07-10 | [obra/superpowers](https://github.com/obra/superpowers) |
 
-*Token counts approximate, measured as of 2026-11.*
+*Token counts approximate, measured as of 2026-12.*
 
 ## 🧪 Testing
 
@@ -106,9 +106,9 @@ Visual design quality, UI component work, and frontend best practices.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | frontend-design | Produces distinctive, production-grade frontend interfaces instead of generic AI styling | auto | ✅ any | ~2k / ~40 | stable | Apache-2.0 | 2026-09-03 | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
 | react-best-practices | React and Next.js performance patterns from the Vercel team | auto | ✅ any | ~1.2k / ~60 | stable | MIT | 2026-04-14 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices) |
-| web-design-guidelines | Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against best practices" | auto | ✅ any | ~230 / ~40 | stable | — | 2026-01-16 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) |
+| web-design-guidelines | Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against best practices" | auto | ✅ any | ~330 / ~40 | stable | — | 2026-11-09 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) |
 
-*Token counts approximate, measured as of 2026-10.*
+*Token counts approximate, measured as of 2026-12.*
 
 ## 🌐 Web Development
 
@@ -187,12 +187,12 @@ Creating and editing office documents: PDF, Word, PowerPoint, Excel.
 
 | Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| docx | Creates and edits Word documents with tracked changes | auto | CC | ~1.3k / ~160 | stable | Source-available† | 2026-07-17 | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/docx) |
-| pdf | Generates and manipulates PDFs: forms, merging, extraction | auto | CC | ~1.3k / ~90 | stable | Source-available† | 2026-02-06 | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/pdf) |
-| pptx | Creates and edits PowerPoint presentations | auto | CC | ~4.1k / ~160 | stable | Source-available† | 2026-07-17 | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/pptx) |
-| xlsx | Creates and edits Excel spreadsheets with formulas | auto | CC | ~1.7k / ~200 | stable | Source-available† | 2026-07-17 | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/xlsx) |
+| docx | Creates and edits Word documents with tracked changes | auto | CC | ~1.4k / ~160 | stable | Source-available† | 2026-11-16 | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/docx) |
+| pdf | Generates and manipulates PDFs: forms, merging, extraction | auto | CC | ~1.3k / ~90 | stable | Source-available† | 2026-11-14 | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/pdf) |
+| pptx | Creates and edits PowerPoint presentations | auto | CC | ~5.6k / ~160 | stable | Source-available† | 2026-11-16 | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/pptx) |
+| xlsx | Creates and edits Excel spreadsheets with formulas | auto | CC | ~1.9k / ~200 | stable | Source-available† | 2026-11-16 | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/xlsx) |
 
-*Token counts approximate, measured as of 2026-09.*
+*Token counts approximate, measured as of 2026-12.*
 
 †**Source-available, not open source:** code is visible on GitHub but licensed for use within Claude products only — not free to port to other agents or redistribute. "On GitHub" ≠ "free to use anywhere"; check the license before reuse.
 
