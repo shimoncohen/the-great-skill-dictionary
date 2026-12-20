@@ -1,0 +1,22 @@
+{
+  "name": "xlsx",
+  "description": "Creates and edits Excel spreadsheets with formulas",
+  "category": "📄 Documents",
+  "trigger": "auto",
+  "agents": [
+    "CC"
+  ],
+  "maturity": "stable",
+  "license": "Source-available†",
+  "last_edit": "2026-11-16",
+  "cost": {
+    "invoke": 1900,
+    "always_on": 200,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "anthropics/skills",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/xlsx"
+  },
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md"
+}

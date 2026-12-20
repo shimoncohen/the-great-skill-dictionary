@@ -1,0 +1,22 @@
+{
+  "name": "test-driven-development",
+  "description": "Red-green-refactor loop enforcement for every feature and bugfix",
+  "category": "🛠️ Engineering Workflow",
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-07-10",
+  "cost": {
+    "invoke": 1900,
+    "always_on": 20,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "obra/superpowers",
+    "url": "https://github.com/obra/superpowers"
+  },
+  "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/test-driven-development/SKILL.md"
+}

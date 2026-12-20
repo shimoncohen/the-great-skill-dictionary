@@ -1,0 +1,23 @@
+{
+  "name": "semgrep",
+  "description": "Authors and refines Semgrep static-analysis rules",
+  "category": "🔒 Security",
+  "trigger": "auto",
+  "agents": [
+    "CC",
+    "CX"
+  ],
+  "maturity": "stable",
+  "license": "CC-BY-SA-4.0",
+  "last_edit": "2026-10-23",
+  "cost": {
+    "invoke": 2800,
+    "always_on": 140,
+    "measured": "2026-09"
+  },
+  "repo": {
+    "label": "trailofbits/skills",
+    "url": "https://github.com/trailofbits/skills/tree/main/plugins/static-analysis/skills/semgrep"
+  },
+  "source": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/static-analysis/skills/semgrep/SKILL.md"
+}

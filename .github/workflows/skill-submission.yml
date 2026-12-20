@@ -167,7 +167,7 @@ jobs:
             Closes #${{ env.ISSUE }}
           add-paths: |
             README.md
-            .github/skill-sources.json
+            skills/
 
       # Trust gate: `automerge` is computed by dictionary.py (collection and
       # plugin submissions only) — stars come from the GitHub API, and the

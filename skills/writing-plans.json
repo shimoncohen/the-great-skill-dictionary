@@ -1,0 +1,22 @@
+{
+  "name": "writing-plans",
+  "description": "Produces bite-sized, zero-context implementation plans from specs",
+  "category": "🛠️ Engineering Workflow",
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-07-10",
+  "cost": {
+    "invoke": 2100,
+    "always_on": 20,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "obra/superpowers",
+    "url": "https://github.com/obra/superpowers"
+  },
+  "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-plans/SKILL.md"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "differential-review",
+  "description": "Security-focused review of diffs: hunts vulnerabilities introduced by a change",
+  "category": "🔒 Security",
+  "trigger": "auto",
+  "agents": [
+    "CC",
+    "CX"
+  ],
+  "maturity": "stable",
+  "license": "CC-BY-SA-4.0",
+  "last_edit": "2026-09-16",
+  "cost": {
+    "invoke": 1400,
+    "always_on": 100,
+    "measured": "2026-09"
+  },
+  "repo": {
+    "label": "trailofbits/skills",
+    "url": "https://github.com/trailofbits/skills/tree/main/plugins/differential-review/skills/differential-review"
+  },
+  "source": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/differential-review/skills/differential-review/SKILL.md"
+}

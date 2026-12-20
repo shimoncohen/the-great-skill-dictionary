@@ -1,10 +1,12 @@
-"""Skill dictionary automation: infer row fields from a SKILL.md and update README.md.
+"""Skill dictionary automation: skill files under skills/, rendered into README.md.
 
 Stdlib only. Commands:
   add  --kind KIND --issue-body FILE --date YYYY-MM  (reads GitHub issue-form body;
                                                       KIND: skill|collection|plugin)
-  remeasure       --date YYYY-MM                     (refresh costs from skill-sources.json
-                                                      and Last edit dates for skill rows)
+  remeasure       --date YYYY-MM                     (refresh token costs and Last edit
+                                                      dates in the skill files)
+  generate        [--check]                          (render README tables from skill files;
+                                                      --check fails if README is out of date)
   check                                              (README links, local targets, category TOC)
 """
 import argparse
@@ -16,27 +18,14 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 
+from catalog import (
+    CATEGORIES, clean_cell, cost_cell, load_skills, parse_agents, render_readme, save_skill, skill_path,
+    validate_fields,
+)
+
 # --- Constants ---------------------------------------------------------------
 
 README = "README.md"
-SOURCES = ".github/skill-sources.json"
-FOOTNOTE_RE = re.compile(r"\*Token counts approximate, measured as of \d{4}-\d{2}\.\*")
-PLACEHOLDER = "No skills cataloged yet — [contribute](#contributing)!"
-TABLE_HEADER = (
-    "| Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo |\n"
-    "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"
-)
-
-CATEGORIES = {
-    "🪙 Token Reduction", "🛠️ Engineering Workflow", "🧪 Testing",
-    "🎨 Design & Frontend", "🌐 Web Development", "📚 Documentation",
-    "🔒 Security", "🔌 API & Integration", "🧠 Memory & Knowledge",
-    "⚙️ Automation & Scheduling", "🧩 Meta", "🔍 Research",
-    "📄 Documents", "💼 Business & Productivity",
-}
-AGENT_CODES = {"✅ any", "CC", "CX", "GM", "CP"}
-MATURITIES = {"stable", "beta", "experimental", "archived"}
-TRIGGERS = {"auto", "manual", "always-on"}
 
 # Collections & registries tables (h3 sections under 📦), hand-shaped:
 # Collections:         | Repo | Description | Stars | License | Last edit | Link |
@@ -56,11 +45,6 @@ AUTO_MERGE_STARS = 1000
 _BLOCK_SCALAR_INDICATORS = {">", ">-", ">+", "|", "|-", "|+", ""}
 
 # --- Text and issue-body parsing ----------------------------------------------
-
-
-def clean_cell(s):
-    """Make untrusted text safe inside a markdown table cell."""
-    return re.sub(r"\s+", " ", s).replace("|", "\\|").strip()
 
 
 def parse_frontmatter(text):
@@ -99,46 +83,11 @@ def parse_issue_body(body):
     return fields
 
 
-def agents_cell(raw):
-    agents = [a.strip() for a in raw.split(",") if a.strip()]
-    if "✅ any" in agents:
-        return "✅ any"
-    return " · ".join(agents)
-
-
-def validate_fields(category, agents_raw, maturity, trigger):
-    """Validate enum fields; raise ValueError on any mismatch."""
-    if category not in CATEGORIES:
-        raise ValueError(f"unknown category: {category}")
-    for agent in [a.strip() for a in agents_raw.split(",") if a.strip()]:
-        if agent not in AGENT_CODES:
-            raise ValueError(f"unknown agent code: {agent}")
-    if maturity not in MATURITIES:
-        raise ValueError(f"unknown maturity: {maturity}")
-    if trigger not in TRIGGERS:
-        raise ValueError(f"unknown trigger: {trigger}")
-
-
 # --- Token estimation ----------------------------------------------------------
 
 
 def estimate_tokens(text):
     return round(len(text.split()) * 1.3)
-
-
-def format_tokens(n):
-    if n < 100:
-        return f"~{max(10, round(n, -1))}"
-    if n < 1000:
-        return f"~{round(n, -1)}"
-    if n < 10000:
-        k = round(n / 1000, 1)
-        return f"~{int(k)}k" if k == int(k) else f"~{k}k"
-    return f"~{round(n / 1000)}k"
-
-
-def cost_cell(invoke, always_on):
-    return f"{format_tokens(invoke)} / {format_tokens(always_on)}"
 
 
 # --- URL validation -------------------------------------------------------------
@@ -338,18 +287,6 @@ def last_edit_badge(owner_repo):
     )
 
 
-def build_row(name, description, trigger, agents, cost, maturity, license_id, last_edit, repo_name, repo_url):
-    if not repo_url.startswith("https://github.com/"):
-        raise ValueError(f"repo URL must start with https://github.com/: {repo_url}")
-    return (
-        f"| {clean_cell(name)} | {clean_cell(description)} | {clean_cell(trigger)} "
-        f"| {clean_cell(agents)} | {cost} "
-        f"| {clean_cell(maturity)} | {clean_cell(license_id)} "
-        f"| {clean_cell(last_edit)} "
-        f"| [{clean_cell(repo_name)}]({repo_url}) |"
-    )
-
-
 def build_collection_row(owner_repo, description, license_id):
     return (
         f"| {clean_cell(owner_repo)} | {clean_cell(description)} "
@@ -368,17 +305,6 @@ def build_registry_row(name, type_, owner_repo):
     )
 
 
-def _split_section(text, category):
-    """Return (before, section, after) for the '## <category>' section."""
-    heading = f"## {category}"
-    idx = text.find(heading + "\n")
-    if idx == -1:
-        raise ValueError(f"category not found in README: {category}")
-    end = text.find("\n## ", idx + len(heading))
-    end = len(text) if end == -1 else end + 1  # keep trailing newline in section
-    return text[:idx], text[idx:end], text[end:]
-
-
 def _insert_sorted_row(lines, rows, name, row, kind):
     """Insert row at its alphabetical position (by first cell) among the table
     rows at indexes `rows`; reject a case-insensitive duplicate. Mutates lines."""
@@ -391,31 +317,6 @@ def _insert_sorted_row(lines, rows, name, row, kind):
             pos = i
             break
     lines.insert(pos, row)
-
-
-def insert_row(text, category, row, name, date):
-    # Global duplicate check across the entire README text
-    if any(l.startswith(f"| {name} |") for l in text.splitlines()):
-        raise ValueError(f"skill already listed: {name}")
-    before, section, after = _split_section(text, category)
-    footnote = f"*Token counts approximate, measured as of {date}.*"
-    if PLACEHOLDER in section:
-        section = section.replace(
-            PLACEHOLDER, f"{TABLE_HEADER}\n{row}\n\n{footnote}"
-        )
-    else:
-        # split("\n") (not splitlines) so join round-trips blank lines exactly
-        lines = section.split("\n")
-        rows = [i for i, l in enumerate(lines)
-                if l.startswith("| ") and not l.startswith("| Skill") and not l.startswith("| ---")]
-        if not rows:
-            raise ValueError(f"no table found in category: {category}")
-        _insert_sorted_row(lines, rows, name, row, "skill")
-        # Leave the existing footnote date alone: it records when costs were
-        # measured, and only `remeasure` refreshes costs. Also keeps
-        # concurrent submission PRs from all rewriting the same line.
-        section = "\n".join(lines)
-    return before + section + after
 
 
 def insert_collection_row(text, table, row, name):
@@ -445,78 +346,71 @@ def insert_collection_row(text, table, row, name):
     return text[:idx] + "\n".join(lines) + text[end:]
 
 
-def replace_cost_cell(row, new_cost):
-    cells = row.split("|")
-    cells[5] = f" {new_cost} "
-    return "|".join(cells)
+_TREE_URL_RE = re.compile(r"\Ahttps://github\.com/([A-Za-z0-9-]+/[A-Za-z0-9._-]+)/tree/(\S+)\Z")
 
 
-def replace_last_edit_cell(row, new_date):
-    """Last edit is always the second-to-last column. Indexing from the right
-    is immune to escaped pipes in description cells."""
-    cells = row.split("|")
-    cells[-3] = f" {new_date} "
-    return "|".join(cells)
+def measure(skill_md):
+    """(on-invoke, always-on) token estimates for a SKILL.md."""
+    fm = parse_frontmatter(skill_md)
+    return estimate_tokens(skill_md), estimate_tokens(fm["name"] + " " + fm["description"])
 
 
-# Final-cell GitHub tree link of a skill row: [label](https://github.com/o/r/tree/ref/path)
-_ROW_TREE_LINK_RE = re.compile(
-    r"\]\(https://github\.com/([A-Za-z0-9-]+/[A-Za-z0-9._-]+)/tree/([^)\s]+)\)"
-)
-
-
-def refresh_last_edits(text, fetcher=None):
-    """Refresh the Last edit cell of every skill row, using the row's own
-    GitHub tree link: the date of the newest commit touching that directory.
-    Collection/registry rows carry a self-updating last-commit badge and need
-    no refresh. Rows without a tree link, or whose lookup fails, are left
-    unchanged (URLError/ValueError/KeyError/TypeError cover API and response-
-    shape failures; anything else is a bug and should crash the run)."""
+def remeasure_skills(skills, date, fetcher=None):
+    """Refresh the token costs of skills that have a source URL. A cost whose
+    rendered cell changes gets `date` as its measured month; a skill whose
+    fetch or frontmatter fails keeps its old cost."""
     fetcher = fetcher or fetch
-    lines = text.split("\n")
-    in_table = False
-    for i, line in enumerate(lines):
-        if not line.startswith("|"):
-            in_table = False
+    for skill in skills:
+        if not skill["source"]:
             continue
-        if "| Last edit |" in line:
-            in_table = True
+        try:
+            skill_md = fetcher(skill["source"])
+        except Exception:
+            skill_md = None
+        if not skill_md:
+            print(f"skip (fetch failed): {skill['name']}", file=sys.stderr)
             continue
-        if not in_table or line.startswith("| ---"):
+        try:
+            invoke, always_on = measure(skill_md)
+        except ValueError:
+            print(f"skip (bad frontmatter): {skill['name']}", file=sys.stderr)
             continue
-        m = _ROW_TREE_LINK_RE.search(line.split("|")[-2])
+        cost = skill["cost"]
+        if cost_cell(invoke, always_on) != cost_cell(cost["invoke"], cost["always_on"]):
+            skill["cost"] = {"invoke": invoke, "always_on": always_on, "measured": date}
+            print(f"remeasured: {skill['name']} -> {cost_cell(invoke, always_on)}")
+
+
+def refresh_last_edits(skills, fetcher=None):
+    """Set each skill's last_edit to the date of the newest commit touching its
+    GitHub tree link. Skills linking a bare repo, or whose lookup fails, are
+    left unchanged (URLError/ValueError/KeyError/TypeError cover API and
+    response-shape failures; anything else is a bug and should crash the run)."""
+    fetcher = fetcher or fetch
+    for skill in skills:
+        m = _TREE_URL_RE.match(skill["repo"]["url"])
         if not m:
             continue
         owner_repo, tree = m.group(1), m.group(2)
         ref, _, path = tree.partition("/")
         try:
-            date = last_edit_from_commits(owner_repo, ref, path, fetcher=fetcher)
+            skill["last_edit"] = last_edit_from_commits(owner_repo, ref, path, fetcher=fetcher)
         except (urllib.error.URLError, ValueError, KeyError, TypeError) as e:
             print(f"skip (last-edit lookup failed): {owner_repo}: {e}", file=sys.stderr)
-            continue
-        lines[i] = replace_last_edit_cell(line, date)
-    return "\n".join(lines)
 
 
-# --- Sources registry (skill-sources.json) -----------------------------------------
-
-
-def update_sources(registry, name, raw_url, category):
-    registry[name] = {"url": raw_url, "category": category}
-
-
-def _load_sources():
-    if os.path.exists(SOURCES):
-        with open(SOURCES) as f:
-            return json.load(f)
-    return {}
-
-
-def _save_sources(registry):
-    os.makedirs(os.path.dirname(SOURCES), exist_ok=True)
-    with open(SOURCES, "w") as f:
-        json.dump(registry, f, indent=2, ensure_ascii=False, sort_keys=True)
-        f.write("\n")
+def write_readme(check=False):
+    """Render the README skill tables from skills/. Returns True when the
+    README was stale; with `check` it is left unwritten."""
+    with open(README) as f:
+        text = f.read()
+    new_text = render_readme(text, load_skills())
+    if new_text == text:
+        return False
+    if not check:
+        with open(README, "w") as f:
+            f.write(new_text)
+    return True
 
 
 # --- Commands -----------------------------------------------------------------------
@@ -536,20 +430,25 @@ def cmd_add(issue_body_file, date):
     ensure_repo_exists(owner_repo)
     skill_md = fetch(raw_url)
     fm = parse_frontmatter(skill_md)
-    name = clean_cell(fm["name"])  # normalize once; row, dup check, and registry all use the same form
-    cost = cost_cell(estimate_tokens(skill_md), estimate_tokens(fm["name"] + " " + fm["description"]))
-    last_edit = last_edit_from_commits(owner_repo, segments[0], "/".join(segments[1:-1]))
-    row = build_row(
-        name, fm["description"].rstrip("."), trigger,
-        agents_cell(fields["Agents tested"]), cost, fields["Maturity"],
-        detect_license(owner_repo), last_edit, owner_repo, dir_url,
-    )
-    text = open(README).read()
-    new_text = insert_row(text, category, row, name, date)
-    open(README, "w").write(new_text)
-    registry = _load_sources()
-    update_sources(registry, name, raw_url, category)
-    _save_sources(registry)
+    name = fm["name"].strip()
+    if os.path.exists(skill_path(name)):  # skill_path rejects unsafe names first
+        raise ValueError(f"skill already listed: {name}")
+    invoke, always_on = measure(skill_md)
+    skill = {
+        "name": name,
+        "description": " ".join(fm["description"].split()).rstrip("."),
+        "category": category,
+        "trigger": trigger,
+        "agents": parse_agents(fields["Agents tested"]),
+        "maturity": fields["Maturity"],
+        "license": detect_license(owner_repo),
+        "last_edit": last_edit_from_commits(owner_repo, segments[0], "/".join(segments[1:-1])),
+        "cost": {"invoke": invoke, "always_on": always_on, "measured": date},
+        "repo": {"label": owner_repo, "url": dir_url},
+        "source": raw_url,
+    }
+    save_skill(skill)
+    write_readme()
     _write_github_output(name=name, url=dir_url)
     print(f"added: {name} -> {category}")
 
@@ -610,52 +509,6 @@ def cmd_add_plugin(issue_body_file):
     print(f"added: {owner_repo} -> Plugin marketplaces (stars={stars}, automerge={automerge})")
 
 
-def remeasure_text(text, registry, date, fetcher=None):
-    fetcher = fetcher or fetch
-    for name, meta in sorted(registry.items()):
-        skill_md = None
-        try:
-            skill_md = fetcher(meta["url"])
-        except Exception:
-            pass
-        if not skill_md:
-            print(f"skip (fetch failed): {name}", file=sys.stderr)
-            continue
-        try:
-            fm = parse_frontmatter(skill_md)
-        except ValueError:
-            print(f"skip (bad frontmatter): {name}", file=sys.stderr)
-            continue
-        cost = cost_cell(estimate_tokens(skill_md), estimate_tokens(fm["name"] + " " + fm["description"]))
-        changed = False
-        lines = text.splitlines(True)
-        for i, line in enumerate(lines):
-            if line.startswith(f"| {name} |"):
-                new_line = replace_cost_cell(line.rstrip("\n"), cost) + "\n"
-                if new_line != line:
-                    lines[i] = new_line
-                    changed = True
-        if changed:
-            text = "".join(lines)
-            try:
-                before, section, after = _split_section(text, meta["category"])
-                footnote = f"*Token counts approximate, measured as of {date}.*"
-                text = before + FOOTNOTE_RE.sub(footnote, section) + after
-            except ValueError:
-                print(f"skip (footnote update, category not found): {name}", file=sys.stderr)
-            print(f"remeasured: {name} -> {cost}")
-    return text
-
-
-def cmd_remeasure(date):
-    registry = _load_sources()
-    text = open(README).read()
-    new_text = remeasure_text(text, registry, date) if registry else text
-    new_text = refresh_last_edits(new_text)
-    if new_text != text:
-        open(README, "w").write(new_text)
-
-
 def readme_urls(text):
     """All https URLs used as markdown link or image targets."""
     return sorted(set(re.findall(r"\]\((https://[^)\s]+)\)", text)))
@@ -713,6 +566,24 @@ def _url_ok(url):
             return True
 
 
+def cmd_remeasure(date):
+    skills = load_skills()
+    remeasure_skills(skills, date)
+    refresh_last_edits(skills)
+    for skill in skills:
+        save_skill(skill)
+    write_readme()
+
+
+def cmd_generate(check):
+    if not write_readme(check):
+        print("README tables match the skill files")
+    elif check:
+        raise SystemExit("README.md is out of date with skills/: run `python3 scripts/dictionary.py generate`")
+    else:
+        print("README tables regenerated")
+
+
 def cmd_check():
     text = open(README).read()
     problems = check_readme_text(text, _url_ok, os.path.exists)
@@ -736,8 +607,11 @@ def main(argv):
     # and plugin rows ignore it (they have no as-of date column).
     p_add.add_argument("--date", required=True, help="as-of date, YYYY-MM")
 
-    p_rem = sub.add_parser("remeasure", help="refresh token costs from skill-sources.json")
+    p_rem = sub.add_parser("remeasure", help="refresh token costs and last-edit dates in skills/")
     p_rem.add_argument("--date", required=True, help="as-of date, YYYY-MM")
+
+    p_gen = sub.add_parser("generate", help="render README skill tables from skills/")
+    p_gen.add_argument("--check", action="store_true", help="fail instead of writing when README is stale")
 
     sub.add_parser("check", help="verify README links, local targets, and category TOC")
 
@@ -751,6 +625,8 @@ def main(argv):
             cmd_add(args.issue_body, args.date)
     elif args.command == "check":
         cmd_check()
+    elif args.command == "generate":
+        cmd_generate(args.check)
     else:
         cmd_remeasure(args.date)
 

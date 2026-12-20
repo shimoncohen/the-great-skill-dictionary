@@ -1,0 +1,22 @@
+{
+  "name": "web-design-guidelines",
+  "description": "Review UI code for Web Interface Guidelines compliance. Use when asked to \"review my UI\", \"check accessibility\", \"audit design\", \"review UX\", or \"check my site against best practices\"",
+  "category": "🎨 Design & Frontend",
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "—",
+  "last_edit": "2026-11-09",
+  "cost": {
+    "invoke": 330,
+    "always_on": 40,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "vercel-labs/agent-skills",
+    "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines"
+  },
+  "source": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/web-design-guidelines/SKILL.md"
+}

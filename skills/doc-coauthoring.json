@@ -1,0 +1,22 @@
+{
+  "name": "doc-coauthoring",
+  "description": "Structured doc co-writing workflow: context gathering, drafting, reader-testing",
+  "category": "📚 Documentation",
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "Apache-2.0",
+  "last_edit": "2025-12-04",
+  "cost": {
+    "invoke": 3200,
+    "always_on": 80,
+    "measured": "2026-07"
+  },
+  "repo": {
+    "label": "anthropics/skills",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring"
+  },
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/doc-coauthoring/SKILL.md"
+}

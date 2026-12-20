@@ -1,0 +1,22 @@
+{
+  "name": "karpathy-guidelines",
+  "description": "Behavioral guardrails against common LLM coding mistakes: overcomplication, non-surgical edits",
+  "category": "🛠️ Engineering Workflow",
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "—",
+  "last_edit": "2026-04-20",
+  "cost": {
+    "invoke": 480,
+    "always_on": 40,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "andrej-karpathy-skills",
+    "url": "https://github.com/forrestchang/andrej-karpathy-skills"
+  },
+  "source": "https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/skills/karpathy-guidelines/SKILL.md"
+}

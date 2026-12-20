@@ -1,0 +1,22 @@
+{
+  "name": "skill-creator",
+  "description": "Guides creating, structuring, and packaging new skills",
+  "category": "🧩 Meta",
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "Apache-2.0",
+  "last_edit": "2026-04-20",
+  "cost": {
+    "invoke": 6800,
+    "always_on": 60,
+    "measured": "2026-11"
+  },
+  "repo": {
+    "label": "anthropics/skills",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator"
+  },
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md"
+}

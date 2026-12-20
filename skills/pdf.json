@@ -1,0 +1,22 @@
+{
+  "name": "pdf",
+  "description": "Generates and manipulates PDFs: forms, merging, extraction",
+  "category": "📄 Documents",
+  "trigger": "auto",
+  "agents": [
+    "CC"
+  ],
+  "maturity": "stable",
+  "license": "Source-available†",
+  "last_edit": "2026-11-14",
+  "cost": {
+    "invoke": 1300,
+    "always_on": 90,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "anthropics/skills",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/pdf"
+  },
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md"
+}

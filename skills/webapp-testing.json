@@ -1,0 +1,22 @@
+{
+  "name": "webapp-testing",
+  "description": "Drives and tests local web apps with Playwright",
+  "category": "🧪 Testing",
+  "trigger": "auto",
+  "agents": [
+    "CC"
+  ],
+  "maturity": "stable",
+  "license": "Apache-2.0",
+  "last_edit": "2026-04-20",
+  "cost": {
+    "invoke": 650,
+    "always_on": 30,
+    "measured": "2026-07"
+  },
+  "repo": {
+    "label": "anthropics/skills",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing"
+  },
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md"
+}

@@ -1,29 +1,49 @@
 # Contributing
 
-Add a skill by opening a pull request that inserts one row into the right category table in [README.md](README.md).
+Preferred: open a [Skill submission issue](../../issues/new?template=skill-submission.yml). Automation reads the `SKILL.md`, fills in every field and opens a PR.
 
-## Row template
+For a manual PR, add one file, `skills/<skill-name>.json`, then regenerate the README tables. Don't edit the skill tables in [README.md](README.md) by hand: CI fails when they don't match `skills/`.
 
-```markdown
-| skill-name | One-line description of what it does | auto | ✅ any | ~2k / ~100 | stable | MIT | [repo-name](https://github.com/owner/repo) |
+```sh
+python3 scripts/dictionary.py generate          # rewrite the README tables from skills/
+python3 scripts/dictionary.py generate --check  # what CI runs
+```
+
+## Skill file template
+
+```json
+{
+  "name": "skill-name",
+  "description": "One-line description of what it does",
+  "category": "🧪 Testing",
+  "trigger": "auto",
+  "agents": ["✅ any"],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-12-01",
+  "cost": {"invoke": 2000, "always_on": 100, "measured": "2026-12"},
+  "repo": {"label": "owner/repo", "url": "https://github.com/owner/repo/tree/main/skills/skill-name"},
+  "source": "https://raw.githubusercontent.com/owner/repo/main/skills/skill-name/SKILL.md"
+}
 ```
 
 ## Rules
 
-1. **One row per skill**, in the single best-fit category.
-2. **Alphabetical placement** by skill name within the table.
-3. **Columns, in order:** Skill · Description · Trigger · Agents · Cost ~(invoke / always-on) · Maturity · License · Last edit · Repo.
+1. **One file per skill**, named after the skill, in the single best-fit category. The README sorts rows by name.
+2. **Name:** the `name` from the skill's `SKILL.md` frontmatter: lowercase letters, digits and single hyphens, at most 64 characters (the [Agent Skills](https://agentskills.io/specification) rule).
+3. **Category:** one of the README's category headings, emoji included.
 4. **Trigger:** `manual` (user runs a slash command) / `auto` (model activates it when relevant) / `always-on` (hook or system-level, active every turn).
-5. **Agents:** `✅ any` if the skill is plain portable markdown; otherwise list tested/restricted agents with legend codes separated by `·` (e.g. `CC · CX`).
-6. **Cost:** approximate token counts, `~` prefix mandatory, format `~<invoke> / ~<always-on>`.
-   - Always-on ≈ tokens of the skill's frontmatter name + description (what sits in context every turn).
-   - On-invoke ≈ tokens of the full `SKILL.md` body.
-   - Rough measure: `words × 1.3`. Example: `wc -w SKILL.md` → 1500 words ≈ `~2k`.
+5. **Agents:** `["✅ any"]` if the skill is plain portable markdown; otherwise the tested or restricted agents as legend codes (e.g. `["CC", "CX"]`).
+6. **Cost:** approximate token counts as integers; the README rounds them.
+   - `always_on` ≈ tokens of the skill's frontmatter name + description (what sits in context every turn).
+   - `invoke` ≈ tokens of the full `SKILL.md`.
+   - Rough measure: `words × 1.3`. Example: `wc -w SKILL.md` → 1500 words ≈ `1950`.
+   - `measured` is the month you measured, `YYYY-MM`. A category's "measured as of" footnote shows its newest month.
 7. **Maturity:** `stable` / `beta` / `experimental` / `archived` — your honest judgment from repo activity and docs.
-8. **License:** SPDX short form (`MIT`, `Apache-2.0`, …). Use `—` if unknown. If the code is public but not freely licensed, use `Source-available†` and make sure the category's footnote explains it.
-   **Last edit:** `YYYY-MM-DD` of the newest upstream commit touching the skill's directory. Use `—` if unknown — the monthly sweep fills and refreshes it automatically for GitHub-hosted skills. Submit skill URLs from the default branch or a tag; branch names containing `/` can't be resolved and show `—`. (Collections/registries use a dynamic badge instead — see below.)
-9. **As-of date:** when you add or re-measure costs in a table, update its `*Token counts approximate, measured as of YYYY-MM.*` footnote.
-10. **Empty categories:** when adding the first skill to an empty category, replace the placeholder line with the standard table header plus your row and the as-of footnote.
+8. **License:** SPDX short form (`MIT`, `Apache-2.0`, …). Use `—` if unknown. If the code is public but not freely licensed, use `Source-available†` and add a note under the category's table explaining it.
+9. **Last edit:** `YYYY-MM-DD` of the newest upstream commit touching the skill's directory. Use `—` if unknown — the monthly sweep fills and refreshes it for skills whose `repo.url` is a GitHub tree link. Submit skill URLs from the default branch or a tag; branch names containing `/` can't be resolved and show `—`.
+10. **Repo:** `url` must start with `https://github.com/`; link the skill's directory (a tree link) when it has one. `label` is the link text.
+11. **Source:** the raw `SKILL.md` URL the monthly sweep re-measures costs from, or `null` when there is none.
 
 ## Collections, registries & plugin rows
 

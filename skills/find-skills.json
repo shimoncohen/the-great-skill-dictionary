@@ -1,0 +1,22 @@
+{
+  "name": "find-skills",
+  "description": "Discovers and installs skills from the open ecosystem when you ask \"how do I X\"",
+  "category": "🧩 Meta",
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-07-10",
+  "cost": {
+    "invoke": 1100,
+    "always_on": 70,
+    "measured": "2026-11"
+  },
+  "repo": {
+    "label": "vercel-labs/skills",
+    "url": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills"
+  },
+  "source": "https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md"
+}
