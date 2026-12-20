@@ -1,0 +1,27 @@
+{
+  "name": "swiftui-pro",
+  "description": "Reviews SwiftUI code for modern APIs, maintainability, and performance",
+  "category": "📱 Mobile",
+  "tags": [
+    "ios",
+    "swiftui",
+    "code-review"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "beta",
+  "license": "MIT",
+  "last_edit": "2026-10-26",
+  "cost": {
+    "invoke": 1052,
+    "always_on": 29,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "twostraws/SwiftUI-Agent-Skill",
+    "url": "https://github.com/twostraws/SwiftUI-Agent-Skill/tree/main/swiftui-pro"
+  },
+  "source": "https://raw.githubusercontent.com/twostraws/SwiftUI-Agent-Skill/main/swiftui-pro/SKILL.md"
+}

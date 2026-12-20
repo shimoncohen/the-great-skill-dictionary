@@ -2,6 +2,11 @@
   "name": "docx",
   "description": "Creates and edits Word documents with tracked changes",
   "category": "📄 Documents",
+  "tags": [
+    "office-files",
+    "word",
+    "writing"
+  ],
   "trigger": "auto",
   "agents": [
     "CC"

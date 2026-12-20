@@ -1,0 +1,25 @@
+{
+  "name": "agent-browser",
+  "description": "Browser automation CLI for agents: navigate, fill forms, click, screenshot, extract",
+  "category": "⚙️ Automation & Scheduling",
+  "tags": [
+    "browser-automation"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "CC"
+  ],
+  "maturity": "stable",
+  "license": "Apache-2.0",
+  "last_edit": "2026-11-13",
+  "cost": {
+    "invoke": 614,
+    "always_on": 176,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "vercel-labs/agent-browser",
+    "url": "https://github.com/vercel-labs/agent-browser/tree/main/skills/agent-browser"
+  },
+  "source": "https://raw.githubusercontent.com/vercel-labs/agent-browser/main/skills/agent-browser/SKILL.md"
+}

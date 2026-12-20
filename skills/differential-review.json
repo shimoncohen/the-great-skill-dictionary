@@ -2,6 +2,10 @@
   "name": "differential-review",
   "description": "Security-focused review of diffs: hunts vulnerabilities introduced by a change",
   "category": "🔒 Security",
+  "tags": [
+    "code-review",
+    "vulnerabilities"
+  ],
   "trigger": "auto",
   "agents": [
     "CC",

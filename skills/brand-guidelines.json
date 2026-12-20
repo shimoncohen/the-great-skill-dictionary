@@ -2,6 +2,11 @@
   "name": "brand-guidelines",
   "description": "Applies Anthropic brand colors and typography to artifacts",
   "category": "💼 Business & Productivity",
+  "tags": [
+    "branding",
+    "design-system",
+    "artifacts"
+  ],
   "trigger": "auto",
   "agents": [
     "✅ any"

@@ -2,6 +2,11 @@
   "name": "ponytail-lite",
   "description": "Single AGENTS.md that stops agents over-engineering — think like a lazy senior dev. Lite, plugin-free fork of ponytail",
   "category": "🛠️ Engineering Workflow",
+  "tags": [
+    "guardrails",
+    "simplicity",
+    "agents-md"
+  ],
   "trigger": "always-on",
   "agents": [
     "✅ any"

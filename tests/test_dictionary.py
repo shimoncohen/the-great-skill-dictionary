@@ -234,7 +234,12 @@ class TestRenderReadme(unittest.TestCase):
 class TestSkillFiles(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.dir = self.tmp.name
+        self.dir = os.path.join(self.tmp.name, "skills")
+        self.tags_file = os.path.join(self.tmp.name, "tags.json")
+        catalog.save_tags(["testing", "e2e"], self.tags_file)
+
+    def load(self):
+        return catalog.load_skills(self.dir, self.tags_file)
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -242,7 +247,7 @@ class TestSkillFiles(unittest.TestCase):
     def test_save_then_load_round_trip(self):
         skill = _skill(description="ünïcode")
         catalog.save_skill(skill, self.dir)
-        self.assertEqual(catalog.load_skills(self.dir), [skill])
+        self.assertEqual(self.load(), [skill])
         with open(os.path.join(self.dir, "alpha.json"), encoding="utf-8") as f:
             text = f.read()
         self.assertIn("ünïcode", text)
@@ -258,7 +263,7 @@ class TestSkillFiles(unittest.TestCase):
         catalog.save_skill(_skill(), self.dir)
         os.rename(os.path.join(self.dir, "alpha.json"), os.path.join(self.dir, "beta.json"))
         with self.assertRaises(ValueError):
-            catalog.load_skills(self.dir)
+            self.load()
 
     def test_unsafe_names_rejected_before_any_path_is_built(self):
         for name in ("../evil", "a/b", "Upper", "a--b", "-a", "a-", "", "a" * 65, "a.json"):
@@ -278,6 +283,9 @@ class TestSkillFiles(unittest.TestCase):
             "month": _skill(cost={"invoke": 1, "always_on": 1, "measured": "July"}),
             "repo host": _skill(url="https://evil.com/o/r"),
             "source host": _skill(source="file:///etc/passwd"),
+            "no tags": _skill(tags=[]),
+            "repeated tag": _skill(tags=["testing", "testing"]),
+            "tag format": _skill(tags=["Has Space"]),
         }
         for label, skill in bad.items():
             with self.subTest(label), self.assertRaises(ValueError):
@@ -291,7 +299,8 @@ class TestCommandsOnSkillFiles(unittest.TestCase):
         "### Category\n\n🔍 Research\n\n"
         "### Agents tested\n\nCC, CX\n\n"
         "### Maturity\n\nbeta\n\n"
-        "### Trigger (optional — defaults to auto)\n\n_No response_\n"
+        "### Trigger (optional — defaults to auto)\n\n_No response_\n\n"
+        "### Tags\n\nTesting, brand-new\n"
     )
 
     def setUp(self):
@@ -302,6 +311,7 @@ class TestCommandsOnSkillFiles(unittest.TestCase):
             f.write(SAMPLE_README)
         with open("issue.md", "w") as f:
             f.write(self.ISSUE)
+        catalog.save_tags(["security", "testing"])
         self.addCleanup(os.chdir, self.cwd)
         self.addCleanup(self.tmp.cleanup)
         for name, value in {
@@ -336,10 +346,32 @@ class TestCommandsOnSkillFiles(unittest.TestCase):
         skill = catalog.load_skills()[0]
         self.assertEqual(skill["description"], "Does things")
         self.assertEqual(skill["agents"], ["CC", "CX"])
+        self.assertEqual(skill["tags"], ["testing", "brand-new"])
+        self.assertEqual(catalog.load_tags(), ["brand-new", "security", "testing"])
         self.assertEqual(skill["source"], "https://raw.githubusercontent.com/a/r/main/skills/alpha/SKILL.md")
         research = self.readme().split("## 🔍 Research")[1]
         self.assertIn("| mid | Does things | auto | CC · CX |", research)
         self.assertIn("measured as of 2026-12", research)
+
+    def test_add_rejects_tag_close_to_an_existing_one(self):
+        with open("issue.md", "w") as f:
+            f.write(self.ISSUE.replace("Testing, brand-new", "testng"))
+        with self.assertRaisesRegex(ValueError, "did you mean testing"):
+            dictionary.cmd_add("issue.md", "2026-12")
+        self.assertEqual(catalog.load_tags(), ["security", "testing"])
+
+    def test_add_malformed_tag_leaves_vocabulary_unchanged(self):
+        with open("issue.md", "w") as f:
+            f.write(self.ISSUE.replace("Testing, brand-new", "two words"))
+        with self.assertRaises(ValueError):
+            dictionary.cmd_add("issue.md", "2026-12")
+        self.assertEqual(catalog.load_tags(), ["security", "testing"])
+
+    def test_add_without_tags_raises(self):
+        with open("issue.md", "w") as f:
+            f.write(self.ISSUE.replace("Testing, brand-new", "_No response_"))
+        with self.assertRaises(ValueError):
+            dictionary.cmd_add("issue.md", "2026-12")
 
     def test_add_duplicate_name_raises(self):
         catalog.save_skill(_skill("mid"))
@@ -351,6 +383,44 @@ class TestCommandsOnSkillFiles(unittest.TestCase):
             with self.assertRaises(ValueError):
                 dictionary.cmd_add("issue.md", "2026-12")
         self.assertFalse(os.path.exists("skills"))
+
+
+class TestTags(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.tags_file = os.path.join(self.tmp.name, "tags.json")
+
+    def test_unknown_tag_names_the_closest_ones(self):
+        with self.assertRaisesRegex(ValueError, "closest: testing"):
+            catalog.check_tags(_skill(tags=["testng"]), ["testing", "security"])
+
+    def test_save_sorts_and_dedupes(self):
+        catalog.save_tags(["b", "a", "b"], self.tags_file)
+        self.assertEqual(catalog.load_tags(self.tags_file), ["a", "b"])
+
+    def test_unsorted_or_malformed_vocabulary_rejected(self):
+        for tags in (["b", "a"], ["a", "a"], ["Bad Tag"]):
+            with self.subTest(tags=tags):
+                with open(self.tags_file, "w") as f:
+                    json.dump(tags, f)
+                with self.assertRaises(ValueError):
+                    catalog.load_tags(self.tags_file)
+
+    def test_skill_with_unknown_tag_fails_to_load(self):
+        catalog.save_tags(["security"], self.tags_file)
+        catalog.save_skill(_skill(), self.tmp.name)
+        with self.assertRaises(ValueError):
+            catalog.load_skills(self.tmp.name, self.tags_file)
+
+
+class TestCategoryLists(unittest.TestCase):
+    def test_issue_form_offers_exactly_the_catalog_categories(self):
+        form = os.path.join(os.path.dirname(__file__), "..", ".github", "ISSUE_TEMPLATE", "skill-submission.yml")
+        with open(form, encoding="utf-8") as f:
+            block = f.read().split("id: category", 1)[1].split("validations:", 1)[0]
+        options = {line.strip()[2:] for line in block.splitlines() if line.strip().startswith("- ")}
+        self.assertEqual(options, catalog.CATEGORIES)
 
 
 class TestParseAgents(unittest.TestCase):
@@ -576,7 +646,7 @@ class TestLastEdit(unittest.TestCase):
 
 def _skill(name="alpha", url="https://github.com/a/r/tree/main/skills/alpha", **over):
     skill = {
-        "name": name, "description": "A", "category": "🧪 Testing", "trigger": "auto",
+        "name": name, "description": "A", "category": "🧪 Testing", "tags": ["testing"], "trigger": "auto",
         "agents": ["✅ any"], "maturity": "stable", "license": "MIT", "last_edit": "2026-01-05",
         "cost": {"invoke": 1000, "always_on": 50, "measured": "2026-07"},
         "repo": {"label": "a/r", "url": url}, "source": "https://raw.githubusercontent.com/a/r/main/SKILL.md",

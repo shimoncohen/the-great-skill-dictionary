@@ -1,0 +1,26 @@
+{
+  "name": "docker-compose-patterns",
+  "description": "Creates, changes, and debugs Docker Compose setups, with a compose validation script",
+  "category": "☁️ DevOps & Cloud",
+  "tags": [
+    "docker",
+    "containers"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "Apache-2.0",
+  "last_edit": "2026-12-07",
+  "cost": {
+    "invoke": 1767,
+    "always_on": 70,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "docker/skills",
+    "url": "https://github.com/docker/skills/tree/main/skills/docker-compose-patterns"
+  },
+  "source": "https://raw.githubusercontent.com/docker/skills/main/skills/docker-compose-patterns/SKILL.md"
+}

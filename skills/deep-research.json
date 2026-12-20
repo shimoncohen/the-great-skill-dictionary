@@ -1,0 +1,28 @@
+{
+  "name": "deep-research",
+  "description": "Multi-source web research with cited reports, using the Firecrawl and Exa MCP servers",
+  "category": "🔍 Research",
+  "tags": [
+    "web-research",
+    "citations"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "CC",
+    "CX",
+    "CP"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-09-18",
+  "cost": {
+    "invoke": 870,
+    "always_on": 46,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "affaan-m/ECC",
+    "url": "https://github.com/affaan-m/ECC/tree/main/.agents/skills/deep-research"
+  },
+  "source": "https://raw.githubusercontent.com/affaan-m/ECC/main/.agents/skills/deep-research/SKILL.md"
+}

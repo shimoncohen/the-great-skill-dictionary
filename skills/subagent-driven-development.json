@@ -1,0 +1,29 @@
+{
+  "name": "subagent-driven-development",
+  "description": "Executes an implementation plan task by task through subagents, with review between tasks",
+  "category": "🤖 Agents & Orchestration",
+  "tags": [
+    "subagents",
+    "planning"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "CC",
+    "CX",
+    "GM",
+    "CP"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-12-12",
+  "cost": {
+    "invoke": 3806,
+    "always_on": 17,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "obra/superpowers",
+    "url": "https://github.com/obra/superpowers/tree/main/skills/subagent-driven-development"
+  },
+  "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md"
+}

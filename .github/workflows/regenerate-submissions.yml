@@ -9,6 +9,7 @@ on:
     paths:
       - README.md
       - skills/**
+      - tags.json
 
 permissions:
   actions: write

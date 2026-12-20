@@ -1,0 +1,27 @@
+{
+  "name": "android-cli",
+  "description": "Installs and drives Google's `android` CLI: projects, emulators, APK installs, SDK, docs",
+  "category": "📱 Mobile",
+  "tags": [
+    "android",
+    "cli"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "CC",
+    "CX"
+  ],
+  "maturity": "stable",
+  "license": "Apache-2.0",
+  "last_edit": "2026-12-14",
+  "cost": {
+    "invoke": 5433,
+    "always_on": 109,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "android/skills",
+    "url": "https://github.com/android/skills/tree/main/devtools/android-cli"
+  },
+  "source": "https://raw.githubusercontent.com/android/skills/main/devtools/android-cli/SKILL.md"
+}

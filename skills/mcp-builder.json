@@ -2,6 +2,12 @@
   "name": "mcp-builder",
   "description": "Guides building MCP servers in Python or TypeScript",
   "category": "🔌 API & Integration",
+  "tags": [
+    "mcp",
+    "api",
+    "python",
+    "typescript"
+  ],
   "trigger": "auto",
   "agents": [
     "✅ any"

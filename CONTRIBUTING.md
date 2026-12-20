@@ -16,6 +16,7 @@ python3 scripts/dictionary.py generate --check  # what CI runs
   "name": "skill-name",
   "description": "One-line description of what it does",
   "category": "🧪 Testing",
+  "tags": ["e2e-testing", "playwright"],
   "trigger": "auto",
   "agents": ["✅ any"],
   "maturity": "stable",
@@ -32,6 +33,7 @@ python3 scripts/dictionary.py generate --check  # what CI runs
 1. **One file per skill**, named after the skill, in the single best-fit category. The README sorts rows by name.
 2. **Name:** the `name` from the skill's `SKILL.md` frontmatter: lowercase letters, digits and single hyphens, at most 64 characters (the [Agent Skills](https://agentskills.io/specification) rule).
 3. **Category:** one of the README's category headings, emoji included.
+   **Tags:** one or more words from [tags.json](tags.json), lowercase with hyphens. Prefer an existing tag; CI names the closest ones when a tag is unknown. To add a new tag, add it to `tags.json` (kept sorted) in the same PR. Issue submissions add new tags for you, unless the tag looks like a typo of an existing one.
 4. **Trigger:** `manual` (user runs a slash command) / `auto` (model activates it when relevant) / `always-on` (hook or system-level, active every turn).
 5. **Agents:** `["✅ any"]` if the skill is plain portable markdown; otherwise the tested or restricted agents as legend codes (e.g. `["CC", "CX"]`).
 6. **Cost:** approximate token counts as integers; the README rounds them.
@@ -66,8 +68,12 @@ For manual PRs: both tables include a **Stars** column and a **Last edit** colum
 ## Preferred: submit via issue form
 
 Open a [Skill submission issue](../../issues/new?template=skill-submission.yml) with just:
-SKILL.md URL, category, agents tested, and maturity. Automation fetches the skill,
+SKILL.md URL, category, tags, agents tested, and maturity. Automation fetches the skill,
 infers name, description, license, and token counts, and opens a PR that a
 maintainer reviews. No hand-edited tables, no transcription mistakes.
 
 Manual PRs following the rules above remain welcome.
+
+## Adding a category
+
+A new category needs the same name, emoji included, in three places: `CATEGORIES` in `scripts/catalog.py`, a heading with an intro line and the "No skills cataloged yet" placeholder in README.md plus its entry in the README's Categories list, and the Category options in `.github/ISSUE_TEMPLATE/skill-submission.yml`. The tests, `generate --check` and the link check fail when one is missing.

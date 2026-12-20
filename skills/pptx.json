@@ -2,6 +2,10 @@
   "name": "pptx",
   "description": "Creates and edits PowerPoint presentations",
   "category": "📄 Documents",
+  "tags": [
+    "office-files",
+    "presentations"
+  ],
   "trigger": "auto",
   "agents": [
     "CC"

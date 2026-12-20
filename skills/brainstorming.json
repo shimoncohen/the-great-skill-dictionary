@@ -2,6 +2,11 @@
   "name": "brainstorming",
   "description": "Turns ideas into validated designs through collaborative dialogue before any code",
   "category": "🛠️ Engineering Workflow",
+  "tags": [
+    "planning",
+    "design-docs",
+    "requirements"
+  ],
   "trigger": "auto",
   "agents": [
     "✅ any"

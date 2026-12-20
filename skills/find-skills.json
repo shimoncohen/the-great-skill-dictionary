@@ -2,6 +2,10 @@
   "name": "find-skills",
   "description": "Discovers and installs skills from the open ecosystem when you ask \"how do I X\"",
   "category": "🧩 Meta",
+  "tags": [
+    "skills",
+    "discovery"
+  ],
   "trigger": "auto",
   "agents": [
     "✅ any"

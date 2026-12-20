@@ -2,6 +2,11 @@
   "name": "frontend-design",
   "description": "Produces distinctive, production-grade frontend interfaces instead of generic AI styling",
   "category": "🎨 Design & Frontend",
+  "tags": [
+    "frontend",
+    "ui-design",
+    "css"
+  ],
   "trigger": "auto",
   "agents": [
     "✅ any"

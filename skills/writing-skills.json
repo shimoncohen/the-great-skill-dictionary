@@ -2,6 +2,11 @@
   "name": "writing-skills",
   "description": "Best practices for authoring and testing skills, TDD-style",
   "category": "🧩 Meta",
+  "tags": [
+    "skills",
+    "authoring",
+    "tdd"
+  ],
   "trigger": "auto",
   "agents": [
     "✅ any"

@@ -2,6 +2,10 @@
   "name": "writing-plans",
   "description": "Produces bite-sized, zero-context implementation plans from specs",
   "category": "🛠️ Engineering Workflow",
+  "tags": [
+    "planning",
+    "design-docs"
+  ],
   "trigger": "auto",
   "agents": [
     "✅ any"

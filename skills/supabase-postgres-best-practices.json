@@ -1,0 +1,27 @@
+{
+  "name": "supabase-postgres-best-practices",
+  "description": "Postgres schema, query, and index practices from Supabase, for any Postgres",
+  "category": "📊 Data & Analytics",
+  "tags": [
+    "sql",
+    "postgres",
+    "performance"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-07-30",
+  "cost": {
+    "invoke": 567,
+    "always_on": 160,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "supabase/agent-skills",
+    "url": "https://github.com/supabase/agent-skills/tree/main/skills/supabase-postgres-best-practices"
+  },
+  "source": "https://raw.githubusercontent.com/supabase/agent-skills/main/skills/supabase-postgres-best-practices/SKILL.md"
+}

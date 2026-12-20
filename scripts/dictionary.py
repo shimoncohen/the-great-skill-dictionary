@@ -19,8 +19,8 @@ import urllib.request
 from urllib.parse import urlsplit
 
 from catalog import (
-    CATEGORIES, clean_cell, cost_cell, load_skills, parse_agents, render_readme, save_skill, skill_path,
-    validate_fields,
+    CATEGORIES, clean_cell, closest_tags, cost_cell, load_skills, load_tags,
+    parse_agents, render_readme, save_skill, save_tags, skill_path, validate_fields,
 )
 
 # --- Constants ---------------------------------------------------------------
@@ -399,6 +399,19 @@ def refresh_last_edits(skills, fetcher=None):
             print(f"skip (last-edit lookup failed): {owner_repo}: {e}", file=sys.stderr)
 
 
+def submitted_tags(raw):
+    """Tags from the issue form. A new tag is added to the vocabulary unless it
+    is close to an existing one, which is far more often a typo."""
+    tags = list(dict.fromkeys(t.strip().lower() for t in (raw or "").split(",") if t.strip()))
+    if not tags:
+        raise ValueError("give at least one comma-separated tag")
+    vocabulary = load_tags()
+    for tag in tags:
+        if tag not in vocabulary and closest_tags(tag, vocabulary, cutoff=0.8):
+            raise ValueError(f"unknown tag {tag!r}: did you mean {', '.join(closest_tags(tag, vocabulary))}?")
+    return tags, sorted(set(vocabulary) | set(tags))
+
+
 def write_readme(check=False):
     """Render the README skill tables from skills/. Returns True when the
     README was stale; with `check` it is left unwritten."""
@@ -423,6 +436,7 @@ def cmd_add(issue_body_file, date):
     trigger_key = next((k for k in fields if k.startswith("Trigger")), None)
     trigger = fields.get(trigger_key) or "auto"
     validate_fields(category, fields["Agents tested"], fields["Maturity"], trigger)
+    tags, vocabulary = submitted_tags(fields.get("Tags"))
     owner, repo, segments = parse_skill_url(url)  # rejects non-GitHub URLs before any fetch
     owner_repo = f"{owner}/{repo}"
     raw_url = _raw_url(owner, repo, segments)
@@ -438,6 +452,7 @@ def cmd_add(issue_body_file, date):
         "name": name,
         "description": " ".join(fm["description"].split()).rstrip("."),
         "category": category,
+        "tags": tags,
         "trigger": trigger,
         "agents": parse_agents(fields["Agents tested"]),
         "maturity": fields["Maturity"],
@@ -447,7 +462,8 @@ def cmd_add(issue_body_file, date):
         "repo": {"label": owner_repo, "url": dir_url},
         "source": raw_url,
     }
-    save_skill(skill)
+    save_skill(skill)  # validates tag format before the vocabulary is written
+    save_tags(vocabulary)
     write_readme()
     _write_github_output(name=name, url=dir_url)
     print(f"added: {name} -> {category}")

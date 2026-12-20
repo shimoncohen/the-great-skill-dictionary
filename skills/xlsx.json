@@ -2,6 +2,11 @@
   "name": "xlsx",
   "description": "Creates and edits Excel spreadsheets with formulas",
   "category": "📄 Documents",
+  "tags": [
+    "office-files",
+    "spreadsheets",
+    "data"
+  ],
   "trigger": "auto",
   "agents": [
     "CC"

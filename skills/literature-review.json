@@ -1,0 +1,26 @@
+{
+  "name": "literature-review",
+  "description": "Systematic, scoping, and narrative literature reviews over PubMed, arXiv, and Semantic Scholar",
+  "category": "🔍 Research",
+  "tags": [
+    "literature-review",
+    "citations"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-10-01",
+  "cost": {
+    "invoke": 2031,
+    "always_on": 69,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "K-Dense-AI/scientific-agent-skills",
+    "url": "https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/literature-review"
+  },
+  "source": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/literature-review/SKILL.md"
+}
