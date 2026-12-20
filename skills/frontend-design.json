@@ -1,0 +1,22 @@
+{
+  "name": "frontend-design",
+  "description": "Produces distinctive, production-grade frontend interfaces instead of generic AI styling",
+  "category": "🎨 Design & Frontend",
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "Apache-2.0",
+  "last_edit": "2026-09-03",
+  "cost": {
+    "invoke": 2000,
+    "always_on": 40,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "anthropics/skills",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design"
+  },
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md"
+}

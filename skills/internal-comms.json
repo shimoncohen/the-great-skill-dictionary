@@ -1,0 +1,22 @@
+{
+  "name": "internal-comms",
+  "description": "Drafts status reports, newsletters, and FAQs in a consistent internal voice",
+  "category": "💼 Business & Productivity",
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "Apache-2.0",
+  "last_edit": "2026-04-20",
+  "cost": {
+    "invoke": 270,
+    "always_on": 70,
+    "measured": "2026-07"
+  },
+  "repo": {
+    "label": "anthropics/skills",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/internal-comms"
+  },
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/SKILL.md"
+}

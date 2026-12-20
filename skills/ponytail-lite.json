@@ -1,0 +1,22 @@
+{
+  "name": "ponytail-lite",
+  "description": "Single AGENTS.md that stops agents over-engineering — think like a lazy senior dev. Lite, plugin-free fork of ponytail",
+  "category": "🛠️ Engineering Workflow",
+  "trigger": "always-on",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-06-28",
+  "cost": {
+    "invoke": 540,
+    "always_on": 540,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "ilindaniel/ponytail-lite",
+    "url": "https://github.com/ilindaniel/ponytail-lite"
+  },
+  "source": null
+}

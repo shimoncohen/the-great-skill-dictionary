@@ -1,8 +1,11 @@
 import unittest
+import json
+import tempfile
 import urllib.error
 from unittest import mock
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
+import catalog
 import dictionary
 
 
@@ -34,18 +37,18 @@ class TestTokens(unittest.TestCase):
         self.assertEqual(dictionary.estimate_tokens(text), 1300)
 
     def test_format_small_rounds_to_ten(self):
-        self.assertEqual(dictionary.format_tokens(143), "~140")
+        self.assertEqual(catalog.format_tokens(143), "~140")
 
     def test_format_tokens_3_returns_ten(self):
-        self.assertEqual(dictionary.format_tokens(3), "~10")
+        self.assertEqual(catalog.format_tokens(3), "~10")
 
     def test_format_k(self):
-        self.assertEqual(dictionary.format_tokens(2100), "~2.1k")
-        self.assertEqual(dictionary.format_tokens(2000), "~2k")
-        self.assertEqual(dictionary.format_tokens(12600), "~13k")
+        self.assertEqual(catalog.format_tokens(2100), "~2.1k")
+        self.assertEqual(catalog.format_tokens(2000), "~2k")
+        self.assertEqual(catalog.format_tokens(12600), "~13k")
 
     def test_cost_cell(self):
-        self.assertEqual(dictionary.cost_cell(2100, 143), "~2.1k / ~140")
+        self.assertEqual(catalog.cost_cell(2100, 143), "~2.1k / ~140")
 
 
 class TestUrls(unittest.TestCase):
@@ -148,9 +151,9 @@ class TestIssueBody(unittest.TestCase):
         self.assertIsNone(f["Trigger (optional \u2014 defaults to auto)"])
 
     def test_agents_cell(self):
-        self.assertEqual(dictionary.agents_cell("CC, CX"), "CC · CX")
-        self.assertEqual(dictionary.agents_cell("✅ any"), "✅ any")
-        self.assertEqual(dictionary.agents_cell("✅ any, CC"), "✅ any")
+        self.assertEqual(catalog.agents_cell("CC, CX"), "CC · CX")
+        self.assertEqual(catalog.agents_cell("✅ any"), "✅ any")
+        self.assertEqual(catalog.agents_cell("✅ any, CC"), "✅ any")
 
 
 SAMPLE_README = """# Title
@@ -161,8 +164,8 @@ Test authoring.
 
 | Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| alpha | A | auto | ✅ any | ~1k / ~50 | stable | MIT | 2026-01-05 | [r](https://github.com/a/r/tree/main/skills/alpha) |
-| zeta | Z | auto | ✅ any | ~1k / ~50 | stable | MIT | 2026-01-05 | [r](https://github.com/z/r) |
+| alpha | A | auto | ✅ any | ~1k / ~50 | stable | MIT | 2026-01-05 | [a/r](https://github.com/a/r/tree/main/skills/alpha) |
+| zeta | Z | auto | ✅ any | ~1k / ~50 | stable | MIT | 2026-01-05 | [z/r](https://github.com/z/r) |
 
 *Token counts approximate, measured as of 2026-07.*
 
@@ -176,102 +179,200 @@ No skills cataloged yet — [contribute](#contributing)!
 """
 
 
-class TestInsertRow(unittest.TestCase):
-    ROW = "| mid | M | auto | ✅ any | ~2k / ~60 | stable | MIT | 2026-02-01 | [r](https://github.com/m/r) |"
+TWO_CATEGORIES = {"🧪 Testing", "🔍 Research"}
 
-    def test_sorted_insert(self):
-        out = dictionary.insert_row(SAMPLE_README, "🧪 Testing", self.ROW, "mid", "2026-08")
-        lines = out.splitlines()
-        names = [l.split("|")[1].strip() for l in lines if l.startswith("| ") and not l.startswith("| Skill") and not l.startswith("| ---")]
+
+@mock.patch.object(catalog, "CATEGORIES", TWO_CATEGORIES)
+class TestRenderReadme(unittest.TestCase):
+    def skills(self):
+        return [
+            _skill("zeta", repo={"label": "z/r", "url": "https://github.com/z/r"}, description="Z"),
+            _skill("alpha"),
+        ]
+
+    def test_round_trip_matches_hand_written_readme(self):
+        self.assertEqual(catalog.render_readme(SAMPLE_README, self.skills()), SAMPLE_README)
+
+    def test_rows_sorted_by_name(self):
+        out = catalog.render_readme(SAMPLE_README, [_skill("mid"), *self.skills()])
+        names = [l.split("|")[1].strip() for l in out.splitlines()
+                 if l.startswith("| ") and not l.startswith(("| Skill", "| ---"))]
         self.assertEqual(names, ["alpha", "mid", "zeta"])
 
-    def test_preserves_asof_date(self):
-        # Only `remeasure` refreshes costs, so inserting a row must not
-        # touch the existing footnote date.
-        out = dictionary.insert_row(SAMPLE_README, "🧪 Testing", self.ROW, "mid", "2026-08")
-        self.assertIn("measured as of 2026-07", out)
-        self.assertNotIn("measured as of 2026-08", out)
+    def test_footnote_is_newest_measured_month(self):
+        newer = _skill("mid", cost={"invoke": 1, "always_on": 1, "measured": "2026-08"})
+        out = catalog.render_readme(SAMPLE_README, [newer, *self.skills()])
+        self.assertIn("measured as of 2026-08", out)
+        self.assertNotIn("measured as of 2026-07", out)
 
-    def test_empty_category_gets_table(self):
-        out = dictionary.insert_row(SAMPLE_README, "🔍 Research", self.ROW, "mid", "2026-08")
-        section = out.split("## 🔍 Research")[1].split("## 📦")[0]
-        self.assertIn("| Skill | Description |", section)
-        self.assertIn("| mid |", section)
-        self.assertIn("measured as of 2026-08", section)
-        self.assertNotIn("No skills cataloged yet", section)
+    def test_empty_category_gets_placeholder_and_filled_one_a_table(self):
+        out = catalog.render_readme(SAMPLE_README, [_skill("mid", category="🔍 Research")])
+        testing = out.split("## 🧪 Testing")[1].split("## 🔍")[0]
+        research = out.split("## 🔍 Research")[1].split("## 📦")[0]
+        self.assertIn(catalog.PLACEHOLDER, testing)
+        self.assertIn("| mid |", research)
+        self.assertNotIn(catalog.PLACEHOLDER, research)
 
-    def test_duplicate_name_raises(self):
+    def test_backslashes_in_cells_survive(self):
+        out = catalog.render_readme(SAMPLE_README, [_skill(description="a | b \\d")])
+        self.assertIn("| a \\| b \\d |", out)
+
+    def test_missing_table_raises(self):
         with self.assertRaises(ValueError):
-            dictionary.insert_row(SAMPLE_README, "🧪 Testing", self.ROW.replace("mid", "alpha"), "alpha", "2026-08")
+            catalog.render_readme(SAMPLE_README.replace(catalog.PLACEHOLDER, "text"), [])
 
-    def test_unknown_category_raises(self):
+    def test_note_inside_table_block_raises_instead_of_being_dropped(self):
+        text = SAMPLE_README.replace("\n\n*Token counts", "\nA hand-written note.\n\n*Token counts", 1)
         with self.assertRaises(ValueError):
-            dictionary.insert_row(SAMPLE_README, "🚀 Nope", self.ROW, "mid", "2026-08")
+            catalog.render_readme(text, self.skills())
 
-    def test_cross_category_duplicate_raises(self):
-        # "alpha" already exists in "🧪 Testing"; inserting into "🔍 Research" must also raise
-        row = self.ROW.replace("mid", "alpha")
+    def test_missing_category_heading_raises(self):
         with self.assertRaises(ValueError):
-            dictionary.insert_row(SAMPLE_README, "🔍 Research", row, "alpha", "2026-08")
-
-    def test_insert_is_pure_row_addition(self):
-        out = dictionary.insert_row(SAMPLE_README, "🧪 Testing", self.ROW, "mid", "2026-08")
-        self.assertEqual(out.replace(self.ROW + "\n", ""), SAMPLE_README)
+            catalog.render_readme(SAMPLE_README.replace("## 🔍 Research", "## Other"), [])
 
 
-class TestRegistryAndReplace(unittest.TestCase):
-    def test_replace_cost_cell(self):
-        row = "| alpha | A | auto | ✅ any | ~1k / ~50 | stable | MIT | 2026-01-05 | [r](u) |"
-        out = dictionary.replace_cost_cell(row, "~3k / ~90")
-        self.assertEqual(out, "| alpha | A | auto | ✅ any | ~3k / ~90 | stable | MIT | 2026-01-05 | [r](u) |")
+class TestSkillFiles(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = self.tmp.name
 
-    def test_replace_last_edit_cell(self):
-        row = "| alpha | pipe \\| desc | auto | ✅ any | ~1k / ~50 | stable | MIT | 2026-01-05 | [r](u) |"
-        out = dictionary.replace_last_edit_cell(row, "2026-07-11")
-        self.assertEqual(out, "| alpha | pipe \\| desc | auto | ✅ any | ~1k / ~50 | stable | MIT | 2026-07-11 | [r](u) |")
+    def tearDown(self):
+        self.tmp.cleanup()
 
-    def test_update_sources(self):
-        reg = {}
-        dictionary.update_sources(reg, "my-skill", "https://raw.githubusercontent.com/o/r/main/SKILL.md", "🧪 Testing")
-        self.assertEqual(reg["my-skill"]["category"], "🧪 Testing")
+    def test_save_then_load_round_trip(self):
+        skill = _skill(description="ünïcode")
+        catalog.save_skill(skill, self.dir)
+        self.assertEqual(catalog.load_skills(self.dir), [skill])
+        with open(os.path.join(self.dir, "alpha.json"), encoding="utf-8") as f:
+            text = f.read()
+        self.assertIn("ünïcode", text)
+        self.assertTrue(text.endswith("}\n"))
+
+    def test_saved_keys_in_field_order(self):
+        skill = dict(reversed(list(_skill().items())))
+        catalog.save_skill(skill, self.dir)
+        with open(os.path.join(self.dir, "alpha.json")) as f:
+            self.assertEqual(tuple(json.load(f)), catalog.FIELDS)
+
+    def test_file_name_must_match_skill_name(self):
+        catalog.save_skill(_skill(), self.dir)
+        os.rename(os.path.join(self.dir, "alpha.json"), os.path.join(self.dir, "beta.json"))
+        with self.assertRaises(ValueError):
+            catalog.load_skills(self.dir)
+
+    def test_unsafe_names_rejected_before_any_path_is_built(self):
+        for name in ("../evil", "a/b", "Upper", "a--b", "-a", "a-", "", "a" * 65, "a.json"):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                catalog.skill_path(name, self.dir)
+
+    def test_spec_names_accepted(self):
+        for name in ("a", "pdf-tools", "v2-skill", "a" * 64):
+            catalog.skill_path(name, self.dir)
+
+    def test_invalid_skill_fields_rejected(self):
+        bad = {
+            "missing field": {k: v for k, v in _skill().items() if k != "source"},
+            "category": _skill(category="🚀 Nope"),
+            "agent": _skill(agents=["ZZ"]),
+            "cost type": _skill(cost={"invoke": "1k", "always_on": 1, "measured": "2026-07"}),
+            "month": _skill(cost={"invoke": 1, "always_on": 1, "measured": "July"}),
+            "repo host": _skill(url="https://evil.com/o/r"),
+            "source host": _skill(source="file:///etc/passwd"),
+        }
+        for label, skill in bad.items():
+            with self.subTest(label), self.assertRaises(ValueError):
+                catalog.validate_skill(skill)
 
 
-class TestRemeasureText(unittest.TestCase):
-    def test_remeasure_updates_row_and_date(self):
-        fetched = {"https://raw.x/SKILL.md": "---\nname: alpha\ndescription: A\n---\n" + ("w " * 2000)}
-        registry = {"alpha": {"url": "https://raw.x/SKILL.md", "category": "🧪 Testing"}}
-        out = dictionary.remeasure_text(SAMPLE_README, registry, "2026-09", fetcher=fetched.get)
-        row = next(l for l in out.splitlines() if l.startswith("| alpha |"))
-        self.assertIn("~2.6k", row)
-        self.assertIn("measured as of 2026-09", out)
+@mock.patch.object(catalog, "CATEGORIES", TWO_CATEGORIES)
+class TestCommandsOnSkillFiles(unittest.TestCase):
+    ISSUE = (
+        "### SKILL.md URL\n\nhttps://github.com/a/r/blob/main/skills/alpha/SKILL.md\n\n"
+        "### Category\n\n🔍 Research\n\n"
+        "### Agents tested\n\nCC, CX\n\n"
+        "### Maturity\n\nbeta\n\n"
+        "### Trigger (optional — defaults to auto)\n\n_No response_\n"
+    )
 
-    def test_missing_skill_skipped(self):
-        registry = {"ghost": {"url": "https://raw.x/S.md", "category": "🧪 Testing"}}
-        out = dictionary.remeasure_text(SAMPLE_README, registry, "2026-09", fetcher=lambda u: None)
-        self.assertEqual(out, SAMPLE_README)
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.cwd = os.getcwd()
+        os.chdir(self.tmp.name)
+        with open("README.md", "w") as f:
+            f.write(SAMPLE_README)
+        with open("issue.md", "w") as f:
+            f.write(self.ISSUE)
+        self.addCleanup(os.chdir, self.cwd)
+        self.addCleanup(self.tmp.cleanup)
+        for name, value in {
+            "ensure_repo_exists": lambda r: {},
+            "detect_license": lambda r: "MIT",
+            "last_edit_from_commits": lambda *a: "2026-12-01",
+            "fetch": lambda u: "---\nname: mid\ndescription: Does  things.\n---\nbody",
+            "_write_github_output": lambda **kv: None,
+        }.items():
+            patcher = mock.patch.object(dictionary, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
 
-    def test_missing_category_no_crash(self):
-        """Registry entry pointing to non-existent category must not raise."""
-        fetched = {"https://raw.x/SKILL.md": "---\nname: alpha\ndescription: A\n---\n" + ("w " * 2000)}
-        registry = {"alpha": {"url": "https://raw.x/SKILL.md", "category": "🚀 Nonexistent"}}
-        out = dictionary.remeasure_text(SAMPLE_README, registry, "2026-09", fetcher=fetched.get)
-        self.assertTrue(any(l.startswith("| alpha |") for l in out.splitlines()))
+    def readme(self):
+        with open("README.md") as f:
+            return f.read()
+
+    def test_generate_check_fails_on_stale_readme_and_writes_nothing(self):
+        catalog.save_skill(_skill("mid"))
+        with self.assertRaises(SystemExit):
+            dictionary.cmd_generate(check=True)
+        self.assertEqual(self.readme(), SAMPLE_README)
+
+    def test_generate_writes_tables_from_skill_files(self):
+        catalog.save_skill(_skill("mid"))
+        dictionary.cmd_generate(check=False)
+        self.assertIn("| mid |", self.readme())
+        dictionary.cmd_generate(check=True)
+
+    def test_add_writes_skill_file_and_readme_row(self):
+        dictionary.cmd_add("issue.md", "2026-12")
+        skill = catalog.load_skills()[0]
+        self.assertEqual(skill["description"], "Does things")
+        self.assertEqual(skill["agents"], ["CC", "CX"])
+        self.assertEqual(skill["source"], "https://raw.githubusercontent.com/a/r/main/skills/alpha/SKILL.md")
+        research = self.readme().split("## 🔍 Research")[1]
+        self.assertIn("| mid | Does things | auto | CC · CX |", research)
+        self.assertIn("measured as of 2026-12", research)
+
+    def test_add_duplicate_name_raises(self):
+        catalog.save_skill(_skill("mid"))
+        with self.assertRaises(ValueError):
+            dictionary.cmd_add("issue.md", "2026-12")
+
+    def test_add_unsafe_frontmatter_name_raises_before_writing(self):
+        with mock.patch.object(dictionary, "fetch", lambda u: "---\nname: ../../x\ndescription: d\n---\n"):
+            with self.assertRaises(ValueError):
+                dictionary.cmd_add("issue.md", "2026-12")
+        self.assertFalse(os.path.exists("skills"))
+
+
+class TestParseAgents(unittest.TestCase):
+    def test_list_and_any_override(self):
+        self.assertEqual(catalog.parse_agents("CC, CX"), ["CC", "CX"])
+        self.assertEqual(catalog.parse_agents("✅ any, CC"), ["✅ any"])
 
 
 class TestCleanCell(unittest.TestCase):
     def test_pipe_escaped_and_newline_collapsed(self):
-        self.assertEqual(dictionary.clean_cell("a |\nb"), "a \\| b")
+        self.assertEqual(catalog.clean_cell("a |\nb"), "a \\| b")
 
     def test_strips_leading_trailing_whitespace(self):
-        self.assertEqual(dictionary.clean_cell("  hello  "), "hello")
+        self.assertEqual(catalog.clean_cell("  hello  "), "hello")
 
     def test_multiple_spaces_collapsed(self):
-        self.assertEqual(dictionary.clean_cell("a  b   c"), "a b c")
+        self.assertEqual(catalog.clean_cell("a  b   c"), "a b c")
 
 
 class TestBuildRowCleaning(unittest.TestCase):
     def test_description_cleaned(self):
-        row = dictionary.build_row(
+        row = catalog.build_row(
             "skill", "x | y\nz", "auto", "✅ any", "~1k / ~10", "stable", "MIT",
             "2026-07-11", "o/r", "https://github.com/o/r",
         )
@@ -280,7 +381,7 @@ class TestBuildRowCleaning(unittest.TestCase):
 
     def test_non_github_url_raises(self):
         with self.assertRaises(ValueError):
-            dictionary.build_row(
+            catalog.build_row(
                 "skill", "desc", "auto", "✅ any", "~1k / ~10", "stable", "MIT",
                 "2026-07-11", "o/r", "https://evil.com/o/r",
             )
@@ -289,22 +390,22 @@ class TestBuildRowCleaning(unittest.TestCase):
 class TestValidateFields(unittest.TestCase):
     def test_bad_category_raises(self):
         with self.assertRaises(ValueError):
-            dictionary.validate_fields("🚀 Nope", "CC", "stable", "auto")
+            catalog.validate_fields("🚀 Nope", "CC", "stable", "auto")
 
     def test_bad_agent_raises(self):
         with self.assertRaises(ValueError):
-            dictionary.validate_fields("🧪 Testing", "ZZ", "stable", "auto")
+            catalog.validate_fields("🧪 Testing", "ZZ", "stable", "auto")
 
     def test_bad_maturity_raises(self):
         with self.assertRaises(ValueError):
-            dictionary.validate_fields("🧪 Testing", "CC", "legacy", "auto")
+            catalog.validate_fields("🧪 Testing", "CC", "legacy", "auto")
 
     def test_bad_trigger_raises(self):
         with self.assertRaises(ValueError):
-            dictionary.validate_fields("🧪 Testing", "CC", "stable", "weekly")
+            catalog.validate_fields("🧪 Testing", "CC", "stable", "weekly")
 
     def test_valid_fields_no_raise(self):
-        dictionary.validate_fields("🧪 Testing", "CC, CX", "stable", "auto")
+        catalog.validate_fields("🧪 Testing", "CC, CX", "stable", "auto")
 
 
 SAMPLE_COLLECTIONS = """## 📦 Skill Collections & Registries
@@ -473,42 +574,79 @@ class TestLastEdit(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError):
             dictionary.last_edit_from_commits("o/r", "main", "x", fetcher=fetcher)
 
+def _skill(name="alpha", url="https://github.com/a/r/tree/main/skills/alpha", **over):
+    skill = {
+        "name": name, "description": "A", "category": "🧪 Testing", "trigger": "auto",
+        "agents": ["✅ any"], "maturity": "stable", "license": "MIT", "last_edit": "2026-01-05",
+        "cost": {"invoke": 1000, "always_on": 50, "measured": "2026-07"},
+        "repo": {"label": "a/r", "url": url}, "source": "https://raw.githubusercontent.com/a/r/main/SKILL.md",
+    }
+    skill.update(over)
+    return skill
+
+
 class TestRefreshLastEdits(unittest.TestCase):
     def fake_fetch(self, url):
         if "/commits?" not in url:
             raise AssertionError(f"refresh should only hit the commits API, got: {url}")
         return '[{"commit": {"committer": {"date": "2026-07-08T00:00:00Z"}}}]'
 
-    def test_skill_row_uses_commit_date_of_tree_path(self):
-        out = dictionary.refresh_last_edits(SAMPLE_README, fetcher=self.fake_fetch)
-        row = next(l for l in out.splitlines() if l.startswith("| alpha |"))
-        self.assertIn("| 2026-07-08 |", row)
+    def test_tree_link_uses_commit_date_of_its_path(self):
+        seen = []
+        skills = [_skill()]
+        dictionary.refresh_last_edits(skills, fetcher=lambda u: seen.append(u) or self.fake_fetch(u))
+        self.assertEqual(skills[0]["last_edit"], "2026-07-08")
+        self.assertEqual(seen, ["https://api.github.com/repos/a/r/commits?per_page=1&sha=main&path=skills/alpha"])
 
     def test_bare_repo_link_skipped(self):
-        out = dictionary.refresh_last_edits(SAMPLE_README, fetcher=self.fake_fetch)
-        row = next(l for l in out.splitlines() if l.startswith("| zeta |"))
-        self.assertIn("| 2026-01-05 |", row)
+        skills = [_skill(url="https://github.com/z/r")]
+        dictionary.refresh_last_edits(skills, fetcher=self.fake_fetch)
+        self.assertEqual(skills[0]["last_edit"], "2026-01-05")
 
-    def test_collections_and_registries_untouched(self):
-        # Their Last edit cells hold self-updating badges — no API calls, no edits.
-        out = dictionary.refresh_last_edits(SAMPLE_COLLECTIONS, fetcher=self.fake_fetch)
-        self.assertEqual(out, SAMPLE_COLLECTIONS)
-
-    def test_lookup_failure_leaves_row_unchanged(self):
+    def test_lookup_failure_leaves_skill_unchanged(self):
         def fetcher(u):
             raise _http_error(403)
-        out = dictionary.refresh_last_edits(SAMPLE_README, fetcher=fetcher)
-        self.assertEqual(out, SAMPLE_README)
+        skills = [_skill()]
+        dictionary.refresh_last_edits(skills, fetcher=fetcher)
+        self.assertEqual(skills[0]["last_edit"], "2026-01-05")
 
     def test_unexpected_errors_propagate(self):
         def fetcher(u):
             raise RuntimeError("bug, not an API failure")
         with self.assertRaises(RuntimeError):
-            dictionary.refresh_last_edits(SAMPLE_README, fetcher=fetcher)
+            dictionary.refresh_last_edits([_skill()], fetcher=fetcher)
 
-    def test_only_changes_last_edit_cells(self):
-        out = dictionary.refresh_last_edits(SAMPLE_README, fetcher=self.fake_fetch)
-        self.assertEqual(out.replace("| 2026-07-08 |", "| 2026-01-05 |"), SAMPLE_README)
+
+class TestRemeasureSkills(unittest.TestCase):
+    SKILL_MD = "---\nname: alpha\ndescription: A\n---\n" + ("w " * 2000)
+
+    def test_changed_cost_updates_cost_and_month(self):
+        skills = [_skill()]
+        dictionary.remeasure_skills(skills, "2026-09", fetcher=lambda u: self.SKILL_MD)
+        self.assertEqual(catalog.cost_cell(skills[0]["cost"]["invoke"], skills[0]["cost"]["always_on"]), "~2.6k / ~10")
+        self.assertEqual(skills[0]["cost"]["measured"], "2026-09")
+
+    def test_same_rendered_cost_keeps_old_month(self):
+        skills = [_skill(cost={"invoke": 2610, "always_on": 3, "measured": "2026-07"})]
+        dictionary.remeasure_skills(skills, "2026-09", fetcher=lambda u: self.SKILL_MD)
+        self.assertEqual(skills[0]["cost"], {"invoke": 2610, "always_on": 3, "measured": "2026-07"})
+
+    def test_fetch_failure_skipped(self):
+        def fetcher(u):
+            raise _http_error(404)
+        skills = [_skill()]
+        dictionary.remeasure_skills(skills, "2026-09", fetcher=fetcher)
+        self.assertEqual(skills[0]["cost"]["measured"], "2026-07")
+
+    def test_bad_frontmatter_skipped(self):
+        skills = [_skill()]
+        dictionary.remeasure_skills(skills, "2026-09", fetcher=lambda u: "no frontmatter")
+        self.assertEqual(skills[0]["cost"]["measured"], "2026-07")
+
+    def test_skill_without_source_not_fetched(self):
+        def fetcher(u):
+            raise AssertionError("must not fetch")
+        dictionary.remeasure_skills([_skill(source=None)], "2026-09", fetcher=fetcher)
 
 
 class TestStarsBadge(unittest.TestCase):

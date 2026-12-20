@@ -1,0 +1,22 @@
+{
+  "name": "web-artifacts-builder",
+  "description": "Generates code for elaborate claude.ai artifacts using React and Tailwind",
+  "category": "🌐 Web Development",
+  "trigger": "auto",
+  "agents": [
+    "CC"
+  ],
+  "maturity": "stable",
+  "license": "Apache-2.0",
+  "last_edit": "2026-04-20",
+  "cost": {
+    "invoke": 580,
+    "always_on": 50,
+    "measured": "2026-07"
+  },
+  "repo": {
+    "label": "anthropics/skills",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder"
+  },
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/web-artifacts-builder/SKILL.md"
+}

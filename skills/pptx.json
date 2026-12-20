@@ -1,0 +1,22 @@
+{
+  "name": "pptx",
+  "description": "Creates and edits PowerPoint presentations",
+  "category": "📄 Documents",
+  "trigger": "auto",
+  "agents": [
+    "CC"
+  ],
+  "maturity": "stable",
+  "license": "Source-available†",
+  "last_edit": "2026-11-16",
+  "cost": {
+    "invoke": 5600,
+    "always_on": 160,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "anthropics/skills",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/pptx"
+  },
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/SKILL.md"
+}
