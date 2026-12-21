@@ -1,0 +1,5 @@
+# Skills tagged github-actions
+
+1 skill:
+
+- [github-actions-templates](https://raw.githubusercontent.com/wshobson/agents/main/plugins/cicd-automation/skills/github-actions-templates/SKILL.md): Production-ready GitHub Actions workflows for testing, building, and deploying. Category: ☁️ DevOps & Cloud. Tags: ci-cd, github-actions. Maturity: stable. Install: `npx skills add wshobson/agents --skill github-actions-templates`

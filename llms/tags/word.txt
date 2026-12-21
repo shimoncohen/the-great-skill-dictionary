@@ -1,0 +1,5 @@
+# Skills tagged word
+
+1 skill:
+
+- [docx](https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/SKILL.md): Creates and edits Word documents with tracked changes. Category: 📄 Documents. Tags: office-files, word, writing. Maturity: stable. Install: `npx skills add anthropics/skills --skill docx`

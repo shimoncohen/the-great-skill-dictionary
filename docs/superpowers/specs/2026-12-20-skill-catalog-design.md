@@ -45,7 +45,7 @@ its own PR.
 | Where skill data lives | One JSON file per skill under `skills/`; README tables are generated from them. |
 | Tags | A fixed vocabulary in `tags.json`, grown on purpose in the PR that needs a new tag. CI suggests the closest existing tag. Not GitHub issue labels. |
 | Duplicates | Blocking: CI fails on a shared `source`, and on any pair scoring 0.5 or more (TF-IDF cosine) unless one of the two files declares a relation (`complements` or `replaces`) with a one-sentence reason. The spec's first 0.9 block and 0.6 warning would have caught none of three real copies (0.55 to 0.77). |
-| Search surface | `index.json`, `llms.txt`, a `find` command and a bundled skill. No hosted site or MCP server for now. |
+| Search surface | `index.json`, the llms files, a `find` command and a bundled skill. Agents pick skills by reading the catalog, not by `find`'s word matching: the tag list in `llms.txt`, then the files of the 3 to 5 tags that fit. A tag file over 100 skills splits by a second tag, so no file grows with the catalog. No hosted site, MCP server or embedding index for now. |
 | Grading | The Maturity column stays as is. |
 | skills.sh | Linked, not called: each skill with a `SKILL.md` links to its skills.sh page, which shows live installs and security audits. Stored install counts changed one of 78 test searches, so they were not worth a monthly sweep. |
 
@@ -73,6 +73,16 @@ over name, description and tags, then by maturity, portability and cost; it is i
 first and hands off to `npx skills find` and `npx skills add` for the rest. The README gains an Install column.
 
 A second PR links each skill to its skills.sh page for installs and security audits.
+
+A third PR lets agents reason instead of match words, built for thousands of skills from the start. `llms.txt`
+lists every tag with its count, and `llms/tags/<tag>.txt` lists that tag's skills. The bundled skill picks the 3 to 5
+tags closest in meaning to the request and reads only their files; skills under several of them are the strongest
+matches. A tag file over 100 skills becomes a list of the other tags its skills carry, each pair with its own file,
+splitting again the same way if needed. This needs specific tags, so CONTRIBUTING gains a tagging rule (no umbrella
+tags; broad grouping is the category's job). Reading one full list was rejected because it stops fitting at about 350
+skills, and category files because one category of a big catalog is itself too big. SQLite full-text search was
+rejected because it matches words just like BM25. An embedding index was rejected because every query would need the
+same model, through an API key or a local model download.
 
 ### 4. Duplicate check in CI
 

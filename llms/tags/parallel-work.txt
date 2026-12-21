@@ -1,0 +1,5 @@
+# Skills tagged parallel-work
+
+1 skill:
+
+- [dispatching-parallel-agents](https://raw.githubusercontent.com/obra/superpowers/main/skills/dispatching-parallel-agents/SKILL.md): Splits two or more independent tasks across parallel agents. Category: 🤖 Agents & Orchestration. Tags: subagents, parallel-work. Maturity: stable. Install: `npx skills add obra/superpowers --skill dispatching-parallel-agents`

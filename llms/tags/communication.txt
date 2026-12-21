@@ -1,0 +1,5 @@
+# Skills tagged communication
+
+1 skill:
+
+- [internal-comms](https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/SKILL.md): Drafts status reports, newsletters, and FAQs in a consistent internal voice. Category: 💼 Business & Productivity. Tags: writing, communication. Maturity: stable. Install: `npx skills add anthropics/skills --skill internal-comms`

@@ -1,0 +1,5 @@
+# Skills tagged debugging
+
+1 skill:
+
+- [systematic-debugging](https://raw.githubusercontent.com/obra/superpowers/main/skills/systematic-debugging/SKILL.md): Root-cause-first debugging discipline; forbids guess-and-check fixes. Category: 🛠️ Engineering Workflow. Tags: debugging, guardrails. Maturity: stable. Install: `npx skills add obra/superpowers --skill systematic-debugging`

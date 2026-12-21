@@ -2,10 +2,10 @@
 
 Preferred: open a [Skill submission issue](../../issues/new?template=skill-submission.yml). Automation reads the `SKILL.md`, fills in every field and opens a PR.
 
-For a manual PR, add one file, `skills/<skill-name>.json`, then regenerate. `generate` rewrites the README skill tables, [index.json](index.json) and [llms.txt](llms.txt); don't edit them by hand: CI fails when they don't match `skills/`.
+For a manual PR, add one file, `skills/<skill-name>.json`, then regenerate. `generate` rewrites the README skill tables, [index.json](index.json), [llms.txt](llms.txt) and the tag files under `llms/tags/`; don't edit them by hand: CI fails when they don't match `skills/`.
 
 ```sh
-python3 scripts/dictionary.py generate          # rewrite README tables, index.json and llms.txt from skills/
+python3 scripts/dictionary.py generate          # rewrite README tables, index.json and llms files from skills/
 python3 scripts/dictionary.py generate --check  # what CI runs
 ```
 
@@ -34,6 +34,8 @@ python3 scripts/dictionary.py generate --check  # what CI runs
 2. **Name:** the `name` from the skill's `SKILL.md` frontmatter: lowercase letters, digits and single hyphens, at most 64 characters (the [Agent Skills](https://agentskills.io/specification) rule).
 3. **Category:** one of the README's category headings, emoji included.
    **Tags:** one or more words from [tags.json](tags.json), lowercase with hyphens. Prefer an existing tag; CI names the closest ones when a tag is unknown. To add a new tag, add it to `tags.json` (kept sorted) in the same PR. Issue submissions add new tags for you, unless the tag looks like a typo of an existing one.
+   Tag what the skill does and what it works with, as specifically as a user would say it: a Python linting skill gets `python` and `linting`, not `programming`. Add as many tags as are true of the skill, but no umbrella tags that would fit most skills; broad grouping is the category's job. Agents find skills by reading the files of the few tags that fit a request ([docs/search.md](docs/search.md#how-an-agent-should-read-them)), so a broad tag hides its skills among many others.
+   A tag stays in `tags.json` after its last skill is removed, so it is there to reuse. Until a skill carries it again, it is left out of `llms.txt`, `index.json` and the tag files.
 4. **Trigger:** `manual` (user runs a slash command) / `auto` (model activates it when relevant) / `always-on` (hook or system-level, active every turn).
 5. **Agents:** `["✅ any"]` if the skill is plain portable markdown; otherwise the tested or restricted agents as legend codes (e.g. `["CC", "CX"]`).
 6. **Cost:** approximate token counts as integers; the README rounds them.

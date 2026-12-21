@@ -1,5 +1,5 @@
-"""Skill catalog: one JSON file per skill under skills/, rendered into the README tables,
-index.json and llms.txt."""
+"""Skill catalog: one JSON file per skill under skills/, rendered into the README tables
+and index.json; scripts/outputs.py writes them with the llms files."""
 import difflib
 import json
 import os
@@ -9,8 +9,6 @@ SKILLS_DIR = "skills"
 TAGS_FILE = "tags.json"
 README = "README.md"
 INDEX_FILE = "index.json"
-LLMS_FILE = "llms.txt"
-RAW_BASE = "https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main"
 PLACEHOLDER = "No skills cataloged yet — [contribute](#contributing)!"
 TABLE_HEADER = (
     "| Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) "
@@ -286,47 +284,3 @@ def render_index(skills):
                    for s in sorted(skills, key=lambda s: s["name"])],
     }
     return json.dumps(index, indent=2, ensure_ascii=False) + "\n"
-
-
-def render_llms(skills):
-    lines = [
-        "# The Great Skill Dictionary", "",
-        "> A curated, graded catalog of agent skills (SKILL.md) for Claude Code, Codex, Gemini CLI, Copilot CLI "
-        "and other Agent Skills clients. Each skill has a category, tags, maturity, token cost and an install command.",
-        "",
-        f"Every field of every skill is in [index.json]({RAW_BASE}/{INDEX_FILE}). In a clone, "
-        "`python3 scripts/find.py \"<use case>\"` ranks skills for a use case. "
-        "Install one with the `npx skills add` command shown next to it.",
-    ]
-    by_category = {}
-    for skill in skills:
-        by_category.setdefault(skill["category"], []).append(skill)
-    for category in sorted(by_category):
-        lines += ["", f"## {category}", ""]
-        for skill in sorted(by_category[category], key=lambda s: s["name"]):
-            install = install_command(skill)
-            lines.append(
-                f"- [{skill['name']}]({skill['source'] or skill['repo']['url']}): {skill['description'].rstrip('.')}. "
-                f"Tags: {', '.join(skill['tags'])}. Maturity: {skill['maturity']}."
-                + (f" Install: `{install}`" if install else "")
-            )
-    return "\n".join(lines) + "\n"
-
-
-def write_outputs(check=False):
-    """Render README tables, index.json and llms.txt from skills/. Returns the
-    files that were stale; with `check` they are left unwritten."""
-    skills = load_skills()
-    with open(README) as f:
-        readme = f.read()
-    outputs = {README: render_readme(readme, skills), INDEX_FILE: render_index(skills), LLMS_FILE: render_llms(skills)}
-    stale = []
-    for path, content in outputs.items():
-        current = open(path).read() if os.path.exists(path) else None
-        if current == content:
-            continue
-        stale.append(path)
-        if not check:
-            with open(path, "w") as f:
-                f.write(content)
-    return stale

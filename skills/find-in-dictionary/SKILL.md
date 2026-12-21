@@ -11,24 +11,39 @@ agents it was tested on (`CC` Claude Code, `CX` Codex, `GM` Gemini CLI, `CP` Cop
 (on invoke / always on), an install command and a link to its skills.sh page (`skills_sh`), which shows how many
 times it was installed and its security audits.
 
-## 1. Search the catalog
+## 1. Read the catalog
 
-In a clone of the repo, rank skills for the use case:
+Match by meaning, not by words: a user who wants to "make my deck look nicer" needs a slides skill even if neither
+word appears in its description.
+
+No clone is needed: every file below is on the web. In a clone, read the local copies instead.
 
 ```bash
-python3 scripts/find.py "<the user's task in a few words>"
-python3 scripts/find.py "<task>" --agent CC --limit 5     # skills tested on this agent, plus ✅ any
+base=https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main
+curl -fsSL "$base/llms.txt"                 # the tag list: read this first
+curl -fsSL "$base/llms/tags/slides.txt"     # one tag's skills
+curl -fsSL "$base/index.json"               # every field of every skill
+```
+
+1. Pick the 3 to 5 tags closest in meaning to the task, such as `slides`, `presentations` and `ui-design` for the
+   deck above.
+2. Read each tag's file, `llms/tags/<tag>.txt`. Skills listed under several of your
+   tags are the strongest matches.
+3. A tag file with more than 100 skills lists the other tags its skills carry instead: follow the one closest to
+   the task, `llms/tags/<tag>/<other>.txt`.
+4. Nothing fits? Pick a few neighbouring tags and read those.
+
+Recommend only skills named in these files, by the name they give: a skill already installed in your own
+environment is not a catalog entry, even when it has a similar name. Each line gives the skill's name, what it
+does, its category, tags, maturity and install command. For the other fields
+(agents, token cost, license, relations, skills.sh page), look the skill up in `index.json`.
+
+For an exact filter in a clone, `scripts/find.py` matches words, not meaning, so use it to narrow, not to decide:
+
+```bash
 python3 scripts/find.py --tag playwright                   # every skill with a tag
-python3 scripts/find.py "<task>" --json                    # all fields, for further filtering
+python3 scripts/find.py "<task>" --agent CC --limit 20     # skills tested on this agent, plus ✅ any
 ```
-
-Without a clone, fetch the index and match the task against each skill's `name`, `description` and `tags`:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/index.json
-```
-
-`index.json` also lists every tag in use (`tags`, with counts) and every `category`, which helps pick words to search.
 
 ## 2. Pick and present
 

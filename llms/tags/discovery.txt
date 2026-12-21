@@ -1,0 +1,5 @@
+# Skills tagged discovery
+
+1 skill:
+
+- [find-skills](https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md): Discovers and installs skills from the open ecosystem when you ask "how do I X". Category: 🧩 Meta. Tags: skills, discovery. Maturity: stable. Install: `npx skills add vercel-labs/skills --skill find-skills`

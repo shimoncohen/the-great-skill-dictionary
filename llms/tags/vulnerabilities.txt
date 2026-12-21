@@ -1,0 +1,6 @@
+# Skills tagged vulnerabilities
+
+2 skills:
+
+- [differential-review](https://raw.githubusercontent.com/trailofbits/skills/main/plugins/differential-review/skills/differential-review/SKILL.md): Security-focused review of diffs: hunts vulnerabilities introduced by a change. Category: 🔒 Security. Tags: code-review, vulnerabilities. Maturity: stable. Install: `npx skills add trailofbits/skills --skill differential-review`
+- [semgrep](https://raw.githubusercontent.com/trailofbits/skills/main/plugins/static-analysis/skills/semgrep/SKILL.md): Authors and refines Semgrep static-analysis rules. Category: 🔒 Security. Tags: static-analysis, vulnerabilities. Maturity: stable. Install: `npx skills add trailofbits/skills --skill semgrep`

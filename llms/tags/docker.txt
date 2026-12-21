@@ -1,0 +1,5 @@
+# Skills tagged docker
+
+1 skill:
+
+- [docker-compose-patterns](https://raw.githubusercontent.com/docker/skills/main/skills/docker-compose-patterns/SKILL.md): Creates, changes, and debugs Docker Compose setups, with a compose validation script. Category: ☁️ DevOps & Cloud. Tags: docker, containers. Maturity: stable. Install: `npx skills add docker/skills --skill docker-compose-patterns`

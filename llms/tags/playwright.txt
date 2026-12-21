@@ -1,0 +1,6 @@
+# Skills tagged playwright
+
+2 skills:
+
+- [playwright-cli](https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md): Automates browser interactions and web testing through the Playwright CLI. Category: ⚙️ Automation & Scheduling. Tags: browser-automation, playwright. Maturity: stable. Install: `npx skills add microsoft/playwright-cli --skill playwright-cli`
+- [webapp-testing](https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md): Drives and tests local web apps with Playwright. Category: 🧪 Testing. Tags: e2e-testing, playwright, frontend. Maturity: stable. Install: `npx skills add anthropics/skills --skill webapp-testing`

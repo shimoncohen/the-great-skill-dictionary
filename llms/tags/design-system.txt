@@ -1,0 +1,5 @@
+# Skills tagged design-system
+
+1 skill:
+
+- [brand-guidelines](https://raw.githubusercontent.com/anthropics/skills/main/skills/brand-guidelines/SKILL.md): Applies Anthropic brand colors and typography to artifacts. Category: 💼 Business & Productivity. Tags: branding, design-system, artifacts. Maturity: stable. Install: `npx skills add anthropics/skills --skill brand-guidelines`

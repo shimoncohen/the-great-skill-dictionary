@@ -176,6 +176,7 @@ jobs:
             README.md
             index.json
             llms.txt
+            llms/
             skills/
             tags.json
 

@@ -1,0 +1,5 @@
+# Skills tagged literature-review
+
+1 skill:
+
+- [literature-review](https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/literature-review/SKILL.md): Systematic, scoping, and narrative literature reviews over PubMed, arXiv, and Semantic Scholar. Category: 🔍 Research. Tags: literature-review, citations. Maturity: stable. Install: `npx skills add K-Dense-AI/scientific-agent-skills --skill literature-review`

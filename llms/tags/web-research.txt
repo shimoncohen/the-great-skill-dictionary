@@ -1,0 +1,5 @@
+# Skills tagged web-research
+
+1 skill:
+
+- [deep-research](https://raw.githubusercontent.com/affaan-m/ECC/main/.agents/skills/deep-research/SKILL.md): Multi-source web research with cited reports, using the Firecrawl and Exa MCP servers. Category: 🔍 Research. Tags: web-research, citations. Maturity: stable. Install: `npx skills add affaan-m/ECC --skill deep-research`

@@ -1,0 +1,5 @@
+# Skills tagged pdf
+
+1 skill:
+
+- [pdf](https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md): Generates and manipulates PDFs: forms, merging, extraction. Category: 📄 Documents. Tags: office-files, pdf, forms. Maturity: stable. Install: `npx skills add anthropics/skills --skill pdf`

@@ -1,0 +1,6 @@
+# Skills tagged data
+
+2 skills:
+
+- [exploratory-data-analysis](https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/exploratory-data-analysis/SKILL.md): Bounded local profiling of CSV, TSV, JSON, and other scientific data files. Category: 📊 Data & Analytics. Tags: data, data-analysis. Maturity: stable. Install: `npx skills add K-Dense-AI/scientific-agent-skills --skill exploratory-data-analysis`
+- [xlsx](https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md): Creates and edits Excel spreadsheets with formulas. Category: 📄 Documents. Tags: office-files, spreadsheets, data. Maturity: stable. Install: `npx skills add anthropics/skills --skill xlsx`

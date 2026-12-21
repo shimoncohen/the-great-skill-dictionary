@@ -1,0 +1,5 @@
+# Skills tagged presentations
+
+1 skill:
+
+- [pptx](https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/SKILL.md): Creates and edits PowerPoint presentations. Category: 📄 Documents. Tags: office-files, presentations, slides. Maturity: stable. Install: `npx skills add anthropics/skills --skill pptx`

@@ -9,6 +9,7 @@ import catalog
 import dictionary
 import duplicates
 import find
+import outputs
 
 
 class TestFrontmatter(unittest.TestCase):
@@ -374,8 +375,30 @@ class TestCommandsOnSkillFiles(unittest.TestCase):
         self.assertEqual([s["name"] for s in index["skills"]], ["mid"])
         self.assertEqual(index["skills"][0]["install"], "npx skills add a/r --skill mid")
         with open("llms.txt") as f:
+            self.assertIn("- brand-new: 1\n", f.read())
+        with open("llms/tags/brand-new.txt") as f:
             self.assertIn("- [mid](https://raw.githubusercontent.com/a/r/main/skills/alpha/SKILL.md): Does things.",
                           f.read())
+
+    def test_a_tag_no_skill_uses_stays_in_the_vocabulary_but_not_in_the_llms_files(self):
+        catalog.save_skill(_skill("mid"))
+        dictionary.cmd_generate(check=False)
+        self.assertEqual(catalog.load_tags(), ["security", "testing"])
+        with open("llms.txt") as f:
+            self.assertNotIn("security", f.read())
+        self.assertFalse(os.path.exists("llms/tags/security.txt"))
+
+    def test_generate_removes_tag_files_and_folders_no_skill_uses(self):
+        catalog.save_skill(_skill("mid"))
+        os.makedirs("llms/tags/old-tag")
+        with open("llms/tags/old-tag/other.txt", "w") as f:
+            f.write("stale\n")
+        with self.assertRaises(SystemExit):
+            dictionary.cmd_generate(check=True)
+        self.assertTrue(os.path.exists("llms/tags/old-tag/other.txt"))
+        dictionary.cmd_generate(check=False)
+        self.assertEqual(os.listdir("llms/tags"), ["testing.txt"])
+        dictionary.cmd_generate(check=True)
 
     def test_add_writes_skill_file_and_readme_row(self):
         dictionary.cmd_add("issue.md", "2026-12")
@@ -988,14 +1011,48 @@ class TestIndexAndLlms(unittest.TestCase):
         self.assertEqual(index["skills"][0]["skills_sh"], "https://skills.sh/ab/repo/alpha")
         self.assertIsNone(index["skills"][1]["skills_sh"])
 
-    def test_llms_groups_by_category_and_links_skill_md_or_repo(self):
-        text = catalog.render_llms(self.skills())
+    def test_llms_index_lists_every_tag_with_its_count(self):
+        text = outputs.render_llms(self.skills())
         self.assertTrue(text.startswith("# The Great Skill Dictionary\n\n> "))
-        self.assertLess(text.index("## 🔍 Research"), text.index("## 🧪 Testing"))
-        self.assertIn("- [alpha](https://raw.githubusercontent.com/a/r/main/SKILL.md): A. Tags: testing. "
-                      "Maturity: stable. Install: `npx skills add a/r --skill alpha`", text)
-        self.assertIn("- [zeta](https://github.com/z/r): Ends with a period. Tags: testing, browser. "
-                      "Maturity: stable.\n", text)
+        self.assertIn("The catalog has 2 skills under 2 tags.", text)
+        self.assertIn(f"`{outputs.RAW_BASE}/llms/tags/<tag>.txt`", text)
+        self.assertTrue(text.endswith("## Tags\n\n- browser: 1\n- testing: 2\n"))
+        self.assertNotIn("- [zeta]", text)
+
+    def test_tag_files_hold_only_their_skills_and_link_skill_md_or_repo(self):
+        files = outputs.llms_outputs(self.skills())
+        self.assertEqual(sorted(files), ["llms.txt", "llms/tags/browser.txt", "llms/tags/testing.txt"])
+        self.assertTrue(files["llms/tags/browser.txt"].startswith("# Skills tagged browser\n\n1 skill:\n"))
+        self.assertNotIn("- [alpha](", files["llms/tags/browser.txt"])
+        self.assertIn("- [alpha](https://raw.githubusercontent.com/a/r/main/SKILL.md): A. Category: 🔍 Research. "
+                      "Tags: testing. Maturity: stable. Install: `npx skills add a/r --skill alpha`\n",
+                      files["llms/tags/testing.txt"])
+        self.assertIn("- [zeta](https://github.com/z/r): Ends with a period. Category: 🧪 Testing. "
+                      "Tags: testing, browser. Maturity: stable.\n", files["llms/tags/testing.txt"])
+
+    @mock.patch.object(outputs, "SPLIT_AT", 2)
+    def test_a_tag_over_the_limit_splits_by_the_other_tags(self):
+        skills = [_skill("a", tags=["py", "lint"]), _skill("b", tags=["py", "test"]),
+                  _skill("c", tags=["py", "test", "lint"]), _skill("d", tags=["py"])]
+        files = outputs.llms_outputs(skills)
+        index = files["llms/tags/py.txt"]
+        self.assertIn("4 skills, too many for one file.", index)
+        self.assertIn(f"`{outputs.RAW_BASE}/llms/tags/py/<tag>.txt`", index)
+        self.assertIn("- lint: 2\n- test: 2\n", index)
+        self.assertIn("## Skills with no other tag\n\n- [d](", index)
+        self.assertNotIn("- [a](", index)
+        self.assertTrue(files["llms/tags/py/test.txt"].startswith("# Skills tagged py and test\n\n2 skills:\n"))
+        self.assertIn("- [b](", files["llms/tags/py/test.txt"])
+        self.assertNotIn("- [a](", files["llms/tags/py/test.txt"])
+        self.assertIn("llms/tags/py/lint.txt", files)
+
+    @mock.patch.object(outputs, "SPLIT_AT", 1)
+    def test_splitting_recurses_until_each_file_fits(self):
+        skills = [_skill("a", tags=["py", "test", "lint"]), _skill("b", tags=["py", "test", "lint"])]
+        files = outputs.llms_outputs(skills)
+        self.assertIn("- lint: 2\n", files["llms/tags/py/test.txt"])
+        self.assertIn("- [a](", files["llms/tags/py/test/lint.txt"])
+        self.assertIn("## Skills with no other tag", files["llms/tags/py/test/lint.txt"])
 
 
 def _hit_names(hits):

@@ -1,0 +1,5 @@
+# Skills tagged output-style
+
+1 skill:
+
+- [caveman](https://raw.githubusercontent.com/JuliusBrussee/caveman/main/skills/caveman/SKILL.md): Compressed replies, ~75% fewer output tokens, full technical accuracy kept. Category: 🪙 Token Reduction. Tags: tokens, output-style. Maturity: stable. Install: `npx skills add JuliusBrussee/caveman --skill caveman`
