@@ -137,6 +137,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/dictionary.py add --kind "$KIND" --issue-body /tmp/issue-body.md --date "$(date -u +%Y-%m)"
 
+      # The PR is opened either way; its CI fails until the maintainer declares a relation or drops the skill.
+      - name: Check for duplicate skills
+        id: duplicates
+        if: env.KIND == 'skill'
+        continue-on-error: true
+        run: python3 scripts/duplicates.py > /tmp/duplicates.txt 2>&1
+
       # SUBMISSION_PAT (fine-grained, this repo only) instead of GITHUB_TOKEN:
       # PRs authored via the PAT trigger CI normally (required for the merge
       # queue) and avoid the GITHUB_TOKEN suppression quirks (checks parked
@@ -193,6 +200,20 @@ jobs:
             --subject "feat: add $KIND $NAME (#$PR_NUMBER)" \
             --body "Generated from issue #$ISSUE; auto-merged at $STARS stars. Closes #$ISSUE"
           gh issue comment "$ISSUE" --repo "$REPO" --body "Auto-merge armed for $PR_URL — repository has $STARS stars (threshold: 1000). GitHub lands it once CI passes."
+
+      - name: Comment duplicate warning on issue
+        if: steps.duplicates.outcome == 'failure' && steps.pr.outputs.pull-request-operation == 'created'
+        env:
+          PR_URL: ${{ steps.pr.outputs.pull-request-url }}
+        run: |
+          {
+            echo "This skill looks like one already in the catalog, so CI on $PR_URL fails until that is settled:"
+            echo
+            echo '```'
+            cat /tmp/duplicates.txt
+            echo '```'
+          } > /tmp/duplicates-comment.md
+          gh issue comment "$ISSUE" --repo "$REPO" --body-file /tmp/duplicates-comment.md
 
       - name: Comment on issue
         if: steps.pr.outputs.pull-request-operation == 'created' && steps.add.outputs.automerge != 'true'

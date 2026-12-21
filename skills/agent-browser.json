@@ -21,5 +21,12 @@
     "label": "vercel-labs/agent-browser",
     "url": "https://github.com/vercel-labs/agent-browser/tree/main/skills/agent-browser"
   },
-  "source": "https://raw.githubusercontent.com/vercel-labs/agent-browser/main/skills/agent-browser/SKILL.md"
+  "source": "https://raw.githubusercontent.com/vercel-labs/agent-browser/main/skills/agent-browser/SKILL.md",
+  "relations": [
+    {
+      "skill": "playwright-cli",
+      "kind": "complements",
+      "reason": "Vercel's agent-browser is a browser CLI made for agents; Microsoft's playwright-cli drives Playwright for tests and automation."
+    }
+  ]
 }

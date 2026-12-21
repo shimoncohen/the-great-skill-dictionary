@@ -30,10 +30,12 @@ CATEGORIES = {
 AGENT_CODES = {"✅ any", "CC", "CX", "GM", "CP"}
 MATURITIES = {"stable", "beta", "experimental", "archived"}
 TRIGGERS = {"auto", "manual", "always-on"}
+RELATION_KINDS = {"complements", "replaces"}
 
 # Field order of a skill file, so every file diffs the same way.
 FIELDS = ("name", "description", "category", "tags", "trigger", "agents", "maturity",
           "license", "last_edit", "cost", "repo", "source")
+OPTIONAL_FIELDS = ("relations",)
 
 # SECURITY: the name comes from an untrusted SKILL.md and becomes a file name.
 # This is the Agent Skills spec's own rule (lowercase, digits, single hyphens),
@@ -141,6 +143,23 @@ def validate_skill(skill):
     # The monthly sweep fetches `source` in CI, so hand-written files must not point elsewhere.
     if skill["source"] is not None and not skill["source"].startswith("https://raw.githubusercontent.com/"):
         raise ValueError(f"source must be null or a raw.githubusercontent.com URL: {skill['name']}")
+    if "relations" in skill:
+        validate_relations(skill)
+
+
+def validate_relations(skill):
+    relations = skill["relations"]
+    if not (isinstance(relations, list) and relations):
+        raise ValueError(f"relations must be a non-empty list when present: {skill['name']}")
+    for r in relations:
+        if not (isinstance(r, dict) and set(r) == {"skill", "kind", "reason"} and isinstance(r["skill"], str)
+                and _NAME_RE.match(r["skill"]) and r["kind"] in RELATION_KINDS
+                and isinstance(r["reason"], str) and r["reason"].strip()):
+            raise ValueError(f"each relation needs skill, kind ({' or '.join(sorted(RELATION_KINDS))}) "
+                             f"and a reason: {skill['name']}")
+    targets = [r["skill"] for r in relations]
+    if len(set(targets)) != len(targets):
+        raise ValueError(f"relations name a skill more than once: {skill['name']}")
 
 
 def load_tags(tags_file=TAGS_FILE):
@@ -194,7 +213,7 @@ def save_skill(skill, skills_dir=SKILLS_DIR):
     validate_skill(skill)
     os.makedirs(skills_dir, exist_ok=True)
     with open(skill_path(skill["name"], skills_dir), "w") as f:
-        json.dump({k: skill[k] for k in FIELDS}, f, indent=2, ensure_ascii=False)
+        json.dump({k: skill[k] for k in FIELDS + OPTIONAL_FIELDS if k in skill}, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
 
@@ -262,7 +281,8 @@ def render_index(skills):
     index = {
         "categories": sorted(CATEGORIES),
         "tags": dict(sorted(tag_counts.items())),
-        "skills": [dict({k: s[k] for k in FIELDS}, install=install_command(s), skills_sh=skills_sh_url(s))
+        "skills": [dict({k: s[k] for k in FIELDS}, relations=s.get("relations", []), install=install_command(s),
+                        skills_sh=skills_sh_url(s))
                    for s in sorted(skills, key=lambda s: s["name"])],
     }
     return json.dumps(index, indent=2, ensure_ascii=False) + "\n"

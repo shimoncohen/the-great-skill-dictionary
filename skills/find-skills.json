@@ -22,5 +22,12 @@
     "label": "vercel-labs/skills",
     "url": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills"
   },
-  "source": "https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md"
+  "source": "https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md",
+  "relations": [
+    {
+      "skill": "skill-creator",
+      "kind": "complements",
+      "reason": "find-skills finds an existing skill to install; skill-creator makes a new one when none fits."
+    }
+  ]
 }

@@ -22,5 +22,12 @@
     "label": "anthropics/skills",
     "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator"
   },
-  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md"
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md",
+  "relations": [
+    {
+      "skill": "writing-skills",
+      "kind": "complements",
+      "reason": "Anthropic's skill-creator guides creating and packaging a new skill; obra's writing-skills covers authoring practice and testing a skill TDD-style."
+    }
+  ]
 }

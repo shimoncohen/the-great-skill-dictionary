@@ -43,7 +43,8 @@ fix is a tag that names what it does (`slides` on `pptx`), not a change to the r
 when any of them is out of date.
 
 - **[index.json](../index.json):** `categories`, `tags` (each tag in use with how many skills carry it) and `skills`.
-  Each skill has every field of its file under `skills/`, plus `install`: the `npx skills add` command, and
+  Each skill has every field of its file under `skills/`, `relations` (empty when the file declares none, see
+  [duplicates.md](duplicates.md)), plus `install`: the `npx skills add` command, and
   `skills_sh`: the skill's [skills.sh](https://skills.sh) page, which shows its install count and its security audits
   from skills.sh's partners (Gen Agent Trust Hub, Socket, Snyk and others), each linking to its report. Both are
   `null` when the skill has no `SKILL.md`.

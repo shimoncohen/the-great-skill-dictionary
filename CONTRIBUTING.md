@@ -46,6 +46,7 @@ python3 scripts/dictionary.py generate --check  # what CI runs
 9. **Last edit:** `YYYY-MM-DD` of the newest upstream commit touching the skill's directory. Use `—` if unknown — the monthly sweep fills and refreshes it for skills whose `repo.url` is a GitHub tree link. Submit skill URLs from the default branch or a tag; branch names containing `/` can't be resolved and show `—`.
 10. **Repo:** `url` must start with `https://github.com/`; link the skill's directory (a tree link) when it has one. `label` is the link text.
 11. **Source:** the raw `SKILL.md` URL the monthly sweep re-measures costs from, or `null` when there is none.
+12. **Relations (optional):** CI fails when a skill looks like one already listed, or shares its `source`. If both belong in the catalog, add a `relations` list to either file naming the other skill as `complements` or `replaces`, with a one-sentence reason; [docs/duplicates.md](docs/duplicates.md) shows the format.
 
 ## Collections, registries & plugin rows
 

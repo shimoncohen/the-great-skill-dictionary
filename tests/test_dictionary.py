@@ -7,6 +7,7 @@ import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 import catalog
 import dictionary
+import duplicates
 import find
 
 
@@ -260,6 +261,13 @@ class TestSkillFiles(unittest.TestCase):
         with open(os.path.join(self.dir, "alpha.json")) as f:
             self.assertEqual(tuple(json.load(f)), catalog.FIELDS)
 
+    def test_relations_saved_last_and_only_when_present(self):
+        skill = _skill(relations=[_relation()])
+        catalog.save_skill(skill, self.dir)
+        with open(os.path.join(self.dir, "alpha.json")) as f:
+            self.assertEqual(tuple(json.load(f)), (*catalog.FIELDS, "relations"))
+        self.assertEqual(self.load(), [skill])
+
     def test_file_name_must_match_skill_name(self):
         catalog.save_skill(_skill(), self.dir)
         os.rename(os.path.join(self.dir, "alpha.json"), os.path.join(self.dir, "beta.json"))
@@ -288,6 +296,12 @@ class TestSkillFiles(unittest.TestCase):
             "no tags": _skill(tags=[]),
             "repeated tag": _skill(tags=["testing", "testing"]),
             "tag format": _skill(tags=["Has Space"]),
+            "empty relations": _skill(relations=[]),
+            "relation kind": _skill(relations=[_relation(kind="similar")]),
+            "relation without reason": _skill(relations=[_relation(reason=" ")]),
+            "relation extra key": _skill(relations=[dict(_relation(), note="x")]),
+            "relation target name": _skill(relations=[_relation(skill="../evil")]),
+            "repeated relation": _skill(relations=[_relation(), _relation()]),
         }
         for label, skill in bad.items():
             with self.subTest(label), self.assertRaises(ValueError):
@@ -677,6 +691,10 @@ def _skill(name="alpha", url="https://github.com/a/r/tree/main/skills/alpha", **
     return skill
 
 
+def _relation(skill="beta", kind="complements", reason="Each does something the other does not."):
+    return {"skill": skill, "kind": kind, "reason": reason}
+
+
 class TestRefreshLastEdits(unittest.TestCase):
     def fake_fetch(self, url):
         if "/commits?" not in url:
@@ -957,7 +975,12 @@ class TestIndexAndLlms(unittest.TestCase):
         self.assertEqual([s["name"] for s in index["skills"]], ["alpha", "zeta"])
         self.assertEqual(index["skills"][0]["install"], "npx skills add a/r --skill alpha")
         self.assertIsNone(index["skills"][1]["install"])
-        self.assertEqual(list(index["skills"][0]), [*catalog.FIELDS, "install", "skills_sh"])
+        self.assertEqual(list(index["skills"][0]), [*catalog.FIELDS, "relations", "install", "skills_sh"])
+        self.assertEqual(index["skills"][0]["relations"], [])
+
+    def test_index_carries_declared_relations(self):
+        index = json.loads(catalog.render_index([_skill(relations=[_relation()])]))
+        self.assertEqual(index["skills"][0]["relations"], [_relation()])
 
     def test_index_links_the_lowercased_skills_sh_page_when_installable(self):
         skills = [_skill(url="https://github.com/Ab/Repo/tree/main/alpha"), _skill("bare", source=None)]
@@ -1041,6 +1064,71 @@ class TestFind(unittest.TestCase):
             with mock.patch("sys.stderr") as err:
                 self.assertEqual(find.main(["quantum", "--index", path]), 1)
             self.assertIn("npx skills find quantum", "".join(c.args[0] for c in err.write.call_args_list))
+
+
+class TestDuplicates(unittest.TestCase):
+    PDF = "Extracts text and tables from PDF files, fills PDF forms, merges and splits PDF documents"
+
+    def skills(self, **pdf_copy):
+        return [
+            _skill("pdf", description=self.PDF, tags=["pdf", "documents"]),
+            _skill("pdf-tools", description=self.PDF, tags=["pdf", "documents"],
+                   source="https://raw.githubusercontent.com/o/p/main/SKILL.md", **pdf_copy),
+            _skill("helm", description="Writes and lints Helm charts for Kubernetes", tags=["kubernetes"],
+                   source="https://raw.githubusercontent.com/h/c/main/SKILL.md"),
+            _skill("slides", description="Creates PowerPoint presentations", tags=["slides"],
+                   source="https://raw.githubusercontent.com/s/p/main/SKILL.md"),
+        ]
+
+    def test_undeclared_lookalike_fails_with_the_line_to_add(self):
+        found = duplicates.problems(self.skills())
+        self.assertEqual(len(found), 1)
+        self.assertIn("pdf and pdf-tools look alike", found[0])
+        self.assertIn('{"skill": "pdf-tools", "kind": "complements"', found[0])
+
+    def test_relation_declared_on_either_side_clears_the_pair(self):
+        self.assertEqual(duplicates.problems(self.skills(relations=[_relation("pdf")])), [])
+        skills = self.skills()
+        skills[0]["relations"] = [_relation("pdf-tools")]
+        self.assertEqual(duplicates.problems(skills), [])
+
+    def test_unrelated_skills_score_below_the_limit(self):
+        self.assertEqual(duplicates.similar_pairs(self.skills()[2:]), [])
+
+    def test_score_at_the_limit_counts(self):
+        score = duplicates.similar_pairs(self.skills(), threshold=0)[0][0]
+        self.assertEqual(len(duplicates.similar_pairs(self.skills(), threshold=score)), 1)
+
+    def test_same_source_fails_even_when_declared(self):
+        skills = self.skills(relations=[_relation("pdf")])
+        skills[1]["source"] = skills[0]["source"]
+        found = duplicates.problems(skills)
+        self.assertEqual(len(found), 1)
+        self.assertIn("pdf and pdf-tools have the same source", found[0])
+
+    def test_skills_without_source_never_clash_on_it(self):
+        skills = [_skill("a", source=None, tags=["x"]), _skill("b", source=None, description="B", tags=["y"])]
+        self.assertEqual(duplicates.source_problems(skills), [])
+
+    def test_bad_relation_targets(self):
+        cases = {
+            "not in the catalog": _relation("nope"),
+            "relates to itself": _relation("pdf-tools"),
+            "set the maturity in skills/pdf.json to archived": _relation("pdf", kind="replaces"),
+        }
+        for message, relation in cases.items():
+            with self.subTest(message):
+                found = duplicates.relation_problems(self.skills(relations=[relation]))
+                self.assertEqual(len(found), 1)
+                self.assertIn(message, found[0])
+
+    def test_replacing_an_archived_skill_passes(self):
+        skills = self.skills(relations=[_relation("pdf", kind="replaces")])
+        skills[0]["maturity"] = "archived"
+        self.assertEqual(duplicates.problems(skills), [])
+
+    def test_catalog_has_no_undeclared_duplicates(self):
+        self.assertEqual(duplicates.problems(catalog.load_skills()), [])
 
 
 if __name__ == "__main__":
