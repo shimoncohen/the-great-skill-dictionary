@@ -20,5 +20,5 @@ jobs:
       - name: Run tests
         run: python3 -m unittest tests.test_dictionary
 
-      - name: README tables match skills/
+      - name: README tables, index.json and llms.txt match skills/
         run: python3 scripts/dictionary.py generate --check

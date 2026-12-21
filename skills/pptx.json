@@ -4,7 +4,8 @@
   "category": "📄 Documents",
   "tags": [
     "office-files",
-    "presentations"
+    "presentations",
+    "slides"
   ],
   "trigger": "auto",
   "agents": [
