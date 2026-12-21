@@ -22,8 +22,8 @@ python3 scripts/find.py [QUERY] [--tag TAG]... [--category TEXT] [--agent CODE] 
 | `--json` | Print the matching skills with all their fields and a `score`. |
 | `--index PATH` | Read another copy of `index.json`. |
 
-It exits with 0 when it prints results and 1 when nothing matches. In that case it suggests `npx skills find`, which
-searches the wider, unvetted skills.sh index.
+Each result shows its install command and its skills.sh page. It exits with 0 when it prints results and 1 when
+nothing matches. In that case it suggests `npx skills find`, which searches the wider, unvetted skills.sh index.
 
 ## How results are ranked
 
@@ -43,7 +43,9 @@ fix is a tag that names what it does (`slides` on `pptx`), not a change to the r
 when any of them is out of date.
 
 - **[index.json](../index.json):** `categories`, `tags` (each tag in use with how many skills carry it) and `skills`.
-  Each skill has every field of its file under `skills/`, plus `install`: the `npx skills add` command, or `null`
-  when the skill has no `SKILL.md`.
+  Each skill has every field of its file under `skills/`, plus `install`: the `npx skills add` command, and
+  `skills_sh`: the skill's [skills.sh](https://skills.sh) page, which shows its install count and its security audits
+  from skills.sh's partners (Gen Agent Trust Hub, Socket, Snyk and others), each linking to its report. Both are
+  `null` when the skill has no `SKILL.md`.
 - **[llms.txt](../llms.txt):** the catalog in the [llms.txt](https://llmstxt.org/) format, one line per skill grouped
   by category, linking to each skill's `SKILL.md`.

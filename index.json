@@ -114,7 +114,8 @@
         "url": "https://github.com/vercel-labs/agent-browser/tree/main/skills/agent-browser"
       },
       "source": "https://raw.githubusercontent.com/vercel-labs/agent-browser/main/skills/agent-browser/SKILL.md",
-      "install": "npx skills add vercel-labs/agent-browser --skill agent-browser"
+      "install": "npx skills add vercel-labs/agent-browser --skill agent-browser",
+      "skills_sh": "https://skills.sh/vercel-labs/agent-browser/agent-browser"
     },
     {
       "name": "android-cli",
@@ -142,7 +143,8 @@
         "url": "https://github.com/android/skills/tree/main/devtools/android-cli"
       },
       "source": "https://raw.githubusercontent.com/android/skills/main/devtools/android-cli/SKILL.md",
-      "install": "npx skills add android/skills --skill android-cli"
+      "install": "npx skills add android/skills --skill android-cli",
+      "skills_sh": "https://skills.sh/android/skills/android-cli"
     },
     {
       "name": "brainstorming",
@@ -170,7 +172,8 @@
         "url": "https://github.com/obra/superpowers"
       },
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/brainstorming/SKILL.md",
-      "install": "npx skills add obra/superpowers --skill brainstorming"
+      "install": "npx skills add obra/superpowers --skill brainstorming",
+      "skills_sh": "https://skills.sh/obra/superpowers/brainstorming"
     },
     {
       "name": "brand-guidelines",
@@ -198,7 +201,8 @@
         "url": "https://github.com/anthropics/skills/tree/main/skills/brand-guidelines"
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/brand-guidelines/SKILL.md",
-      "install": "npx skills add anthropics/skills --skill brand-guidelines"
+      "install": "npx skills add anthropics/skills --skill brand-guidelines",
+      "skills_sh": "https://skills.sh/anthropics/skills/brand-guidelines"
     },
     {
       "name": "caveman",
@@ -225,7 +229,8 @@
         "url": "https://github.com/JuliusBrussee/caveman"
       },
       "source": "https://raw.githubusercontent.com/JuliusBrussee/caveman/main/skills/caveman/SKILL.md",
-      "install": "npx skills add JuliusBrussee/caveman --skill caveman"
+      "install": "npx skills add JuliusBrussee/caveman --skill caveman",
+      "skills_sh": "https://skills.sh/juliusbrussee/caveman/caveman"
     },
     {
       "name": "deep-research",
@@ -254,7 +259,8 @@
         "url": "https://github.com/affaan-m/ECC/tree/main/.agents/skills/deep-research"
       },
       "source": "https://raw.githubusercontent.com/affaan-m/ECC/main/.agents/skills/deep-research/SKILL.md",
-      "install": "npx skills add affaan-m/ECC --skill deep-research"
+      "install": "npx skills add affaan-m/ECC --skill deep-research",
+      "skills_sh": "https://skills.sh/affaan-m/ecc/deep-research"
     },
     {
       "name": "differential-review",
@@ -282,7 +288,8 @@
         "url": "https://github.com/trailofbits/skills/tree/main/plugins/differential-review/skills/differential-review"
       },
       "source": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/differential-review/skills/differential-review/SKILL.md",
-      "install": "npx skills add trailofbits/skills --skill differential-review"
+      "install": "npx skills add trailofbits/skills --skill differential-review",
+      "skills_sh": "https://skills.sh/trailofbits/skills/differential-review"
     },
     {
       "name": "dispatching-parallel-agents",
@@ -312,7 +319,8 @@
         "url": "https://github.com/obra/superpowers/tree/main/skills/dispatching-parallel-agents"
       },
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/dispatching-parallel-agents/SKILL.md",
-      "install": "npx skills add obra/superpowers --skill dispatching-parallel-agents"
+      "install": "npx skills add obra/superpowers --skill dispatching-parallel-agents",
+      "skills_sh": "https://skills.sh/obra/superpowers/dispatching-parallel-agents"
     },
     {
       "name": "doc-coauthoring",
@@ -340,7 +348,8 @@
         "url": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring"
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/doc-coauthoring/SKILL.md",
-      "install": "npx skills add anthropics/skills --skill doc-coauthoring"
+      "install": "npx skills add anthropics/skills --skill doc-coauthoring",
+      "skills_sh": "https://skills.sh/anthropics/skills/doc-coauthoring"
     },
     {
       "name": "docker-compose-patterns",
@@ -367,7 +376,8 @@
         "url": "https://github.com/docker/skills/tree/main/skills/docker-compose-patterns"
       },
       "source": "https://raw.githubusercontent.com/docker/skills/main/skills/docker-compose-patterns/SKILL.md",
-      "install": "npx skills add docker/skills --skill docker-compose-patterns"
+      "install": "npx skills add docker/skills --skill docker-compose-patterns",
+      "skills_sh": "https://skills.sh/docker/skills/docker-compose-patterns"
     },
     {
       "name": "docx",
@@ -395,7 +405,8 @@
         "url": "https://github.com/anthropics/skills/tree/main/skills/docx"
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/SKILL.md",
-      "install": "npx skills add anthropics/skills --skill docx"
+      "install": "npx skills add anthropics/skills --skill docx",
+      "skills_sh": "https://skills.sh/anthropics/skills/docx"
     },
     {
       "name": "exploratory-data-analysis",
@@ -422,7 +433,8 @@
         "url": "https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/exploratory-data-analysis"
       },
       "source": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/exploratory-data-analysis/SKILL.md",
-      "install": "npx skills add K-Dense-AI/scientific-agent-skills --skill exploratory-data-analysis"
+      "install": "npx skills add K-Dense-AI/scientific-agent-skills --skill exploratory-data-analysis",
+      "skills_sh": "https://skills.sh/k-dense-ai/scientific-agent-skills/exploratory-data-analysis"
     },
     {
       "name": "find-skills",
@@ -449,7 +461,8 @@
         "url": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills"
       },
       "source": "https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md",
-      "install": "npx skills add vercel-labs/skills --skill find-skills"
+      "install": "npx skills add vercel-labs/skills --skill find-skills",
+      "skills_sh": "https://skills.sh/vercel-labs/skills/find-skills"
     },
     {
       "name": "frontend-design",
@@ -477,7 +490,8 @@
         "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design"
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md",
-      "install": "npx skills add anthropics/skills --skill frontend-design"
+      "install": "npx skills add anthropics/skills --skill frontend-design",
+      "skills_sh": "https://skills.sh/anthropics/skills/frontend-design"
     },
     {
       "name": "github-actions-templates",
@@ -504,7 +518,8 @@
         "url": "https://github.com/wshobson/agents/tree/main/plugins/cicd-automation/skills/github-actions-templates"
       },
       "source": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/cicd-automation/skills/github-actions-templates/SKILL.md",
-      "install": "npx skills add wshobson/agents --skill github-actions-templates"
+      "install": "npx skills add wshobson/agents --skill github-actions-templates",
+      "skills_sh": "https://skills.sh/wshobson/agents/github-actions-templates"
     },
     {
       "name": "internal-comms",
@@ -531,7 +546,8 @@
         "url": "https://github.com/anthropics/skills/tree/main/skills/internal-comms"
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/SKILL.md",
-      "install": "npx skills add anthropics/skills --skill internal-comms"
+      "install": "npx skills add anthropics/skills --skill internal-comms",
+      "skills_sh": "https://skills.sh/anthropics/skills/internal-comms"
     },
     {
       "name": "karpathy-guidelines",
@@ -558,7 +574,8 @@
         "url": "https://github.com/forrestchang/andrej-karpathy-skills"
       },
       "source": "https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/skills/karpathy-guidelines/SKILL.md",
-      "install": "npx skills add forrestchang/andrej-karpathy-skills --skill karpathy-guidelines"
+      "install": "npx skills add forrestchang/andrej-karpathy-skills --skill karpathy-guidelines",
+      "skills_sh": "https://skills.sh/forrestchang/andrej-karpathy-skills/karpathy-guidelines"
     },
     {
       "name": "literature-review",
@@ -585,7 +602,8 @@
         "url": "https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/literature-review"
       },
       "source": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/literature-review/SKILL.md",
-      "install": "npx skills add K-Dense-AI/scientific-agent-skills --skill literature-review"
+      "install": "npx skills add K-Dense-AI/scientific-agent-skills --skill literature-review",
+      "skills_sh": "https://skills.sh/k-dense-ai/scientific-agent-skills/literature-review"
     },
     {
       "name": "mcp-builder",
@@ -614,7 +632,8 @@
         "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder"
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/SKILL.md",
-      "install": "npx skills add anthropics/skills --skill mcp-builder"
+      "install": "npx skills add anthropics/skills --skill mcp-builder",
+      "skills_sh": "https://skills.sh/anthropics/skills/mcp-builder"
     },
     {
       "name": "obsidian-markdown",
@@ -642,7 +661,8 @@
         "url": "https://github.com/obsidianmd/obsidian-skills/tree/main/plugins/obsidian/skills/obsidian-markdown"
       },
       "source": "https://raw.githubusercontent.com/obsidianmd/obsidian-skills/main/plugins/obsidian/skills/obsidian-markdown/SKILL.md",
-      "install": "npx skills add obsidianmd/obsidian-skills --skill obsidian-markdown"
+      "install": "npx skills add obsidianmd/obsidian-skills --skill obsidian-markdown",
+      "skills_sh": "https://skills.sh/obsidianmd/obsidian-skills/obsidian-markdown"
     },
     {
       "name": "pdf",
@@ -670,7 +690,8 @@
         "url": "https://github.com/anthropics/skills/tree/main/skills/pdf"
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md",
-      "install": "npx skills add anthropics/skills --skill pdf"
+      "install": "npx skills add anthropics/skills --skill pdf",
+      "skills_sh": "https://skills.sh/anthropics/skills/pdf"
     },
     {
       "name": "playwright-cli",
@@ -698,7 +719,8 @@
         "url": "https://github.com/microsoft/playwright-cli/tree/main/skills/playwright-cli"
       },
       "source": "https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md",
-      "install": "npx skills add microsoft/playwright-cli --skill playwright-cli"
+      "install": "npx skills add microsoft/playwright-cli --skill playwright-cli",
+      "skills_sh": "https://skills.sh/microsoft/playwright-cli/playwright-cli"
     },
     {
       "name": "ponytail-lite",
@@ -726,7 +748,8 @@
         "url": "https://github.com/ilindaniel/ponytail-lite"
       },
       "source": null,
-      "install": null
+      "install": null,
+      "skills_sh": null
     },
     {
       "name": "pptx",
@@ -754,7 +777,8 @@
         "url": "https://github.com/anthropics/skills/tree/main/skills/pptx"
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/SKILL.md",
-      "install": "npx skills add anthropics/skills --skill pptx"
+      "install": "npx skills add anthropics/skills --skill pptx",
+      "skills_sh": "https://skills.sh/anthropics/skills/pptx"
     },
     {
       "name": "semgrep",
@@ -782,7 +806,8 @@
         "url": "https://github.com/trailofbits/skills/tree/main/plugins/static-analysis/skills/semgrep"
       },
       "source": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/static-analysis/skills/semgrep/SKILL.md",
-      "install": "npx skills add trailofbits/skills --skill semgrep"
+      "install": "npx skills add trailofbits/skills --skill semgrep",
+      "skills_sh": "https://skills.sh/trailofbits/skills/semgrep"
     },
     {
       "name": "skill-creator",
@@ -809,7 +834,8 @@
         "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator"
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md",
-      "install": "npx skills add anthropics/skills --skill skill-creator"
+      "install": "npx skills add anthropics/skills --skill skill-creator",
+      "skills_sh": "https://skills.sh/anthropics/skills/skill-creator"
     },
     {
       "name": "slack-gif-creator",
@@ -837,7 +863,8 @@
         "url": "https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator"
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/slack-gif-creator/SKILL.md",
-      "install": "npx skills add anthropics/skills --skill slack-gif-creator"
+      "install": "npx skills add anthropics/skills --skill slack-gif-creator",
+      "skills_sh": "https://skills.sh/anthropics/skills/slack-gif-creator"
     },
     {
       "name": "subagent-driven-development",
@@ -867,7 +894,8 @@
         "url": "https://github.com/obra/superpowers/tree/main/skills/subagent-driven-development"
       },
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md",
-      "install": "npx skills add obra/superpowers --skill subagent-driven-development"
+      "install": "npx skills add obra/superpowers --skill subagent-driven-development",
+      "skills_sh": "https://skills.sh/obra/superpowers/subagent-driven-development"
     },
     {
       "name": "supabase-postgres-best-practices",
@@ -895,7 +923,8 @@
         "url": "https://github.com/supabase/agent-skills/tree/main/skills/supabase-postgres-best-practices"
       },
       "source": "https://raw.githubusercontent.com/supabase/agent-skills/main/skills/supabase-postgres-best-practices/SKILL.md",
-      "install": "npx skills add supabase/agent-skills --skill supabase-postgres-best-practices"
+      "install": "npx skills add supabase/agent-skills --skill supabase-postgres-best-practices",
+      "skills_sh": "https://skills.sh/supabase/agent-skills/supabase-postgres-best-practices"
     },
     {
       "name": "swiftui-pro",
@@ -923,7 +952,8 @@
         "url": "https://github.com/twostraws/SwiftUI-Agent-Skill/tree/main/swiftui-pro"
       },
       "source": "https://raw.githubusercontent.com/twostraws/SwiftUI-Agent-Skill/main/swiftui-pro/SKILL.md",
-      "install": "npx skills add twostraws/SwiftUI-Agent-Skill --skill swiftui-pro"
+      "install": "npx skills add twostraws/SwiftUI-Agent-Skill --skill swiftui-pro",
+      "skills_sh": "https://skills.sh/twostraws/swiftui-agent-skill/swiftui-pro"
     },
     {
       "name": "systematic-debugging",
@@ -950,7 +980,8 @@
         "url": "https://github.com/obra/superpowers"
       },
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/systematic-debugging/SKILL.md",
-      "install": "npx skills add obra/superpowers --skill systematic-debugging"
+      "install": "npx skills add obra/superpowers --skill systematic-debugging",
+      "skills_sh": "https://skills.sh/obra/superpowers/systematic-debugging"
     },
     {
       "name": "terraform-style-guide",
@@ -978,7 +1009,8 @@
         "url": "https://github.com/hashicorp/agent-skills/tree/main/plugins/terraform/skills/terraform-style-guide"
       },
       "source": "https://raw.githubusercontent.com/hashicorp/agent-skills/main/plugins/terraform/skills/terraform-style-guide/SKILL.md",
-      "install": "npx skills add hashicorp/agent-skills --skill terraform-style-guide"
+      "install": "npx skills add hashicorp/agent-skills --skill terraform-style-guide",
+      "skills_sh": "https://skills.sh/hashicorp/agent-skills/terraform-style-guide"
     },
     {
       "name": "test-driven-development",
@@ -1006,7 +1038,8 @@
         "url": "https://github.com/obra/superpowers"
       },
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/test-driven-development/SKILL.md",
-      "install": "npx skills add obra/superpowers --skill test-driven-development"
+      "install": "npx skills add obra/superpowers --skill test-driven-development",
+      "skills_sh": "https://skills.sh/obra/superpowers/test-driven-development"
     },
     {
       "name": "vercel-react-best-practices",
@@ -1034,7 +1067,8 @@
         "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices"
       },
       "source": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/react-best-practices/SKILL.md",
-      "install": "npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices"
+      "install": "npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices",
+      "skills_sh": "https://skills.sh/vercel-labs/agent-skills/vercel-react-best-practices"
     },
     {
       "name": "web-artifacts-builder",
@@ -1062,7 +1096,8 @@
         "url": "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder"
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/web-artifacts-builder/SKILL.md",
-      "install": "npx skills add anthropics/skills --skill web-artifacts-builder"
+      "install": "npx skills add anthropics/skills --skill web-artifacts-builder",
+      "skills_sh": "https://skills.sh/anthropics/skills/web-artifacts-builder"
     },
     {
       "name": "web-design-guidelines",
@@ -1091,7 +1126,8 @@
         "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines"
       },
       "source": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/web-design-guidelines/SKILL.md",
-      "install": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines"
+      "install": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines",
+      "skills_sh": "https://skills.sh/vercel-labs/agent-skills/web-design-guidelines"
     },
     {
       "name": "webapp-testing",
@@ -1119,7 +1155,8 @@
         "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing"
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md",
-      "install": "npx skills add anthropics/skills --skill webapp-testing"
+      "install": "npx skills add anthropics/skills --skill webapp-testing",
+      "skills_sh": "https://skills.sh/anthropics/skills/webapp-testing"
     },
     {
       "name": "writing-plans",
@@ -1146,7 +1183,8 @@
         "url": "https://github.com/obra/superpowers"
       },
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-plans/SKILL.md",
-      "install": "npx skills add obra/superpowers --skill writing-plans"
+      "install": "npx skills add obra/superpowers --skill writing-plans",
+      "skills_sh": "https://skills.sh/obra/superpowers/writing-plans"
     },
     {
       "name": "writing-skills",
@@ -1174,7 +1212,8 @@
         "url": "https://github.com/obra/superpowers"
       },
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-skills/SKILL.md",
-      "install": "npx skills add obra/superpowers --skill writing-skills"
+      "install": "npx skills add obra/superpowers --skill writing-skills",
+      "skills_sh": "https://skills.sh/obra/superpowers/writing-skills"
     },
     {
       "name": "xlsx",
@@ -1202,7 +1241,8 @@
         "url": "https://github.com/anthropics/skills/tree/main/skills/xlsx"
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md",
-      "install": "npx skills add anthropics/skills --skill xlsx"
+      "install": "npx skills add anthropics/skills --skill xlsx",
+      "skills_sh": "https://skills.sh/anthropics/skills/xlsx"
     }
   ]
 }

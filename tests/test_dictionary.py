@@ -957,7 +957,13 @@ class TestIndexAndLlms(unittest.TestCase):
         self.assertEqual([s["name"] for s in index["skills"]], ["alpha", "zeta"])
         self.assertEqual(index["skills"][0]["install"], "npx skills add a/r --skill alpha")
         self.assertIsNone(index["skills"][1]["install"])
-        self.assertEqual(list(index["skills"][0])[:-1], list(catalog.FIELDS))
+        self.assertEqual(list(index["skills"][0]), [*catalog.FIELDS, "install", "skills_sh"])
+
+    def test_index_links_the_lowercased_skills_sh_page_when_installable(self):
+        skills = [_skill(url="https://github.com/Ab/Repo/tree/main/alpha"), _skill("bare", source=None)]
+        index = json.loads(catalog.render_index(skills))
+        self.assertEqual(index["skills"][0]["skills_sh"], "https://skills.sh/ab/repo/alpha")
+        self.assertIsNone(index["skills"][1]["skills_sh"])
 
     def test_llms_groups_by_category_and_links_skill_md_or_repo(self):
         text = catalog.render_llms(self.skills())
@@ -1016,6 +1022,11 @@ class TestFind(unittest.TestCase):
             with self.subTest(limit), mock.patch("sys.stderr"), self.assertRaises(SystemExit) as raised:
                 find.parse_args(["x", "--limit", limit])
             self.assertEqual(raised.exception.code, 2)
+
+    def test_hit_links_skills_sh_only_when_installable(self):
+        index = json.loads(catalog.render_index([_skill(), _skill("bare", source=None)]))["skills"]
+        self.assertIn("   installs and security audits: https://skills.sh/a/r/alpha", find.format_hit(1, index[0]))
+        self.assertNotIn("skills.sh", find.format_hit(1, index[1]))
 
     def test_main_exit_codes_and_json(self):
         with tempfile.TemporaryDirectory() as tmp:

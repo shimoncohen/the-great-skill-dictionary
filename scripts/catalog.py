@@ -207,6 +207,14 @@ def install_command(skill):
     return f"npx skills add {owner_repo} --skill {skill['name']}"
 
 
+def skills_sh_url(skill):
+    """The skill's skills.sh page (installs and security audits); None when it has no SKILL.md."""
+    if not skill["source"]:
+        return None
+    owner_repo = "/".join(skill["repo"]["url"].split("/")[3:5])
+    return f"https://skills.sh/{owner_repo}/{skill['name']}".lower()  # skills.sh lowercases ids
+
+
 def skill_row(skill):
     cost = skill["cost"]
     install = install_command(skill)
@@ -254,7 +262,7 @@ def render_index(skills):
     index = {
         "categories": sorted(CATEGORIES),
         "tags": dict(sorted(tag_counts.items())),
-        "skills": [dict({k: s[k] for k in FIELDS}, install=install_command(s))
+        "skills": [dict({k: s[k] for k in FIELDS}, install=install_command(s), skills_sh=skills_sh_url(s))
                    for s in sorted(skills, key=lambda s: s["name"])],
     }
     return json.dumps(index, indent=2, ensure_ascii=False) + "\n"

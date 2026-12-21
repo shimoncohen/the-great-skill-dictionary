@@ -8,7 +8,8 @@ license: MIT
 
 The catalog lists each skill with its category, tags, maturity (`stable`, `beta`, `experimental`, `archived`), the
 agents it was tested on (`CC` Claude Code, `CX` Codex, `GM` Gemini CLI, `CP` Copilot CLI, `✅ any`), its token cost
-(on invoke / always on) and an install command.
+(on invoke / always on), an install command and a link to its skills.sh page (`skills_sh`), which shows how many
+times it was installed and its security audits.
 
 ## 1. Search the catalog
 
@@ -33,6 +34,8 @@ curl -fsSL https://raw.githubusercontent.com/shimoncohen/the-great-skill-diction
 
 Show the user the best two or three: name, one line on what it does, maturity, agents, cost and the install command.
 Prefer `stable` over `beta`, skills tested on the user's agent, and a lower always-on cost when the rest is equal.
+Before recommending one, open its skills.sh page and mention any audit marked as a warning or failure, with the
+reason its report gives.
 Say why each fits the task. If two overlap, say which you would pick and why.
 
 ## 3. Nothing fits? Search the wider ecosystem

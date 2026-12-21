@@ -84,6 +84,8 @@ def format_hit(position, skill):
         f"| cost ~{cost['invoke']} / ~{cost['always_on']} tokens (invoke / always-on)",
         f"   install: {skill['install'] or 'see ' + skill['repo']['url']}",
     ]
+    if skill.get("skills_sh"):
+        lines.append(f"   installs and security audits: {skill['skills_sh']}")
     return "\n".join(lines)
 
 
