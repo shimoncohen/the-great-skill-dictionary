@@ -167,6 +167,8 @@ jobs:
             Closes #${{ env.ISSUE }}
           add-paths: |
             README.md
+            index.json
+            llms.txt
             skills/
             tags.json
 

@@ -1,12 +1,13 @@
-"""Skill dictionary automation: skill files under skills/, rendered into README.md.
+"""Skill dictionary automation: skill files under skills/, rendered into README.md,
+index.json and llms.txt.
 
 Stdlib only. Commands:
   add  --kind KIND --issue-body FILE --date YYYY-MM  (reads GitHub issue-form body;
                                                       KIND: skill|collection|plugin)
   remeasure       --date YYYY-MM                     (refresh token costs and Last edit
                                                       dates in the skill files)
-  generate        [--check]                          (render README tables from skill files;
-                                                      --check fails if README is out of date)
+  generate        [--check]                          (render README tables, index.json and llms.txt;
+                                                      --check fails if any is out of date)
   check                                              (README links, local targets, category TOC)
 """
 import argparse
@@ -19,13 +20,11 @@ import urllib.request
 from urllib.parse import urlsplit
 
 from catalog import (
-    CATEGORIES, clean_cell, closest_tags, cost_cell, load_skills, load_tags,
-    parse_agents, render_readme, save_skill, save_tags, skill_path, validate_fields,
+    CATEGORIES, README, clean_cell, closest_tags, cost_cell, load_skills, load_tags,
+    parse_agents, save_skill, save_tags, skill_path, validate_fields, write_outputs,
 )
 
 # --- Constants ---------------------------------------------------------------
-
-README = "README.md"
 
 # Collections & registries tables (h3 sections under 📦), hand-shaped:
 # Collections:         | Repo | Description | Stars | License | Last edit | Link |
@@ -412,20 +411,6 @@ def submitted_tags(raw):
     return tags, sorted(set(vocabulary) | set(tags))
 
 
-def write_readme(check=False):
-    """Render the README skill tables from skills/. Returns True when the
-    README was stale; with `check` it is left unwritten."""
-    with open(README) as f:
-        text = f.read()
-    new_text = render_readme(text, load_skills())
-    if new_text == text:
-        return False
-    if not check:
-        with open(README, "w") as f:
-            f.write(new_text)
-    return True
-
-
 # --- Commands -----------------------------------------------------------------------
 
 
@@ -464,7 +449,7 @@ def cmd_add(issue_body_file, date):
     }
     save_skill(skill)  # validates tag format before the vocabulary is written
     save_tags(vocabulary)
-    write_readme()
+    write_outputs()
     _write_github_output(name=name, url=dir_url)
     print(f"added: {name} -> {category}")
 
@@ -588,16 +573,17 @@ def cmd_remeasure(date):
     refresh_last_edits(skills)
     for skill in skills:
         save_skill(skill)
-    write_readme()
+    write_outputs()
 
 
 def cmd_generate(check):
-    if not write_readme(check):
-        print("README tables match the skill files")
+    stale = write_outputs(check)
+    if not stale:
+        print("README tables, index.json and llms.txt match the skill files")
     elif check:
-        raise SystemExit("README.md is out of date with skills/: run `python3 scripts/dictionary.py generate`")
+        raise SystemExit(f"out of date with skills/: {', '.join(stale)}; run `python3 scripts/dictionary.py generate`")
     else:
-        print("README tables regenerated")
+        print(f"regenerated: {', '.join(stale)}")
 
 
 def cmd_check():
@@ -626,8 +612,8 @@ def main(argv):
     p_rem = sub.add_parser("remeasure", help="refresh token costs and last-edit dates in skills/")
     p_rem.add_argument("--date", required=True, help="as-of date, YYYY-MM")
 
-    p_gen = sub.add_parser("generate", help="render README skill tables from skills/")
-    p_gen.add_argument("--check", action="store_true", help="fail instead of writing when README is stale")
+    p_gen = sub.add_parser("generate", help="render README tables, index.json and llms.txt from skills/")
+    p_gen.add_argument("--check", action="store_true", help="fail instead of writing when an output is stale")
 
     sub.add_parser("check", help="verify README links, local targets, and category TOC")
 

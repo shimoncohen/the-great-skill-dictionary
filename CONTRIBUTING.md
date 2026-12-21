@@ -2,10 +2,10 @@
 
 Preferred: open a [Skill submission issue](../../issues/new?template=skill-submission.yml). Automation reads the `SKILL.md`, fills in every field and opens a PR.
 
-For a manual PR, add one file, `skills/<skill-name>.json`, then regenerate the README tables. Don't edit the skill tables in [README.md](README.md) by hand: CI fails when they don't match `skills/`.
+For a manual PR, add one file, `skills/<skill-name>.json`, then regenerate. `generate` rewrites the README skill tables, [index.json](index.json) and [llms.txt](llms.txt); don't edit them by hand: CI fails when they don't match `skills/`.
 
 ```sh
-python3 scripts/dictionary.py generate          # rewrite the README tables from skills/
+python3 scripts/dictionary.py generate          # rewrite README tables, index.json and llms.txt from skills/
 python3 scripts/dictionary.py generate --check  # what CI runs
 ```
 

@@ -33,8 +33,10 @@ jobs:
           body: |
             Automated monthly refresh of token counts and Last edit dates in
             `skills/*.json` for every skill with a source URL, with the README
-            tables regenerated (collections/registries carry self-updating
-            badges). Review before merging.
+            tables, index.json and llms.txt regenerated (collections/registries
+            carry self-updating badges). Review before merging.
           add-paths: |
             README.md
+            index.json
+            llms.txt
             skills/

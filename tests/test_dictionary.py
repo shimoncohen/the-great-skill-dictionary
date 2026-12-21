@@ -7,6 +7,7 @@ import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 import catalog
 import dictionary
+import find
 
 
 class TestFrontmatter(unittest.TestCase):
@@ -162,10 +163,10 @@ SAMPLE_README = """# Title
 
 Test authoring.
 
-| Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| alpha | A | auto | ✅ any | ~1k / ~50 | stable | MIT | 2026-01-05 | [a/r](https://github.com/a/r/tree/main/skills/alpha) |
-| zeta | Z | auto | ✅ any | ~1k / ~50 | stable | MIT | 2026-01-05 | [z/r](https://github.com/z/r) |
+| Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo | Install |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| alpha | A | auto | ✅ any | ~1k / ~50 | stable | MIT | 2026-01-05 | [a/r](https://github.com/a/r/tree/main/skills/alpha) | `npx skills add a/r --skill alpha` |
+| zeta | Z | auto | ✅ any | ~1k / ~50 | stable | MIT | 2026-01-05 | [z/r](https://github.com/z/r) | see repo |
 
 *Token counts approximate, measured as of 2026-07.*
 
@@ -186,7 +187,7 @@ TWO_CATEGORIES = {"🧪 Testing", "🔍 Research"}
 class TestRenderReadme(unittest.TestCase):
     def skills(self):
         return [
-            _skill("zeta", repo={"label": "z/r", "url": "https://github.com/z/r"}, description="Z"),
+            _skill("zeta", repo={"label": "z/r", "url": "https://github.com/z/r"}, description="Z", source=None),
             _skill("alpha"),
         ]
 
@@ -282,6 +283,7 @@ class TestSkillFiles(unittest.TestCase):
             "cost type": _skill(cost={"invoke": "1k", "always_on": 1, "measured": "2026-07"}),
             "month": _skill(cost={"invoke": 1, "always_on": 1, "measured": "July"}),
             "repo host": _skill(url="https://evil.com/o/r"),
+            "repo without name": _skill(url="https://github.com/o"),
             "source host": _skill(source="file:///etc/passwd"),
             "no tags": _skill(tags=[]),
             "repeated tag": _skill(tags=["testing", "testing"]),
@@ -340,6 +342,26 @@ class TestCommandsOnSkillFiles(unittest.TestCase):
         dictionary.cmd_generate(check=False)
         self.assertIn("| mid |", self.readme())
         dictionary.cmd_generate(check=True)
+
+    def test_generate_check_fails_when_only_the_index_is_stale(self):
+        catalog.save_skill(_skill("mid"))
+        dictionary.cmd_generate(check=False)
+        with open("index.json", "w") as f:
+            f.write("{}\n")
+        with self.assertRaises(SystemExit):
+            dictionary.cmd_generate(check=True)
+        with open("index.json") as f:
+            self.assertEqual(f.read(), "{}\n")
+
+    def test_add_writes_index_and_llms(self):
+        dictionary.cmd_add("issue.md", "2026-12")
+        with open("index.json") as f:
+            index = json.load(f)
+        self.assertEqual([s["name"] for s in index["skills"]], ["mid"])
+        self.assertEqual(index["skills"][0]["install"], "npx skills add a/r --skill mid")
+        with open("llms.txt") as f:
+            self.assertIn("- [mid](https://raw.githubusercontent.com/a/r/main/skills/alpha/SKILL.md): Does things.",
+                          f.read())
 
     def test_add_writes_skill_file_and_readme_row(self):
         dictionary.cmd_add("issue.md", "2026-12")
@@ -917,6 +939,97 @@ class TestUrlOk(unittest.TestCase):
         with mock.patch("urllib.request.urlopen", _open):
             self.assertTrue(dictionary._url_ok("http://x"))
         self.assertEqual(len(calls), 2)  # one retry before giving benefit of doubt
+
+
+@mock.patch.object(catalog, "CATEGORIES", TWO_CATEGORIES)
+class TestIndexAndLlms(unittest.TestCase):
+    def skills(self):
+        return [
+            _skill("zeta", repo={"label": "z/r", "url": "https://github.com/z/r"}, source=None,
+                   description="Ends with a period.", tags=["testing", "browser"]),
+            _skill("alpha", category="🔍 Research"),
+        ]
+
+    def test_index_sorts_skills_counts_tags_and_adds_install(self):
+        index = json.loads(catalog.render_index(self.skills()))
+        self.assertEqual(index["categories"], sorted(TWO_CATEGORIES))
+        self.assertEqual(index["tags"], {"browser": 1, "testing": 2})
+        self.assertEqual([s["name"] for s in index["skills"]], ["alpha", "zeta"])
+        self.assertEqual(index["skills"][0]["install"], "npx skills add a/r --skill alpha")
+        self.assertIsNone(index["skills"][1]["install"])
+        self.assertEqual(list(index["skills"][0])[:-1], list(catalog.FIELDS))
+
+    def test_llms_groups_by_category_and_links_skill_md_or_repo(self):
+        text = catalog.render_llms(self.skills())
+        self.assertTrue(text.startswith("# The Great Skill Dictionary\n\n> "))
+        self.assertLess(text.index("## 🔍 Research"), text.index("## 🧪 Testing"))
+        self.assertIn("- [alpha](https://raw.githubusercontent.com/a/r/main/SKILL.md): A. Tags: testing. "
+                      "Maturity: stable. Install: `npx skills add a/r --skill alpha`", text)
+        self.assertIn("- [zeta](https://github.com/z/r): Ends with a period. Tags: testing, browser. "
+                      "Maturity: stable.\n", text)
+
+
+def _hit_names(hits):
+    return [s["name"] for _, s in hits]
+
+
+class TestFind(unittest.TestCase):
+    def skills(self):
+        return [
+            _skill("pptx", description="Creates and edits PowerPoint presentations", tags=["slides"]),
+            _skill("webapp-testing", description="Drives local web apps with Playwright", tags=["e2e-testing"],
+                   agents=["CC"]),
+            _skill("browser-beta", description="Tests web apps in a browser", tags=["e2e-testing"], maturity="beta"),
+            _skill("browser-any", description="Tests web apps in a browser", tags=["e2e-testing"],
+                   category="🔍 Research"),
+            _skill("browser-cc", description="Tests web apps in a browser", tags=["e2e-testing"], agents=["CC"]),
+            _skill("browser-cheap", description="Tests web apps in a browser", tags=["e2e-testing"],
+                   cost={"invoke": 1, "always_on": 1, "measured": "2026-07"}),
+        ]
+
+    def test_text_match_ranks_and_drops_unrelated_skills(self):
+        names = _hit_names(find.rank(self.skills(), "make slides"))
+        self.assertEqual(names, ["pptx"])
+
+    def test_word_endings_and_filler_words_are_ignored(self):
+        self.assertEqual(find.tokens("Testing my apps"), ["test", "app"])
+        self.assertIn("webapp-testing", _hit_names(find.rank(self.skills(), "tested")))
+
+    def test_ties_go_to_maturity_then_portability_then_cost(self):
+        names = _hit_names(find.rank(self.skills(), "browser"))
+        self.assertEqual(names, ["browser-cheap", "browser-any", "browser-cc", "browser-beta"])
+
+    def test_filters_combine(self):
+        skills = self.skills()
+        self.assertEqual(_hit_names(find.rank(skills, "", tags=["slides"])), ["pptx"])
+        self.assertEqual(_hit_names(find.rank(skills, "browser", category="research")), ["browser-any"])
+        cc = _hit_names(find.rank(skills, "", agent="CX"))
+        self.assertNotIn("webapp-testing", cc)
+        self.assertIn("browser-any", cc)
+
+    def test_empty_query_lists_every_filtered_skill(self):
+        self.assertEqual(len(find.rank(self.skills(), "")), len(self.skills()))
+        self.assertEqual(len(find.rank(self.skills(), "I want to")), len(self.skills()))
+
+    def test_limit_below_one_is_a_usage_error(self):
+        for limit in ("0", "-1"):
+            with self.subTest(limit), mock.patch("sys.stderr"), self.assertRaises(SystemExit) as raised:
+                find.parse_args(["x", "--limit", limit])
+            self.assertEqual(raised.exception.code, 2)
+
+    def test_main_exit_codes_and_json(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "index.json")
+            with open(path, "w") as f:
+                f.write(catalog.render_index(self.skills()))
+            with mock.patch("sys.stdout") as out:
+                self.assertEqual(find.main(["slides", "--json", "--index", path]), 0)
+            printed = json.loads("".join(c.args[0] for c in out.write.call_args_list))
+            self.assertEqual([s["name"] for s in printed], ["pptx"])
+            self.assertEqual(printed[0]["install"], "npx skills add a/r --skill pptx")
+            with mock.patch("sys.stderr") as err:
+                self.assertEqual(find.main(["quantum", "--index", path]), 1)
+            self.assertIn("npx skills find quantum", "".join(c.args[0] for c in err.write.call_args_list))
 
 
 if __name__ == "__main__":

@@ -67,11 +67,12 @@ names the closest one (`difflib`). The submission issue form gains a tags field.
 
 ### 3. Search for agents and people
 
-`index.json` (generated) and `llms.txt` give agents one file to read. `dictionary.py find "<use case>"` ranks by BM25
-over name, description and tags, then by maturity, installs, portability and cost. A bundled
-`skills/find-in-dictionary/SKILL.md` searches the catalog first and hands off to `npx skills find` and
-`npx skills add` for the rest. The README gains an Install column. The monthly sweep adds skills.sh install counts and
-audit results.
+`index.json` (generated) and `llms.txt` give agents one file to read. `scripts/find.py "<use case>"` ranks by BM25
+over name, description and tags, then by maturity, portability and cost; it is its own script because
+`dictionary.py` is already past the size limit. A bundled `skills/find-in-dictionary/SKILL.md` searches the catalog
+first and hands off to `npx skills find` and `npx skills add` for the rest. The README gains an Install column.
+
+A second PR adds skills.sh install counts and audit results to the monthly sweep, and installs to the ranking.
 
 ### 4. Duplicate check in CI
 

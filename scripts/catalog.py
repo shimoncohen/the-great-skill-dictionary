@@ -1,4 +1,5 @@
-"""Skill catalog: one JSON file per skill under skills/, rendered into the README tables."""
+"""Skill catalog: one JSON file per skill under skills/, rendered into the README tables,
+index.json and llms.txt."""
 import difflib
 import json
 import os
@@ -6,10 +7,15 @@ import re
 
 SKILLS_DIR = "skills"
 TAGS_FILE = "tags.json"
+README = "README.md"
+INDEX_FILE = "index.json"
+LLMS_FILE = "llms.txt"
+RAW_BASE = "https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main"
 PLACEHOLDER = "No skills cataloged yet — [contribute](#contributing)!"
 TABLE_HEADER = (
-    "| Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo |\n"
-    "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"
+    "| Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) "
+    "| Maturity | License | Last edit | Repo | Install |\n"
+    "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"
 )
 FOOTNOTE = "*Token counts approximate, measured as of {}.*"
 
@@ -34,6 +40,7 @@ FIELDS = ("name", "description", "category", "tags", "trigger", "agents", "matur
 # reused for tags.
 _NAME_RE = re.compile(r"\A[a-z0-9]+(-[a-z0-9]+)*\Z")
 _MONTH_RE = re.compile(r"\A\d{4}-\d{2}\Z")
+_REPO_URL_RE = re.compile(r"\Ahttps://github\.com/[^/\s]+/[^/\s]+")
 # Only table rows, one blank line and the footnote: a hand-written note inside
 # the block makes the match fail loudly instead of being overwritten.
 _TABLE_BLOCK_RE = re.compile(
@@ -129,8 +136,8 @@ def validate_skill(skill):
     if not (isinstance(tags, list) and tags and len(set(tags)) == len(tags)
             and all(isinstance(t, str) and _NAME_RE.match(t) for t in tags)):
         raise ValueError(f"tags must be one or more distinct lowercase-hyphen words: {skill['name']}")
-    if not skill["repo"]["url"].startswith("https://github.com/"):
-        raise ValueError(f"repo URL must start with https://github.com/: {skill['name']}")
+    if not _REPO_URL_RE.match(skill["repo"]["url"]):
+        raise ValueError(f"repo URL must be https://github.com/<owner>/<repo>[/...]: {skill['name']}")
     # The monthly sweep fetches `source` in CI, so hand-written files must not point elsewhere.
     if skill["source"] is not None and not skill["source"].startswith("https://raw.githubusercontent.com/"):
         raise ValueError(f"source must be null or a raw.githubusercontent.com URL: {skill['name']}")
@@ -192,14 +199,24 @@ def save_skill(skill, skills_dir=SKILLS_DIR):
 
 
 
+def install_command(skill):
+    """None when the skill has no SKILL.md for the skills CLI to install."""
+    if not skill["source"]:
+        return None
+    owner_repo = "/".join(skill["repo"]["url"].split("/")[3:5])
+    return f"npx skills add {owner_repo} --skill {skill['name']}"
+
+
 def skill_row(skill):
     cost = skill["cost"]
-    return build_row(
+    install = install_command(skill)
+    row = build_row(
         skill["name"], skill["description"], skill["trigger"],
         agents_cell(", ".join(skill["agents"])), cost_cell(cost["invoke"], cost["always_on"]),
         skill["maturity"], skill["license"], skill["last_edit"],
         skill["repo"]["label"], skill["repo"]["url"],
     )
+    return row + (f" `{install}` |" if install else " see repo |")
 
 
 def render_table(skills):
@@ -227,3 +244,61 @@ def render_readme(text, skills):
             raise ValueError(f"no skill table or placeholder under: {category}")
         text = before + section + after
     return text
+
+
+def render_index(skills):
+    tag_counts = {}
+    for skill in skills:
+        for tag in skill["tags"]:
+            tag_counts[tag] = tag_counts.get(tag, 0) + 1
+    index = {
+        "categories": sorted(CATEGORIES),
+        "tags": dict(sorted(tag_counts.items())),
+        "skills": [dict({k: s[k] for k in FIELDS}, install=install_command(s))
+                   for s in sorted(skills, key=lambda s: s["name"])],
+    }
+    return json.dumps(index, indent=2, ensure_ascii=False) + "\n"
+
+
+def render_llms(skills):
+    lines = [
+        "# The Great Skill Dictionary", "",
+        "> A curated, graded catalog of agent skills (SKILL.md) for Claude Code, Codex, Gemini CLI, Copilot CLI "
+        "and other Agent Skills clients. Each skill has a category, tags, maturity, token cost and an install command.",
+        "",
+        f"Every field of every skill is in [index.json]({RAW_BASE}/{INDEX_FILE}). In a clone, "
+        "`python3 scripts/find.py \"<use case>\"` ranks skills for a use case. "
+        "Install one with the `npx skills add` command shown next to it.",
+    ]
+    by_category = {}
+    for skill in skills:
+        by_category.setdefault(skill["category"], []).append(skill)
+    for category in sorted(by_category):
+        lines += ["", f"## {category}", ""]
+        for skill in sorted(by_category[category], key=lambda s: s["name"]):
+            install = install_command(skill)
+            lines.append(
+                f"- [{skill['name']}]({skill['source'] or skill['repo']['url']}): {skill['description'].rstrip('.')}. "
+                f"Tags: {', '.join(skill['tags'])}. Maturity: {skill['maturity']}."
+                + (f" Install: `{install}`" if install else "")
+            )
+    return "\n".join(lines) + "\n"
+
+
+def write_outputs(check=False):
+    """Render README tables, index.json and llms.txt from skills/. Returns the
+    files that were stale; with `check` they are left unwritten."""
+    skills = load_skills()
+    with open(README) as f:
+        readme = f.read()
+    outputs = {README: render_readme(readme, skills), INDEX_FILE: render_index(skills), LLMS_FILE: render_llms(skills)}
+    stale = []
+    for path, content in outputs.items():
+        current = open(path).read() if os.path.exists(path) else None
+        if current == content:
+            continue
+        stale.append(path)
+        if not check:
+            with open(path, "w") as f:
+                f.write(content)
+    return stale
