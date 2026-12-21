@@ -16,15 +16,18 @@ times it was installed and its security audits.
 Match by meaning, not by words: a user who wants to "make my deck look nicer" needs a slides skill even if neither
 word appears in its description.
 
-Read the tag list first (in a clone, the local `llms.txt`):
+No clone is needed: every file below is on the web. In a clone, read the local copies instead.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms.txt
+base=https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main
+curl -fsSL "$base/llms.txt"                 # the tag list: read this first
+curl -fsSL "$base/llms/tags/slides.txt"     # one tag's skills
+curl -fsSL "$base/index.json"               # every field of every skill
 ```
 
 1. Pick the 3 to 5 tags closest in meaning to the task, such as `slides`, `presentations` and `ui-design` for the
    deck above.
-2. Read each tag's file, `llms/tags/<tag>.txt` (in a clone, the local file). Skills listed under several of your
+2. Read each tag's file, `llms/tags/<tag>.txt`. Skills listed under several of your
    tags are the strongest matches.
 3. A tag file with more than 100 skills lists the other tags its skills carry instead: follow the one closest to
    the task, `llms/tags/<tag>/<other>.txt`.
@@ -35,7 +38,7 @@ environment is not a catalog entry, even when it has a similar name. Each line g
 does, its category, tags, maturity and install command. For the other fields
 (agents, token cost, license, relations, skills.sh page), look the skill up in `index.json`.
 
-For an exact filter, `scripts/find.py` in a clone matches words, not meaning, so use it to narrow, not to decide:
+For an exact filter in a clone, `scripts/find.py` matches words, not meaning, so use it to narrow, not to decide:
 
 ```bash
 python3 scripts/find.py --tag playwright                   # every skill with a tag
