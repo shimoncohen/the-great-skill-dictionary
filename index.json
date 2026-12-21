@@ -116,14 +116,8 @@
       "source": "https://raw.githubusercontent.com/vercel-labs/agent-browser/main/skills/agent-browser/SKILL.md",
       "skills_sh": {
         "installs": 2092512,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "fail",
-          "snyk": "warn",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/vercel-labs/agent-browser/agent-browser"
       },
       "install": "npx skills add vercel-labs/agent-browser --skill agent-browser"
     },
@@ -155,12 +149,8 @@
       "source": "https://raw.githubusercontent.com/android/skills/main/devtools/android-cli/SKILL.md",
       "skills_sh": {
         "installs": 4920,
-        "audits": {
-          "agent-trust-hub": "fail",
-          "snyk": "warn",
-          "socket": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/android/skills/android-cli"
       },
       "install": "npx skills add android/skills --skill android-cli"
     },
@@ -192,14 +182,8 @@
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/brainstorming/SKILL.md",
       "skills_sh": {
         "installs": 473753,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "fail",
-          "snyk": "fail",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/obra/superpowers/brainstorming"
       },
       "install": "npx skills add obra/superpowers --skill brainstorming"
     },
@@ -231,14 +215,8 @@
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/brand-guidelines/SKILL.md",
       "skills_sh": {
         "installs": 132544,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "pass",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/anthropics/skills/brand-guidelines"
       },
       "install": "npx skills add anthropics/skills --skill brand-guidelines"
     },
@@ -269,13 +247,8 @@
       "source": "https://raw.githubusercontent.com/JuliusBrussee/caveman/main/skills/caveman/SKILL.md",
       "skills_sh": {
         "installs": 689106,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "snyk": "pass",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/juliusbrussee/caveman/caveman"
       },
       "install": "npx skills add JuliusBrussee/caveman --skill caveman"
     },
@@ -308,12 +281,8 @@
       "source": "https://raw.githubusercontent.com/affaan-m/ECC/main/.agents/skills/deep-research/SKILL.md",
       "skills_sh": {
         "installs": 14926,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "snyk": "warn",
-          "socket": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/affaan-m/ecc/deep-research"
       },
       "install": "npx skills add affaan-m/ECC --skill deep-research"
     },
@@ -345,14 +314,8 @@
       "source": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/differential-review/skills/differential-review/SKILL.md",
       "skills_sh": {
         "installs": 14182,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "pass",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/trailofbits/skills/differential-review"
       },
       "install": "npx skills add trailofbits/skills --skill differential-review"
     },
@@ -386,14 +349,8 @@
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/dispatching-parallel-agents/SKILL.md",
       "skills_sh": {
         "installs": 270431,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "pass",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/obra/superpowers/dispatching-parallel-agents"
       },
       "install": "npx skills add obra/superpowers --skill dispatching-parallel-agents"
     },
@@ -425,14 +382,8 @@
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/doc-coauthoring/SKILL.md",
       "skills_sh": {
         "installs": 115923,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "warn",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/anthropics/skills/doc-coauthoring"
       },
       "install": "npx skills add anthropics/skills --skill doc-coauthoring"
     },
@@ -463,12 +414,8 @@
       "source": "https://raw.githubusercontent.com/docker/skills/main/skills/docker-compose-patterns/SKILL.md",
       "skills_sh": {
         "installs": 5120,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "snyk": "warn",
-          "socket": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/docker/skills/docker-compose-patterns"
       },
       "install": "npx skills add docker/skills --skill docker-compose-patterns"
     },
@@ -500,14 +447,8 @@
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/SKILL.md",
       "skills_sh": {
         "installs": 242821,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "fail",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/anthropics/skills/docx"
       },
       "install": "npx skills add anthropics/skills --skill docx"
     },
@@ -538,13 +479,8 @@
       "source": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/exploratory-data-analysis/SKILL.md",
       "skills_sh": {
         "installs": 2701,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "snyk": "pass",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/k-dense-ai/scientific-agent-skills/exploratory-data-analysis"
       },
       "install": "npx skills add K-Dense-AI/scientific-agent-skills --skill exploratory-data-analysis"
     },
@@ -575,14 +511,8 @@
       "source": "https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md",
       "skills_sh": {
         "installs": 4886075,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "fail",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/vercel-labs/skills/find-skills"
       },
       "install": "npx skills add vercel-labs/skills --skill find-skills"
     },
@@ -614,14 +544,8 @@
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md",
       "skills_sh": {
         "installs": 1278964,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "pass",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/anthropics/skills/frontend-design"
       },
       "install": "npx skills add anthropics/skills --skill frontend-design"
     },
@@ -652,14 +576,8 @@
       "source": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/cicd-automation/skills/github-actions-templates/SKILL.md",
       "skills_sh": {
         "installs": 19483,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "pass",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/wshobson/agents/github-actions-templates"
       },
       "install": "npx skills add wshobson/agents --skill github-actions-templates"
     },
@@ -689,15 +607,9 @@
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/SKILL.md",
       "skills_sh": {
-        "installs": 97117,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "warn",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "installs": 97265,
+        "checked": "2026-12",
+        "url": "https://skills.sh/anthropics/skills/internal-comms"
       },
       "install": "npx skills add anthropics/skills --skill internal-comms"
     },
@@ -755,14 +667,9 @@
       },
       "source": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/literature-review/SKILL.md",
       "skills_sh": {
-        "installs": 3002,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "snyk": "warn",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "installs": 3009,
+        "checked": "2026-12",
+        "url": "https://skills.sh/k-dense-ai/scientific-agent-skills/literature-review"
       },
       "install": "npx skills add K-Dense-AI/scientific-agent-skills --skill literature-review"
     },
@@ -795,14 +702,8 @@
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/SKILL.md",
       "skills_sh": {
         "installs": 160899,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "warn",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/anthropics/skills/mcp-builder"
       },
       "install": "npx skills add anthropics/skills --skill mcp-builder"
     },
@@ -834,12 +735,8 @@
       "source": "https://raw.githubusercontent.com/obsidianmd/obsidian-skills/main/plugins/obsidian/skills/obsidian-markdown/SKILL.md",
       "skills_sh": {
         "installs": 107032,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "snyk": "pass",
-          "socket": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/obsidianmd/obsidian-skills/obsidian-markdown"
       },
       "install": "npx skills add obsidianmd/obsidian-skills --skill obsidian-markdown"
     },
@@ -871,14 +768,8 @@
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md",
       "skills_sh": {
         "installs": 255387,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "pass",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/anthropics/skills/pdf"
       },
       "install": "npx skills add anthropics/skills --skill pdf"
     },
@@ -910,14 +801,8 @@
       "source": "https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md",
       "skills_sh": {
         "installs": 249381,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "fail",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/microsoft/playwright-cli/playwright-cli"
       },
       "install": "npx skills add microsoft/playwright-cli --skill playwright-cli"
     },
@@ -978,14 +863,8 @@
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/SKILL.md",
       "skills_sh": {
         "installs": 282930,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "fail",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/anthropics/skills/pptx"
       },
       "install": "npx skills add anthropics/skills --skill pptx"
     },
@@ -1017,14 +896,8 @@
       "source": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/static-analysis/skills/semgrep/SKILL.md",
       "skills_sh": {
         "installs": 13019,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "warn",
-          "snyk": "warn",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/trailofbits/skills/semgrep"
       },
       "install": "npx skills add trailofbits/skills --skill semgrep"
     },
@@ -1055,14 +928,8 @@
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md",
       "skills_sh": {
         "installs": 469454,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "fail",
-          "snyk": "pass",
-          "socket": "warn",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/anthropics/skills/skill-creator"
       },
       "install": "npx skills add anthropics/skills --skill skill-creator"
     },
@@ -1094,14 +961,8 @@
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/slack-gif-creator/SKILL.md",
       "skills_sh": {
         "installs": 91364,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "pass",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/anthropics/skills/slack-gif-creator"
       },
       "install": "npx skills add anthropics/skills --skill slack-gif-creator"
     },
@@ -1135,14 +996,8 @@
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md",
       "skills_sh": {
         "installs": 292159,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "fail",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/obra/superpowers/subagent-driven-development"
       },
       "install": "npx skills add obra/superpowers --skill subagent-driven-development"
     },
@@ -1174,14 +1029,8 @@
       "source": "https://raw.githubusercontent.com/supabase/agent-skills/main/skills/supabase-postgres-best-practices/SKILL.md",
       "skills_sh": {
         "installs": 526899,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "pass",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/supabase/agent-skills/supabase-postgres-best-practices"
       },
       "install": "npx skills add supabase/agent-skills --skill supabase-postgres-best-practices"
     },
@@ -1213,14 +1062,8 @@
       "source": "https://raw.githubusercontent.com/twostraws/SwiftUI-Agent-Skill/main/swiftui-pro/SKILL.md",
       "skills_sh": {
         "installs": 42738,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "warn",
-          "snyk": "pass",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/twostraws/swiftui-agent-skill/swiftui-pro"
       },
       "install": "npx skills add twostraws/SwiftUI-Agent-Skill --skill swiftui-pro"
     },
@@ -1251,14 +1094,8 @@
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/systematic-debugging/SKILL.md",
       "skills_sh": {
         "installs": 384369,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "pass",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/obra/superpowers/systematic-debugging"
       },
       "install": "npx skills add obra/superpowers --skill systematic-debugging"
     },
@@ -1290,14 +1127,8 @@
       "source": "https://raw.githubusercontent.com/hashicorp/agent-skills/main/plugins/terraform/skills/terraform-style-guide/SKILL.md",
       "skills_sh": {
         "installs": 14873,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "pass",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/hashicorp/agent-skills/terraform-style-guide"
       },
       "install": "npx skills add hashicorp/agent-skills --skill terraform-style-guide"
     },
@@ -1329,14 +1160,8 @@
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/test-driven-development/SKILL.md",
       "skills_sh": {
         "installs": 320535,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "pass",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/obra/superpowers/test-driven-development"
       },
       "install": "npx skills add obra/superpowers --skill test-driven-development"
     },
@@ -1368,14 +1193,8 @@
       "source": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/react-best-practices/SKILL.md",
       "skills_sh": {
         "installs": 1006308,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "pass",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/vercel-labs/agent-skills/vercel-react-best-practices"
       },
       "install": "npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices"
     },
@@ -1407,14 +1226,8 @@
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/web-artifacts-builder/SKILL.md",
       "skills_sh": {
         "installs": 133850,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "warn",
-          "snyk": "pass",
-          "socket": "warn",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/anthropics/skills/web-artifacts-builder"
       },
       "install": "npx skills add anthropics/skills --skill web-artifacts-builder"
     },
@@ -1447,14 +1260,8 @@
       "source": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/web-design-guidelines/SKILL.md",
       "skills_sh": {
         "installs": 1005418,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "pass",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/vercel-labs/agent-skills/web-design-guidelines"
       },
       "install": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines"
     },
@@ -1486,14 +1293,8 @@
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md",
       "skills_sh": {
         "installs": 239060,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "warn",
-          "snyk": "warn",
-          "socket": "warn",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/anthropics/skills/webapp-testing"
       },
       "install": "npx skills add anthropics/skills --skill webapp-testing"
     },
@@ -1524,14 +1325,8 @@
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-plans/SKILL.md",
       "skills_sh": {
         "installs": 344200,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "pass",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/obra/superpowers/writing-plans"
       },
       "install": "npx skills add obra/superpowers --skill writing-plans"
     },
@@ -1563,14 +1358,8 @@
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-skills/SKILL.md",
       "skills_sh": {
         "installs": 269920,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "warn",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/obra/superpowers/writing-skills"
       },
       "install": "npx skills add obra/superpowers --skill writing-skills"
     },
@@ -1602,14 +1391,8 @@
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md",
       "skills_sh": {
         "installs": 222255,
-        "audits": {
-          "agent-trust-hub": "pass",
-          "runlayer": "pass",
-          "snyk": "pass",
-          "socket": "pass",
-          "zeroleaks": "pass"
-        },
-        "checked": "2026-12"
+        "checked": "2026-12",
+        "url": "https://skills.sh/anthropics/skills/xlsx"
       },
       "install": "npx skills add anthropics/skills --skill xlsx"
     }

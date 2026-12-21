@@ -26,13 +26,6 @@
   "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/SKILL.md",
   "skills_sh": {
     "installs": 242821,
-    "audits": {
-      "agent-trust-hub": "pass",
-      "runlayer": "pass",
-      "snyk": "fail",
-      "socket": "pass",
-      "zeroleaks": "pass"
-    },
     "checked": "2026-12"
   }
 }

@@ -25,12 +25,6 @@
   "source": "https://raw.githubusercontent.com/JuliusBrussee/caveman/main/skills/caveman/SKILL.md",
   "skills_sh": {
     "installs": 689106,
-    "audits": {
-      "agent-trust-hub": "pass",
-      "snyk": "pass",
-      "socket": "pass",
-      "zeroleaks": "pass"
-    },
     "checked": "2026-12"
   }
 }

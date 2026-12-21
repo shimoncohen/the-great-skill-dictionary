@@ -26,13 +26,6 @@
   "source": "https://raw.githubusercontent.com/twostraws/SwiftUI-Agent-Skill/main/swiftui-pro/SKILL.md",
   "skills_sh": {
     "installs": 42738,
-    "audits": {
-      "agent-trust-hub": "pass",
-      "runlayer": "warn",
-      "snyk": "pass",
-      "socket": "pass",
-      "zeroleaks": "pass"
-    },
     "checked": "2026-12"
   }
 }

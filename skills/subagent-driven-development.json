@@ -28,13 +28,6 @@
   "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md",
   "skills_sh": {
     "installs": 292159,
-    "audits": {
-      "agent-trust-hub": "pass",
-      "runlayer": "pass",
-      "snyk": "fail",
-      "socket": "pass",
-      "zeroleaks": "pass"
-    },
     "checked": "2026-12"
   }
 }

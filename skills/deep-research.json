@@ -27,11 +27,6 @@
   "source": "https://raw.githubusercontent.com/affaan-m/ECC/main/.agents/skills/deep-research/SKILL.md",
   "skills_sh": {
     "installs": 14926,
-    "audits": {
-      "agent-trust-hub": "pass",
-      "snyk": "warn",
-      "socket": "pass"
-    },
     "checked": "2026-12"
   }
 }

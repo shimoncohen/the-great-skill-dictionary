@@ -26,13 +26,6 @@
   "source": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/static-analysis/skills/semgrep/SKILL.md",
   "skills_sh": {
     "installs": 13019,
-    "audits": {
-      "agent-trust-hub": "pass",
-      "runlayer": "warn",
-      "snyk": "warn",
-      "socket": "pass",
-      "zeroleaks": "pass"
-    },
     "checked": "2026-12"
   }
 }

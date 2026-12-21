@@ -25,11 +25,6 @@
   "source": "https://raw.githubusercontent.com/docker/skills/main/skills/docker-compose-patterns/SKILL.md",
   "skills_sh": {
     "installs": 5120,
-    "audits": {
-      "agent-trust-hub": "pass",
-      "snyk": "warn",
-      "socket": "pass"
-    },
     "checked": "2026-12"
   }
 }

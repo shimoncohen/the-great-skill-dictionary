@@ -56,17 +56,19 @@ Once a month, `scripts/skills_sh.py` looks up each skill that has a `SKILL.md` o
 skills CLI's public index, and stores what it finds in the skill's `skills_sh` field:
 
 - `installs`: how many times the skills CLI has installed it.
-- `audits`: each security partner's verdict (`pass`, `warn` or `fail`), keyed by partner, such as `snyk` or `socket`.
-  An empty object means skills.sh has not audited it yet.
 - `checked`: the month of the lookup, `YYYY-MM`.
 
+`index.json` adds `url`, the skill's skills.sh page. That page lists the security audits from skills.sh's partners
+(Gen Agent Trust Hub, Socket, Snyk and others), each linking to its full report. The catalog links to the audits
+instead of copying their verdicts: the verdicts change often, and a bare "fail" needs the report to make sense.
+
 The field is `null` in `index.json`, and absent from the skill file, until skills.sh lists the skill under its
-`owner/repo/name`. The sweep never clears it: a failed call, a skill skills.sh stops listing, or audits it stops
-returning keep their last values, and `checked` shows the month they are from. The sweep never fails CI.
+`owner/repo/name`. The sweep never clears it: a failed call or a skill skills.sh stops listing keeps the last count,
+and `checked` shows the month it is from. When skills.sh answers "too many requests", the sweep waits a minute and
+retries once. The sweep never fails CI.
 
 It matches skills through `https://skills.sh/api/search`, which needs no login but is not in the
 [skills.sh API docs](https://skills.sh/docs/api): the documented search needs a Vercel login a GitHub Actions job
-cannot get. If skills.sh changes it, the values stop updating until the script is fixed. Audits come from the
-documented `https://skills.sh/api/v1/skills/audit/{owner}/{repo}/{skill}`.
+cannot get. If skills.sh changes it, the counts stop updating until the script is fixed.
 
-`find.py` prints installs and audits under each result.
+`find.py` prints the install count and the audits page under each result.

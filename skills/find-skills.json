@@ -25,13 +25,6 @@
   "source": "https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md",
   "skills_sh": {
     "installs": 4886075,
-    "audits": {
-      "agent-trust-hub": "pass",
-      "runlayer": "pass",
-      "snyk": "fail",
-      "socket": "pass",
-      "zeroleaks": "pass"
-    },
     "checked": "2026-12"
   }
 }

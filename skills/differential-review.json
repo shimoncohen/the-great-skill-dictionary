@@ -26,13 +26,6 @@
   "source": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/differential-review/skills/differential-review/SKILL.md",
   "skills_sh": {
     "installs": 14182,
-    "audits": {
-      "agent-trust-hub": "pass",
-      "runlayer": "pass",
-      "snyk": "pass",
-      "socket": "pass",
-      "zeroleaks": "pass"
-    },
     "checked": "2026-12"
   }
 }

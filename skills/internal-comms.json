@@ -24,14 +24,7 @@
   },
   "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/SKILL.md",
   "skills_sh": {
-    "installs": 97117,
-    "audits": {
-      "agent-trust-hub": "pass",
-      "runlayer": "pass",
-      "snyk": "warn",
-      "socket": "pass",
-      "zeroleaks": "pass"
-    },
+    "installs": 97265,
     "checked": "2026-12"
   }
 }

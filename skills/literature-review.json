@@ -24,13 +24,7 @@
   },
   "source": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/literature-review/SKILL.md",
   "skills_sh": {
-    "installs": 3002,
-    "audits": {
-      "agent-trust-hub": "pass",
-      "snyk": "warn",
-      "socket": "pass",
-      "zeroleaks": "pass"
-    },
+    "installs": 3009,
     "checked": "2026-12"
   }
 }

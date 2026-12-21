@@ -26,13 +26,6 @@
   "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/web-artifacts-builder/SKILL.md",
   "skills_sh": {
     "installs": 133850,
-    "audits": {
-      "agent-trust-hub": "pass",
-      "runlayer": "warn",
-      "snyk": "pass",
-      "socket": "warn",
-      "zeroleaks": "pass"
-    },
     "checked": "2026-12"
   }
 }

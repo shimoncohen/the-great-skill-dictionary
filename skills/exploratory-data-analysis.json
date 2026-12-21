@@ -25,12 +25,6 @@
   "source": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/exploratory-data-analysis/SKILL.md",
   "skills_sh": {
     "installs": 2701,
-    "audits": {
-      "agent-trust-hub": "pass",
-      "snyk": "pass",
-      "socket": "pass",
-      "zeroleaks": "pass"
-    },
     "checked": "2026-12"
   }
 }

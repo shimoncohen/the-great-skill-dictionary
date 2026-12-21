@@ -119,10 +119,6 @@ def split_section(text, category):
 
 
 
-def is_word(text):
-    return isinstance(text, str) and bool(_NAME_RE.match(text))
-
-
 def validate_name(name):
     if len(name) > 64 or not _NAME_RE.match(name):
         raise ValueError(f"invalid skill name (lowercase letters, digits and single hyphens): {name!r}")
@@ -149,11 +145,9 @@ def validate_skill(skill):
         raise ValueError(f"source must be null or a raw.githubusercontent.com URL: {skill['name']}")
     stats = skill.get("skills_sh")
     if stats is not None and not (
-            isinstance(stats, dict) and type(stats.get("installs")) is int and stats["installs"] >= 0
-            and _MONTH_RE.match(str(stats.get("checked", ""))) and isinstance(stats.get("audits"), dict)
-            and all(is_word(k) and is_word(v) for k, v in stats["audits"].items())):
-        raise ValueError(f"skills_sh needs integer installs, audits {{word: word}} and checked YYYY-MM: "
-                         f"{skill['name']}")
+            isinstance(stats, dict) and set(stats) == {"installs", "checked"}
+            and type(stats["installs"]) is int and stats["installs"] >= 0 and _MONTH_RE.match(str(stats["checked"]))):
+        raise ValueError(f"skills_sh needs only integer installs and checked YYYY-MM: {skill['name']}")
 
 
 def load_tags(tags_file=TAGS_FILE):
@@ -224,6 +218,11 @@ def install_command(skill):
     return f"npx skills add {owner_repo} --skill {skill['name']}"
 
 
+def skills_sh_id(skill):
+    owner_repo = "/".join(skill["repo"]["url"].split("/")[3:5])
+    return f"{owner_repo}/{skill['name']}".lower()  # skills.sh lowercases ids
+
+
 def skill_row(skill):
     cost = skill["cost"]
     install = install_command(skill)
@@ -263,6 +262,12 @@ def render_readme(text, skills):
     return text
 
 
+def skills_sh_entry(skill):
+    """The stored stats plus the skill's skills.sh page, which shows its security audits; None when unlisted."""
+    stats = skill.get("skills_sh")
+    return dict(stats, url=f"https://skills.sh/{skills_sh_id(skill)}") if stats else None
+
+
 def render_index(skills):
     tag_counts = {}
     for skill in skills:
@@ -271,7 +276,7 @@ def render_index(skills):
     index = {
         "categories": sorted(CATEGORIES),
         "tags": dict(sorted(tag_counts.items())),
-        "skills": [dict({k: s[k] for k in FIELDS}, skills_sh=s.get("skills_sh"), install=install_command(s))
+        "skills": [dict({k: s[k] for k in FIELDS}, skills_sh=skills_sh_entry(s), install=install_command(s))
                    for s in sorted(skills, key=lambda s: s["name"])],
     }
     return json.dumps(index, indent=2, ensure_ascii=False) + "\n"

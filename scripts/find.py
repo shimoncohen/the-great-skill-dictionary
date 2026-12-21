@@ -71,8 +71,7 @@ def skills_sh_line(skill):
     stats = skill.get("skills_sh")
     if not stats:
         return None
-    audit = ", ".join(f"{k} {v}" for k, v in sorted(stats["audits"].items())) or "not audited yet"
-    return f"   skills.sh: {stats['installs']:,} installs | audits: {audit} ({stats['checked']})"
+    return f"   skills.sh: {stats['installs']:,} installs ({stats['checked']}) | security audits: {stats['url']}"
 
 
 def rank(skills, query="", tags=(), category=None, agent=None):
