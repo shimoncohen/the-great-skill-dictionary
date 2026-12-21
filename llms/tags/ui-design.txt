@@ -1,0 +1,6 @@
+# Skills tagged ui-design
+
+2 skills:
+
+- [frontend-design](https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md): Produces distinctive, production-grade frontend interfaces instead of generic AI styling. Category: 🎨 Design & Frontend. Tags: frontend, ui-design, css. Maturity: stable. Install: `npx skills add anthropics/skills --skill frontend-design`
+- [web-design-guidelines](https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/web-design-guidelines/SKILL.md): Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against best practices". Category: 🎨 Design & Frontend. Tags: frontend, accessibility, code-review, ui-design. Maturity: stable. Install: `npx skills add vercel-labs/agent-skills --skill web-design-guidelines`

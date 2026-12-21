@@ -1,0 +1,8 @@
+# Skills tagged office-files
+
+4 skills:
+
+- [docx](https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/SKILL.md): Creates and edits Word documents with tracked changes. Category: 📄 Documents. Tags: office-files, word, writing. Maturity: stable. Install: `npx skills add anthropics/skills --skill docx`
+- [pdf](https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md): Generates and manipulates PDFs: forms, merging, extraction. Category: 📄 Documents. Tags: office-files, pdf, forms. Maturity: stable. Install: `npx skills add anthropics/skills --skill pdf`
+- [pptx](https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/SKILL.md): Creates and edits PowerPoint presentations. Category: 📄 Documents. Tags: office-files, presentations, slides. Maturity: stable. Install: `npx skills add anthropics/skills --skill pptx`
+- [xlsx](https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md): Creates and edits Excel spreadsheets with formulas. Category: 📄 Documents. Tags: office-files, spreadsheets, data. Maturity: stable. Install: `npx skills add anthropics/skills --skill xlsx`

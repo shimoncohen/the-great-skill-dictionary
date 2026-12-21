@@ -1,0 +1,6 @@
+# Skills tagged performance
+
+2 skills:
+
+- [supabase-postgres-best-practices](https://raw.githubusercontent.com/supabase/agent-skills/main/skills/supabase-postgres-best-practices/SKILL.md): Postgres schema, query, and index practices from Supabase, for any Postgres. Category: 📊 Data & Analytics. Tags: sql, postgres, performance. Maturity: stable. Install: `npx skills add supabase/agent-skills --skill supabase-postgres-best-practices`
+- [vercel-react-best-practices](https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/react-best-practices/SKILL.md): React and Next.js performance patterns from the Vercel team. Category: 🎨 Design & Frontend. Tags: frontend, react, performance. Maturity: stable. Install: `npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices`

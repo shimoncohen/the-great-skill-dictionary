@@ -1,0 +1,5 @@
+# Skills tagged css
+
+1 skill:
+
+- [frontend-design](https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md): Produces distinctive, production-grade frontend interfaces instead of generic AI styling. Category: 🎨 Design & Frontend. Tags: frontend, ui-design, css. Maturity: stable. Install: `npx skills add anthropics/skills --skill frontend-design`

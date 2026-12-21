@@ -1,0 +1,5 @@
+# Skills tagged infrastructure-as-code
+
+1 skill:
+
+- [terraform-style-guide](https://raw.githubusercontent.com/hashicorp/agent-skills/main/plugins/terraform/skills/terraform-style-guide/SKILL.md): HashiCorp's official HCL style conventions for writing and reviewing Terraform. Category: ☁️ DevOps & Cloud. Tags: terraform, infrastructure-as-code, code-review. Maturity: stable. Install: `npx skills add hashicorp/agent-skills --skill terraform-style-guide`

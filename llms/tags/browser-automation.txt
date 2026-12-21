@@ -1,0 +1,6 @@
+# Skills tagged browser-automation
+
+2 skills:
+
+- [agent-browser](https://raw.githubusercontent.com/vercel-labs/agent-browser/main/skills/agent-browser/SKILL.md): Browser automation CLI for agents: navigate, fill forms, click, screenshot, extract. Category: ⚙️ Automation & Scheduling. Tags: browser-automation. Maturity: stable. Install: `npx skills add vercel-labs/agent-browser --skill agent-browser`
+- [playwright-cli](https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md): Automates browser interactions and web testing through the Playwright CLI. Category: ⚙️ Automation & Scheduling. Tags: browser-automation, playwright. Maturity: stable. Install: `npx skills add microsoft/playwright-cli --skill playwright-cli`

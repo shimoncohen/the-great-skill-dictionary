@@ -35,7 +35,7 @@ Skills marked with codes are known to work on (or are restricted to) those agent
 
 ## Finding skills
 
-Search the catalog for a use case from a clone of this repo:
+From a clone of this repo, search the catalog by keyword:
 
 ```bash
 python3 scripts/find.py "test my web app in a browser"
@@ -43,13 +43,13 @@ python3 scripts/find.py "write a research report" --agent CC
 python3 scripts/find.py --tag playwright
 ```
 
-It ranks skills by how well their name, tags and description match; ties go to stable, portable and cheaper ones. [docs/search.md](docs/search.md) covers the filters and the JSON output.
+It ranks skills by how well their name, tags and description match the words you type; ties go to stable, portable and cheaper ones. An agent does better by reading the catalog itself and picking by meaning, as described below. [docs/search.md](docs/search.md) covers the filters and the JSON output.
 
 For agents:
 
 - [`index.json`](index.json) holds every skill with all its fields, the tags in use and the categories.
-- [`llms.txt`](llms.txt) is the same catalog as one short markdown file.
-- The bundled `find-in-dictionary` skill teaches an agent to search the catalog and fall back to `npx skills find`. Install it with `npx skills add shimoncohen/the-great-skill-dictionary --skill find-in-dictionary` (add `-g` for every project).
+- [`llms.txt`](llms.txt) lists every tag, and `llms/tags/<tag>.txt` lists each tag's skills in one short line each. An agent picks the tags that fit a request by meaning and reads only those files, so the reading stays small however big the catalog gets.
+- The bundled `find-in-dictionary` skill teaches an agent to read the catalog this way and fall back to `npx skills find`. Install it with `npx skills add shimoncohen/the-great-skill-dictionary --skill find-in-dictionary` (add `-g` for every project).
 
 ## Installing skills
 

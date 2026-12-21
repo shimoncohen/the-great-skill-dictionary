@@ -1,0 +1,5 @@
+# Skills tagged sql
+
+1 skill:
+
+- [supabase-postgres-best-practices](https://raw.githubusercontent.com/supabase/agent-skills/main/skills/supabase-postgres-best-practices/SKILL.md): Postgres schema, query, and index practices from Supabase, for any Postgres. Category: 📊 Data & Analytics. Tags: sql, postgres, performance. Maturity: stable. Install: `npx skills add supabase/agent-skills --skill supabase-postgres-best-practices`

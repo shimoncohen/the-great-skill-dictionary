@@ -1,0 +1,5 @@
+# Skills tagged mcp
+
+1 skill:
+
+- [mcp-builder](https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/SKILL.md): Guides building MCP servers in Python or TypeScript. Category: 🔌 API & Integration. Tags: mcp, api, python, typescript. Maturity: stable. Install: `npx skills add anthropics/skills --skill mcp-builder`

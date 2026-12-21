@@ -1,0 +1,5 @@
+# Skills tagged android
+
+1 skill:
+
+- [android-cli](https://raw.githubusercontent.com/android/skills/main/devtools/android-cli/SKILL.md): Installs and drives Google's `android` CLI: projects, emulators, APK installs, SDK, docs. Category: 📱 Mobile. Tags: android, cli. Maturity: stable. Install: `npx skills add android/skills --skill android-cli`

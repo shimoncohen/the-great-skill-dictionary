@@ -1,0 +1,8 @@
+# Skills tagged planning
+
+4 skills:
+
+- [brainstorming](https://raw.githubusercontent.com/obra/superpowers/main/skills/brainstorming/SKILL.md): Turns ideas into validated designs through collaborative dialogue before any code. Category: 🛠️ Engineering Workflow. Tags: planning, design-docs, requirements. Maturity: stable. Install: `npx skills add obra/superpowers --skill brainstorming`
+- [doc-coauthoring](https://raw.githubusercontent.com/anthropics/skills/main/skills/doc-coauthoring/SKILL.md): Structured doc co-writing workflow: context gathering, drafting, reader-testing. Category: 📚 Documentation. Tags: writing, documentation, planning. Maturity: stable. Install: `npx skills add anthropics/skills --skill doc-coauthoring`
+- [subagent-driven-development](https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md): Executes an implementation plan task by task through subagents, with review between tasks. Category: 🤖 Agents & Orchestration. Tags: subagents, planning. Maturity: stable. Install: `npx skills add obra/superpowers --skill subagent-driven-development`
+- [writing-plans](https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-plans/SKILL.md): Produces bite-sized, zero-context implementation plans from specs. Category: 🛠️ Engineering Workflow. Tags: planning, design-docs. Maturity: stable. Install: `npx skills add obra/superpowers --skill writing-plans`

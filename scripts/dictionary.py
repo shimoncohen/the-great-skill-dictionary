@@ -1,12 +1,12 @@
 """Skill dictionary automation: skill files under skills/, rendered into README.md,
-index.json and llms.txt.
+index.json and the llms files.
 
 Stdlib only. Commands:
   add  --kind KIND --issue-body FILE --date YYYY-MM  (reads GitHub issue-form body;
                                                       KIND: skill|collection|plugin)
   remeasure       --date YYYY-MM                     (refresh token costs and Last edit
                                                       dates in the skill files)
-  generate        [--check]                          (render README tables, index.json and llms.txt;
+  generate        [--check]                          (render README tables, index.json and llms files;
                                                       --check fails if any is out of date)
   check                                              (README links, local targets, category TOC)
 """
@@ -21,8 +21,9 @@ from urllib.parse import urlsplit
 
 from catalog import (
     CATEGORIES, README, clean_cell, closest_tags, cost_cell, load_skills, load_tags,
-    parse_agents, save_skill, save_tags, skill_path, validate_fields, write_outputs,
+    parse_agents, save_skill, save_tags, skill_path, validate_fields,
 )
+from outputs import write_outputs
 
 # --- Constants ---------------------------------------------------------------
 
@@ -579,11 +580,11 @@ def cmd_remeasure(date):
 def cmd_generate(check):
     stale = write_outputs(check)
     if not stale:
-        print("README tables, index.json and llms.txt match the skill files")
+        print("README tables, index.json and llms files match the skill files")
     elif check:
         raise SystemExit(f"out of date with skills/: {', '.join(stale)}; run `python3 scripts/dictionary.py generate`")
     else:
-        print(f"regenerated: {', '.join(stale)}")
+        print(f"regenerated or removed: {', '.join(stale)}")
 
 
 def cmd_check():
@@ -612,7 +613,7 @@ def main(argv):
     p_rem = sub.add_parser("remeasure", help="refresh token costs and last-edit dates in skills/")
     p_rem.add_argument("--date", required=True, help="as-of date, YYYY-MM")
 
-    p_gen = sub.add_parser("generate", help="render README tables, index.json and llms.txt from skills/")
+    p_gen = sub.add_parser("generate", help="render README tables, index.json and llms files from skills/")
     p_gen.add_argument("--check", action="store_true", help="fail instead of writing when an output is stale")
 
     sub.add_parser("check", help="verify README links, local targets, and category TOC")

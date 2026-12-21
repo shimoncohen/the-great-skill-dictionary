@@ -1,0 +1,6 @@
+# Skills tagged artifacts
+
+2 skills:
+
+- [brand-guidelines](https://raw.githubusercontent.com/anthropics/skills/main/skills/brand-guidelines/SKILL.md): Applies Anthropic brand colors and typography to artifacts. Category: 💼 Business & Productivity. Tags: branding, design-system, artifacts. Maturity: stable. Install: `npx skills add anthropics/skills --skill brand-guidelines`
+- [web-artifacts-builder](https://raw.githubusercontent.com/anthropics/skills/main/skills/web-artifacts-builder/SKILL.md): Generates code for elaborate claude.ai artifacts using React and Tailwind. Category: 🌐 Web Development. Tags: artifacts, react, tailwind. Maturity: stable. Install: `npx skills add anthropics/skills --skill web-artifacts-builder`

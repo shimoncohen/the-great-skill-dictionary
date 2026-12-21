@@ -1,0 +1,6 @@
+# Skills tagged subagents
+
+2 skills:
+
+- [dispatching-parallel-agents](https://raw.githubusercontent.com/obra/superpowers/main/skills/dispatching-parallel-agents/SKILL.md): Splits two or more independent tasks across parallel agents. Category: 🤖 Agents & Orchestration. Tags: subagents, parallel-work. Maturity: stable. Install: `npx skills add obra/superpowers --skill dispatching-parallel-agents`
+- [subagent-driven-development](https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md): Executes an implementation plan task by task through subagents, with review between tasks. Category: 🤖 Agents & Orchestration. Tags: subagents, planning. Maturity: stable. Install: `npx skills add obra/superpowers --skill subagent-driven-development`
