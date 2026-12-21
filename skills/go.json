@@ -1,0 +1,29 @@
+{
+  "name": "go",
+  "description": "Use when the user writes, reviews, debugs, or refactors Go code — a `.go` file, `go.mod`, a Go package or web service, \"golang\", a goroutine or interface design question, or an error-handling decision. Not for Cobra/Viper CLI wiring (use cobra-viper), cutting a release (use go-release), reviewing a design doc or spec (use go-spec-reviewer), a Wails desktop app (use wails), or cross-filesystem moves and untrusted path segments (use fileflow-pathologize). Current through Go 1.27",
+  "category": "🖥️ Backend",
+  "tags": [
+    "go",
+    "code-review"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "Apache-2.0",
+  "last_edit": "2026-12-19",
+  "cost": {
+    "invoke": 4722,
+    "always_on": 95,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "spf13/go-skills",
+    "url": "https://github.com/spf13/go-skills/tree/main/go"
+  },
+  "source": "https://raw.githubusercontent.com/spf13/go-skills/main/go/SKILL.md",
+  "kits": [
+    "backend-go"
+  ]
+}

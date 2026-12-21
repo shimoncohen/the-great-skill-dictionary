@@ -1,0 +1,29 @@
+{
+  "name": "golang-api-server",
+  "description": "Build HTTP services, REST APIs, and middleware in Go. Use when building Go HTTP servers, REST APIs, or custom middleware",
+  "category": "🖥️ Backend",
+  "tags": [
+    "go",
+    "api"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-12-09",
+  "cost": {
+    "invoke": 832,
+    "always_on": 27,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "HoangNguyen0403/agent-skills-standard",
+    "url": "https://github.com/HoangNguyen0403/agent-skills-standard/tree/main/skills/golang/golang-api-server"
+  },
+  "source": "https://raw.githubusercontent.com/HoangNguyen0403/agent-skills-standard/main/skills/golang/golang-api-server/SKILL.md",
+  "kits": [
+    "backend-go"
+  ]
+}

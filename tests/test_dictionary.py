@@ -9,6 +9,7 @@ import catalog
 import dictionary
 import duplicates
 import find
+import kits
 import outputs
 import related
 import relations
@@ -387,6 +388,25 @@ class TestCommandsOnSkillFiles(unittest.TestCase):
         with open("llms/tags/brand-new.txt") as f:
             self.assertIn("- [mid](https://raw.githubusercontent.com/a/r/main/skills/alpha/SKILL.md): Does things.",
                           f.read())
+
+    def test_add_puts_the_skill_in_the_kits_it_fits(self):
+        with open("README.md", "w") as f:
+            f.write(SAMPLE_README.replace("# Title\n\n", "# Title\n\n## Starter kits\n\n"))
+        os.makedirs("kits")
+        for kit in (_kit("web", tags=["testing"]), _kit("sec", tags=["security"])):
+            with open(f"kits/{kit['name']}.json", "w") as f:
+                json.dump(kit, f)
+        catalog.save_skill(_skill("alpha", kits=["web", "sec"], tags=["testing", "security"]))
+        dictionary.cmd_add("issue.md", "2026-12")
+        with open("skills/mid.json") as f:
+            self.assertEqual(json.load(f)["kits"], ["web"])
+        with open("llms/kits/web.txt") as f:
+            self.assertIn("- [mid](", f.read())
+
+    def test_add_without_a_fitting_kit_writes_no_kits_field(self):
+        dictionary.cmd_add("issue.md", "2026-12")
+        with open("skills/mid.json") as f:
+            self.assertNotIn("kits", json.load(f))
 
     def test_a_tag_no_skill_uses_stays_in_the_vocabulary_but_not_in_the_llms_files(self):
         catalog.save_skill(_skill("mid"))
@@ -1006,7 +1026,7 @@ class TestIndexAndLlms(unittest.TestCase):
         self.assertEqual([s["name"] for s in index["skills"]], ["alpha", "zeta"])
         self.assertEqual(index["skills"][0]["install"], "npx skills add a/r --skill alpha")
         self.assertIsNone(index["skills"][1]["install"])
-        self.assertEqual(list(index["skills"][0]), [*catalog.FIELDS, "relations", "install", "skills_sh"])
+        self.assertEqual(list(index["skills"][0]), [*catalog.FIELDS, "relations", "kits", "install", "skills_sh"])
         self.assertEqual(index["skills"][0]["relations"], [])
 
     def test_index_carries_declared_relations(self):
@@ -1281,3 +1301,259 @@ class TestRelatedSuggestions(unittest.TestCase):
     def test_unknown_skill_exits_2(self):
         with mock.patch("sys.stderr"):
             self.assertEqual(related.main(["nope"]), 2)
+
+
+def _kit(name="web", tags=("frontend",), reviewed="2026-12", **over):
+    kit = {"name": name, "title": name.title(), "description": "For web work.", "tags": list(tags),
+           "reviewed": reviewed}
+    kit.update(over)
+    return kit
+
+
+def _cost(always_on, invoke=1000):
+    return {"invoke": invoke, "always_on": always_on, "measured": "2026-07"}
+
+
+class TestKitFiles(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = os.path.join(self.tmp.name, "kits")
+        self.tags_file = os.path.join(self.tmp.name, "tags.json")
+        catalog.save_tags(["frontend", "python"], self.tags_file)
+        os.makedirs(self.dir)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, kit, file_name=None):
+        with open(os.path.join(self.dir, file_name or f"{kit['name']}.json"), "w") as f:
+            json.dump(kit, f)
+
+    def test_loads_kits_by_name_with_each_parent_before_its_children(self):
+        for kit in (_kit("web"), _kit("web-py", tags=["python"], extends="web"), _kit("a-py", extends="web"),
+                    _kit("docs")):
+            self.write(kit)
+        self.assertEqual([k["name"] for k in kits.load_kits(self.dir, self.tags_file)],
+                         ["docs", "web", "a-py", "web-py"])
+
+    def test_no_kits_dir_means_no_kits(self):
+        self.assertEqual(kits.load_kits(os.path.join(self.tmp.name, "none"), self.tags_file), [])
+
+    def test_invalid_kit_files_rejected(self):
+        bad = {
+            "name": _kit("Web"),
+            "missing field": {k: v for k, v in _kit().items() if k != "reviewed"},
+            "extra field": _kit(skills=["a"]),
+            "empty title": _kit(title=" "),
+            "unknown tag": _kit(tags=["backend"]),
+            "no tags": _kit(tags=[]),
+            "month": _kit(reviewed="December"),
+            "extends type": _kit(extends=["web"]),
+        }
+        for label, kit in bad.items():
+            with self.subTest(label), self.assertRaises(ValueError):
+                kits.validate_kit(kit, ["frontend"])
+
+    def test_file_name_must_match_kit_name(self):
+        self.write(_kit("web"), "other.json")
+        with self.assertRaises(ValueError):
+            kits.load_kits(self.dir, self.tags_file)
+
+    def test_skill_kits_field_shape(self):
+        catalog.validate_skill(_skill(kits=["web"]))
+        for value in ([], ["web", "web"], ["Web"], "web"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                catalog.validate_skill(_skill(kits=value))
+
+    def test_kits_saved_after_relations(self):
+        skills_dir = os.path.join(self.tmp.name, "skills")
+        catalog.save_skill(_skill(relations=[_relation()], kits=["web"]), skills_dir)
+        with open(os.path.join(skills_dir, "alpha.json")) as f:
+            self.assertEqual(tuple(json.load(f)), (*catalog.FIELDS, "relations", "kits"))
+
+
+class TestKitChecks(unittest.TestCase):
+    def test_valid_kits_have_no_problems(self):
+        ks = [_kit("web"), _kit("py", tags=["python"], extends="web")]
+        skills = [_skill("a", kits=["web"]), _skill("b", kits=["py"])]
+        self.assertEqual(kits.check_kits(ks, skills), [])
+
+    def test_each_problem_is_reported(self):
+        cases = {
+            "names unknown kit nope": ([_kit()], [_skill(kits=["web", "nope"])]),
+            "kit web has no skills": ([_kit()], [_skill()]),
+            "holds a and b, which are alternatives": (
+                [_kit()], [_skill("a", kits=["web"], relations=[_relation("b", "alternative_to")]),
+                           _skill("b", kits=["web"])]),
+            "adds 1001 always-on tokens": (
+                [_kit()], [_skill("a", kits=["web"], cost=_cost(1000)), _skill("b", kits=["web"], cost=_cost(1))]),
+            "holds archived skill old; new replaces it": (
+                [_kit()], [_skill("old", kits=["web"], maturity="archived"),
+                           _skill("new", relations=[_relation("old", "replaces")])]),
+            "holds a, which requires b, not in the kit": (
+                [_kit()], [_skill("a", kits=["web"], relations=[_relation("b", "requires")]), _skill("b")]),
+            "extends itself": ([_kit(extends="web")], [_skill(kits=["web"])]),
+            "extends unknown kit nope": ([_kit(extends="nope")], [_skill(kits=["web"])]),
+            "chains are one level deep": (
+                [_kit("a"), _kit("b", extends="a"), _kit("c", extends="b")],
+                [_skill("x", kits=["a", "b", "c"])]),
+        }
+        for expected, (ks, skills) in cases.items():
+            with self.subTest(expected):
+                self.assertTrue(any(expected in p for p in kits.check_kits(ks, skills)), kits.check_kits(ks, skills))
+
+    def test_archived_without_replacement_names_none(self):
+        problems = kits.check_kits([_kit()], [_skill("old", kits=["web"], maturity="archived")])
+        self.assertEqual(problems, ["kit web holds archived skill old"])
+
+    def test_extending_kit_counts_its_parent(self):
+        ks = [_kit("web"), _kit("py", tags=["python"], extends="web")]
+        skills = [_skill("a", kits=["web"], cost=_cost(600)), _skill("b", kits=["py"], cost=_cost(500))]
+        self.assertEqual([s["name"] for s in kits.members(ks[1], ks, skills)], ["a", "b"])
+        self.assertEqual(kits.totals(ks[1], ks, skills), (1100, 2000))
+        self.assertEqual(kits.check_kits(ks, skills), ["kit py adds 1100 always-on tokens, over the 1000 budget"])
+
+    def test_alternatives_across_parent_and_child_are_caught(self):
+        ks = [_kit("web"), _kit("py", tags=["python"], extends="web")]
+        skills = [_skill("a", kits=["web"], relations=[_relation("b", "alternative_to")]), _skill("b", kits=["py"])]
+        self.assertEqual(kits.check_kits(ks, skills), ["kit py holds a and b, which are alternatives"])
+
+
+class TestFittingKits(unittest.TestCase):
+    KITS = [_kit("web", tags=["frontend", "api"]), _kit("py", tags=["python"], extends="web"),
+            _kit("docs", tags=["writing"])]
+
+    def test_joins_every_kit_sharing_a_tag(self):
+        skill = _skill("new", tags=["frontend", "writing"])
+        self.assertEqual(kits.fitting_kits(skill, self.KITS, [skill]), (["web", "docs"], []))
+
+    def test_no_shared_tag_joins_nothing(self):
+        self.assertEqual(kits.fitting_kits(_skill("new", tags=["other"]), self.KITS, []), ([], []))
+
+    def test_extending_kit_needs_a_parent_tag_too(self):
+        self.assertEqual(kits.fitting_kits(_skill("new", tags=["python", "data"]), self.KITS, []), ([], []))
+
+    def test_skill_fitting_a_child_joins_it_not_the_parent(self):
+        joined, skipped = kits.fitting_kits(_skill("new", tags=["python", "api"]), self.KITS, [])
+        self.assertEqual(joined, ["py"])
+        self.assertEqual(skipped, [("web", "it fits py, which extends this kit")])
+
+    def test_alternative_already_inside_is_skipped(self):
+        inside = _skill("old", kits=["web"], tags=["frontend"])
+        new = _skill("new", tags=["frontend"], relations=[_relation("old", "alternative_to")])
+        self.assertEqual(kits.fitting_kits(new, self.KITS, [inside]),
+                         ([], [("web", "old, an alternative to it, is already in the kit")]))
+
+    def test_alternative_declared_by_the_member_is_skipped_too(self):
+        inside = _skill("old", kits=["web"], tags=["frontend"], relations=[_relation("new", "alternative_to")])
+        joined, _ = kits.fitting_kits(_skill("new", tags=["frontend"]), self.KITS, [inside])
+        self.assertEqual(joined, [])
+
+    def test_skill_requiring_one_outside_the_kit_is_skipped(self):
+        new = _skill("new", tags=["frontend"], relations=[_relation("base", "requires")])
+        self.assertEqual(kits.fitting_kits(new, self.KITS, [_skill("other", kits=["web"])]),
+                         ([], [("web", "it requires base, which is not in the kit")]))
+        inside = _skill("base", kits=["web"])
+        self.assertEqual(kits.fitting_kits(new, self.KITS, [inside])[0], ["web"])
+
+    def test_over_budget_is_skipped(self):
+        inside = _skill("big", kits=["web"], cost=_cost(990))
+        joined, skipped = kits.fitting_kits(_skill("new", tags=["frontend"], cost=_cost(20)), self.KITS, [inside])
+        self.assertEqual(joined, [])
+        self.assertEqual(skipped, [("web", "it would put web over the 1000-token always-on budget")])
+
+    def test_joining_a_parent_counts_against_its_children(self):
+        child = _skill("big", kits=["py"], cost=_cost(990))
+        _, skipped = kits.fitting_kits(_skill("new", tags=["frontend"], cost=_cost(20)), self.KITS, [child])
+        self.assertEqual(skipped, [("web", "it would put py over the 1000-token always-on budget")])
+
+    def test_the_skill_itself_is_not_counted(self):
+        me = _skill("new", tags=["frontend"], kits=["web"], cost=_cost(900))
+        self.assertEqual(kits.fitting_kits(me, self.KITS, [me]), (["web"], []))
+
+    def test_fit_text(self):
+        self.assertEqual(kits.fit_text("new", [], []), "new shares no tag with any starter kit.\n")
+        text = kits.fit_text("new", ["py"], [("web", "it fits py, which extends this kit")])
+        self.assertIn("- Joins py.\n- Left out of web: it fits py, which extends this kit.\n", text)
+
+
+class TestKitReview(unittest.TestCase):
+    def test_nothing_due_prints_nothing(self):
+        self.assertEqual(kits.review_text([_kit(reviewed="2026-07")], [_skill(kits=["web"])], {}, "2026-12"), "")
+
+    def test_kit_reviewed_six_months_ago_is_due(self):
+        text = kits.review_text([_kit(reviewed="2026-06")], [_skill(kits=["web"])], {}, "2026-12")
+        self.assertIn("- [ ] **Web** (`kits/web.json`): last reviewed 2026-06.\n", text)
+
+    def test_fitting_skills_added_after_the_review_are_listed(self):
+        skills = [_skill("in", kits=["web"]), _skill("later", tags=["frontend"]), _skill("before", tags=["frontend"]),
+                  _skill("same-month", tags=["frontend"]), _skill("off-topic")]
+        added = {"later": "2027-01", "before": "2026-11", "same-month": "2026-12", "off-topic": "2027-01"}
+        text = kits.review_text([_kit(reviewed="2026-12")], skills, added, "2027-02")
+        self.assertIn("skills added since that share its tags: later.", text)
+
+    def test_months_between_crosses_years(self):
+        self.assertEqual(kits.months_between("2026-07", "2027-01"), 6)
+
+    def test_added_months_reads_first_commit_per_file(self):
+        log = "2027-01\n\nskills/b.json\n2026-05\n\nskills/a.json\nskills/b.json\n"
+        with mock.patch.object(kits.subprocess, "run", return_value=mock.Mock(stdout=log)):
+            self.assertEqual(kits.added_months(), {"a": "2026-05", "b": "2026-05"})
+
+
+class TestKitOutputs(unittest.TestCase):
+    KITS = [_kit("web", tags=["testing"]), _kit("py", tags=["testing"], extends="web", description="Python web.")]
+
+    def skills(self):
+        return [_skill("a", kits=["web"], cost=_cost(100, 2000)), _skill("b", kits=["py"], source=None),
+                _skill("c")]
+
+    def summaries(self):
+        return [kits.summary(k, self.KITS, self.skills()) for k in self.KITS]
+
+    def test_summary_lists_parent_skills_first_with_totals_and_installs(self):
+        py = self.summaries()[1]
+        self.assertEqual(py, {"name": "py", "title": "Py", "description": "Python web.", "tags": ["testing"],
+                              "extends": "web", "reviewed": "2026-12", "skills": ["a", "b"], "always_on": 150,
+                              "invoke": 3000, "install": ["npx skills add a/r --skill a"]})
+
+    def test_index_lists_kits_and_each_skills_kits(self):
+        index = json.loads(catalog.render_index(self.skills(), self.summaries()))
+        self.assertEqual([k["name"] for k in index["kits"]], ["web", "py"])
+        self.assertEqual([s["kits"] for s in index["skills"]], [["web"], ["py"], []])
+
+    def test_llms_index_lists_kits_before_tags_only_when_there_are_some(self):
+        text = outputs.render_llms(self.skills(), self.summaries())
+        self.assertIn(f"## Starter kits\n\n", text)
+        self.assertIn(f"- [Py]({outputs.RAW_BASE}/llms/kits/py.txt): Python web. 2 skills, ~150 tokens always on.\n",
+                      text)
+        self.assertLess(text.index("## Starter kits"), text.index("## Tags"))
+        self.assertNotIn("Starter kits", outputs.render_llms(self.skills()))
+
+    def test_kit_file_names_its_parent_and_every_install_command(self):
+        files = outputs.llms_outputs(self.skills(), self.summaries())
+        py = files["llms/kits/py.txt"]
+        self.assertTrue(py.startswith("# Starter kit: Py\n\nPython web.\n\nIt builds on the [Web]("))
+        self.assertIn("2 skills, ~150 tokens always on and ~3k if every skill is invoked:\n\n- [a](", py)
+        self.assertLess(py.index("- [a]("), py.index("- [b]("))
+        self.assertIn("```bash\nnpx skills add a/r --skill a\n```\n", py)
+        self.assertIn("No install command for b: follow the repository linked above.", py)
+        self.assertNotIn("builds on", files["llms/kits/web.txt"])
+
+    def test_readme_section_is_replaced_with_one_row_per_kit(self):
+        readme = "# X\n\n## Starter kits\n\nold text\n\n## Categories\n"
+        out = outputs.render_kits_section(readme, self.summaries())
+        self.assertIn("| [Web](llms/kits/web.txt) | For web work | a | ~2k / ~100 |\n", out)
+        self.assertIn("| [Py](llms/kits/py.txt) | Python web | b, plus Web's | ~3k / ~150 |\n\n## Categories\n", out)
+        self.assertNotIn("old text", out)
+        self.assertEqual(outputs.render_kits_section(out, self.summaries()), out)
+
+    def test_readme_without_the_section(self):
+        self.assertEqual(outputs.render_kits_section("# X\n", []), "# X\n")
+        with self.assertRaises(ValueError):
+            outputs.render_kits_section("# X\n", self.summaries())
+
+    def test_kit_problems_stop_generate(self):
+        with mock.patch.object(kits, "load_kits", return_value=[_kit("web")]):
+            with self.assertRaisesRegex(ValueError, "kit web has no skills"):
+                outputs.kit_summaries([_skill()])

@@ -1,0 +1,11 @@
+{
+  "name": "backend-rust",
+  "title": "Backend: Rust",
+  "description": "Rust backends with Tokio, Axum and SQLx, on top of the Backend kit.",
+  "tags": [
+    "rust",
+    "axum"
+  ],
+  "reviewed": "2026-12",
+  "extends": "backend"
+}

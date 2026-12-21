@@ -30,5 +30,8 @@
       "kind": "pairs_with",
       "reason": "frontend-design builds the interface; web-design-guidelines reviews it against interface guidelines."
     }
+  ],
+  "kits": [
+    "frontend"
   ]
 }

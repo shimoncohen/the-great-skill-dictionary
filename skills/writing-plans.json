@@ -29,5 +29,8 @@
       "kind": "pairs_with",
       "reason": "writing-plans produces the plan that subagent-driven-development carries out task by task."
     }
+  ],
+  "kits": [
+    "plan-test-debug"
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "name": "nestjs-expert",
+  "description": "Creates and configures NestJS modules, controllers, services, DTOs, guards, and interceptors for enterprise-grade TypeScript backend applications. Use when building NestJS REST APIs or GraphQL services, implementing dependency injection, scaffolding modular architecture, adding JWT/Passport authentication, integrating TypeORM or Prisma, or working with .module.ts, .controller.ts, and .service.ts files. Invoke for guards, interceptors, pipes, validation, Swagger documentation, and unit/E2E testing in NestJS projects",
+  "category": "🖥️ Backend",
+  "tags": [
+    "typescript",
+    "nodejs",
+    "nestjs",
+    "api",
+    "auth"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-12-17",
+  "cost": {
+    "invoke": 1182,
+    "always_on": 79,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "jeffallan/claude-skills",
+    "url": "https://github.com/jeffallan/claude-skills/tree/main/plugin/skills/nestjs-expert"
+  },
+  "source": "https://raw.githubusercontent.com/jeffallan/claude-skills/main/plugin/skills/nestjs-expert/SKILL.md",
+  "kits": [
+    "backend-node"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "prisma-patterns",
+  "description": "Prisma ORM patterns for TypeScript backends — schema design, query optimization, transactions, pagination, and critical traps like updateMany returning count not records, $transaction timeouts, migrate dev resetting the DB, @updatedAt skipped on bulk writes, and serverless connection exhaustion. Use when writing a Prisma schema or query, or debugging transactions, migrations, or serverless connection limits",
+  "category": "🖥️ Backend",
+  "tags": [
+    "typescript",
+    "nodejs",
+    "prisma",
+    "orm",
+    "sql",
+    "postgres",
+    "migrations"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-08-12",
+  "cost": {
+    "invoke": 2885,
+    "always_on": 72,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "affaan-m/everything-claude-code",
+    "url": "https://github.com/affaan-m/everything-claude-code/tree/main/skills/prisma-patterns"
+  },
+  "source": "https://raw.githubusercontent.com/affaan-m/everything-claude-code/main/skills/prisma-patterns/SKILL.md",
+  "kits": [
+    "backend-node"
+  ]
+}

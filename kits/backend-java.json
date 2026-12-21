@@ -1,0 +1,11 @@
+{
+  "name": "backend-java",
+  "title": "Backend: Java",
+  "description": "Java backends with Spring Boot, Hibernate and Spring Security, on top of the Backend kit.",
+  "tags": [
+    "java",
+    "spring"
+  ],
+  "reviewed": "2026-12",
+  "extends": "backend"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "java-hibernate-jpa",
+  "description": "Diagnose and fix Hibernate ORM / Jakarta Persistence problems in plain Java: N+1 queries, lazy loading errors, identifier generation, entity equals/hashCode, cascades, pagination, batching, locking, caching, Lombok on entities, and Hibernate 6/7 differences. Use when reviewing or writing JPA entities, mappings, and queries. Framework-neutral",
+  "category": "🖥️ Backend",
+  "tags": [
+    "java",
+    "orm",
+    "sql",
+    "performance"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-10-21",
+  "cost": {
+    "invoke": 1004,
+    "always_on": 58,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "github/awesome-copilot",
+    "url": "https://github.com/github/awesome-copilot/tree/main/skills/java-hibernate-jpa"
+  },
+  "source": "https://raw.githubusercontent.com/github/awesome-copilot/main/skills/java-hibernate-jpa/SKILL.md",
+  "kits": [
+    "backend-java"
+  ]
+}

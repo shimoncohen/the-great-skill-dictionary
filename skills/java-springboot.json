@@ -1,0 +1,30 @@
+{
+  "name": "java-springboot",
+  "description": "Write and review application code in an existing Spring Boot 3/4 project: controllers, validation and ProblemDetail errors, Spring Data JPA/JDBC, RestClient and HTTP interfaces, configuration properties, Kafka/AMQP, caching, scheduling, virtual threads, AOT and startup tuning. Use when adding or changing features. To scaffold a new project use create-spring-boot-java-project instead",
+  "category": "🖥️ Backend",
+  "tags": [
+    "java",
+    "spring",
+    "api"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-10-22",
+  "cost": {
+    "invoke": 715,
+    "always_on": 65,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "github/awesome-copilot",
+    "url": "https://github.com/github/awesome-copilot/tree/main/skills/java-springboot"
+  },
+  "source": "https://raw.githubusercontent.com/github/awesome-copilot/main/skills/java-springboot/SKILL.md",
+  "kits": [
+    "backend-java"
+  ]
+}

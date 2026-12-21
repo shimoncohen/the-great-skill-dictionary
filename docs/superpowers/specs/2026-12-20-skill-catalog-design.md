@@ -111,8 +111,11 @@ A kit is a set of skills for one use case, such as frontend or backend work, wit
 cover one publisher each: `npx skills add owner/repo` installs one repository's skills, and a Claude Code plugin ships
 one author's skills. A kit crosses publishers and is graded like the rest of the catalog.
 
-**Data.** `kits/<name>.json` holds `name`, `title`, `description`, `tags` (from `tags.json`) and `reviewed` (a month,
-such as `2026-12`). Membership lives on the skill, like its category: an optional `kits` list in `skills/<name>.json`.
+**Data.** `kits/<name>.json` holds `name`, `title`, `description`, `tags` (from `tags.json`), `reviewed` (a month,
+such as `2026-12`) and an optional `extends` (another kit's name). Membership lives on the skill, like its category: an
+optional `kits` list in `skills/<name>.json`. A skill fits a kit when it shares one of the kit's tags; for a kit that
+extends another, it must also share a tag with the parent, so `python` alone does not put a notebook skill in a Python
+backend kit.
 
 **Staying current.** Kits go stale in four ways, and each has an answer:
 
@@ -128,7 +131,7 @@ kit over the budget, and the PR comment says which and why. The maintainer can c
 
 **Checks** (`generate --check`): a skill names an unknown kit; a kit uses a tag outside `tags.json`; a kit has no
 skills; a kit holds two skills that are `alternative_to` each other; a kit's always-on total is over 1,000 tokens;
-a kit holds an archived skill.
+a kit holds a skill that `requires` one outside it; a kit holds an archived skill; a kit extends an unknown kit, itself, or a kit that extends another.
 
 **Outputs.** A "Starter kits" README section after "Installing skills" (one row per kit: title, skills, always-on
 and invoke totals). A kit list in `llms.txt` linking `llms/kits/<kit>.txt`, which holds the kit's description and each
@@ -136,10 +139,17 @@ skill's tag-file line with its install command. A top-level `kits` list in `inde
 skill offers a kit first for a broad request. Code lives in a new `scripts/kits.py`, since `dictionary.py` is
 already over 400 lines.
 
-**First kits:** Frontend, Plan test debug, Security review, Office documents, Skill authoring, DevOps and Backend.
-There is no Research kit, because its two skills are alternatives. Backend starts with the few skills that fit
-(`supabase-postgres-best-practices`, `mcp-builder`, `docker-compose-patterns`), and this phase also adds backend
-skills chosen by the maintainer from a researched candidate list, with a Backend category.
+**Extending kits.** A language kit, such as Backend: Python, `extends` the language-neutral Backend kit. Its outputs
+list the parent's skills first, its install commands cover both, and its totals and budget count both. A kit may
+extend one kit that extends nothing, so chains stay one level deep. A language kit is added once it has 3 skills of
+its own.
+
+**First kits:** Frontend, Plan test debug, Security review, Office documents, Skill authoring, DevOps, Backend, and
+Backend: Python, Java, Go, Node and Rust. There is no Research kit, because its two skills are alternatives. Backend
+holds language-neutral skills (API design, auth, migrations, Postgres, Docker Compose, observability, messaging);
+each language kit holds 3 skills for its frameworks and data access, such as FastAPI, Django and Python
+observability. This phase adds those backend skills, chosen by the maintainer from researched candidate lists, and a
+Backend category.
 
 ### 7. Later
 

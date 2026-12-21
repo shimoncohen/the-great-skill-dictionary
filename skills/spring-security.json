@@ -1,0 +1,30 @@
+{
+  "name": "spring-security",
+  "description": "Configure, test and review Spring Security 6/7 in Spring Boot 3/4 apps: SecurityFilterChain lambda DSL, method security, OAuth2 resource server with JWT, OIDC login, CSRF/CORS, password encoding, headers, actuator protection, and MockMvc security tests. Use when adding or auditing authentication and authorization",
+  "category": "🖥️ Backend",
+  "tags": [
+    "java",
+    "spring",
+    "auth"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-10-22",
+  "cost": {
+    "invoke": 759,
+    "always_on": 56,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "github/awesome-copilot",
+    "url": "https://github.com/github/awesome-copilot/tree/main/skills/spring-security"
+  },
+  "source": "https://raw.githubusercontent.com/github/awesome-copilot/main/skills/spring-security/SKILL.md",
+  "kits": [
+    "backend-java"
+  ]
+}

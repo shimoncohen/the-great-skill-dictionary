@@ -1,0 +1,13 @@
+{
+  "name": "plan-test-debug",
+  "title": "Plan, test and debug",
+  "description": "Plan work before coding, build it test-first, debug by finding the cause, and hand tasks to subagents.",
+  "tags": [
+    "planning",
+    "design-docs",
+    "tdd",
+    "debugging",
+    "subagents"
+  ],
+  "reviewed": "2026-12"
+}

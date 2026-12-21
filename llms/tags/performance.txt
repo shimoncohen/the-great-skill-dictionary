@@ -1,6 +1,8 @@
 # Skills tagged performance
 
-2 skills:
+4 skills:
 
+- [django-perf-review](https://raw.githubusercontent.com/getsentry/skills/main/skills/django-perf-review/SKILL.md): Django performance code review. Use when asked to "review Django performance", "find N+1 queries", "optimize Django", "check queryset performance", "database performance", "Django ORM issues", or audit Django code for performance problems. Category: 🖥️ Backend. Tags: python, django, performance, code-review, sql, orm. Maturity: stable. Install: `npx skills add getsentry/skills --skill django-perf-review`
+- [java-hibernate-jpa](https://raw.githubusercontent.com/github/awesome-copilot/main/skills/java-hibernate-jpa/SKILL.md): Diagnose and fix Hibernate ORM / Jakarta Persistence problems in plain Java: N+1 queries, lazy loading errors, identifier generation, entity equals/hashCode, cascades, pagination, batching, locking, caching, Lombok on entities, and Hibernate 6/7 differences. Use when reviewing or writing JPA entities, mappings, and queries. Framework-neutral. Category: 🖥️ Backend. Tags: java, orm, sql, performance. Maturity: stable. Install: `npx skills add github/awesome-copilot --skill java-hibernate-jpa`
 - [supabase-postgres-best-practices](https://raw.githubusercontent.com/supabase/agent-skills/main/skills/supabase-postgres-best-practices/SKILL.md): Postgres schema, query, and index practices from Supabase, for any Postgres. Category: 📊 Data & Analytics. Tags: sql, postgres, performance. Maturity: stable. Install: `npx skills add supabase/agent-skills --skill supabase-postgres-best-practices`
 - [vercel-react-best-practices](https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/react-best-practices/SKILL.md): React and Next.js performance patterns from the Vercel team. Category: 🎨 Design & Frontend. Tags: frontend, react, performance. Maturity: stable. Install: `npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices`

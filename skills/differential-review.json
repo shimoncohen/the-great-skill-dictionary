@@ -30,5 +30,8 @@
       "kind": "pairs_with",
       "reason": "differential-review finds a vulnerability in a change; semgrep turns that pattern into a rule that catches it next time."
     }
+  ],
+  "kits": [
+    "security-review"
   ]
 }

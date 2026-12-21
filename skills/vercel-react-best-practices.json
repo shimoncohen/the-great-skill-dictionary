@@ -23,5 +23,8 @@
     "label": "vercel-labs/agent-skills",
     "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices"
   },
-  "source": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/react-best-practices/SKILL.md"
+  "source": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/react-best-practices/SKILL.md",
+  "kits": [
+    "frontend"
+  ]
 }

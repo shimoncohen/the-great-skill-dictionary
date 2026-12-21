@@ -1,0 +1,29 @@
+{
+  "name": "api-design-principles",
+  "description": "Master REST and GraphQL API design principles to build intuitive, scalable, and maintainable APIs that delight developers. Use when designing new APIs, reviewing API specifications, or establishing API design standards",
+  "category": "🖥️ Backend",
+  "tags": [
+    "api",
+    "graphql"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-10-30",
+  "cost": {
+    "invoke": 627,
+    "always_on": 40,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "wshobson/agents",
+    "url": "https://github.com/wshobson/agents/tree/main/plugins/backend-development/skills/api-design-principles"
+  },
+  "source": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/backend-development/skills/api-design-principles/SKILL.md",
+  "kits": [
+    "backend"
+  ]
+}

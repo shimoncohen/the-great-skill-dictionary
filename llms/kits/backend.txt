@@ -1,0 +1,23 @@
+# Starter kit: Backend
+
+Server-side work in any language: API design, auth, Postgres, local services, messaging and observability.
+
+6 skills, ~360 tokens always on and ~4.5k if every skill is invoked:
+
+- [api-design-principles](https://raw.githubusercontent.com/wshobson/agents/main/plugins/backend-development/skills/api-design-principles/SKILL.md): Master REST and GraphQL API design principles to build intuitive, scalable, and maintainable APIs that delight developers. Use when designing new APIs, reviewing API specifications, or establishing API design standards. Category: 🖥️ Backend. Tags: api, graphql. Maturity: stable. Install: `npx skills add wshobson/agents --skill api-design-principles`
+- [auth-implementation-patterns](https://raw.githubusercontent.com/wshobson/agents/main/plugins/developer-essentials/skills/auth-implementation-patterns/SKILL.md): Master authentication and authorization patterns including JWT, OAuth2, session management, and RBAC to build secure, scalable access control systems. Use when implementing auth systems, securing APIs, or debugging security issues. Category: 🖥️ Backend. Tags: auth, api. Maturity: stable. Install: `npx skills add wshobson/agents --skill auth-implementation-patterns`
+- [docker-compose-patterns](https://raw.githubusercontent.com/docker/skills/main/skills/docker-compose-patterns/SKILL.md): Creates, changes, and debugs Docker Compose setups, with a compose validation script. Category: ☁️ DevOps & Cloud. Tags: docker, containers. Maturity: stable. Install: `npx skills add docker/skills --skill docker-compose-patterns`
+- [external-integrations-and-messaging](https://raw.githubusercontent.com/sivaprasadreddy/sivalabs-agent-skills/main/skills/external-integrations-and-messaging/SKILL.md): Design resilient integrations with external services and asynchronous messaging, including timeouts, retries, idempotency, delivery guarantees, and failure recovery. Category: 🖥️ Backend. Tags: api, queues. Maturity: stable. Install: `npx skills add sivaprasadreddy/sivalabs-agent-skills --skill external-integrations-and-messaging`
+- [observability](https://raw.githubusercontent.com/sivaprasadreddy/sivalabs-agent-skills/main/skills/observability/SKILL.md): Design application observability through structured logs, metrics, traces, correlation, health signals, and actionable operational diagnostics. Category: 🖥️ Backend. Tags: observability, logging. Maturity: stable. Goes well with: python-observability. Install: `npx skills add sivaprasadreddy/sivalabs-agent-skills --skill observability`
+- [supabase-postgres-best-practices](https://raw.githubusercontent.com/supabase/agent-skills/main/skills/supabase-postgres-best-practices/SKILL.md): Postgres schema, query, and index practices from Supabase, for any Postgres. Category: 📊 Data & Analytics. Tags: sql, postgres, performance. Maturity: stable. Install: `npx skills add supabase/agent-skills --skill supabase-postgres-best-practices`
+
+Install them all:
+
+```bash
+npx skills add wshobson/agents --skill api-design-principles
+npx skills add wshobson/agents --skill auth-implementation-patterns
+npx skills add docker/skills --skill docker-compose-patterns
+npx skills add sivaprasadreddy/sivalabs-agent-skills --skill external-integrations-and-messaging
+npx skills add sivaprasadreddy/sivalabs-agent-skills --skill observability
+npx skills add supabase/agent-skills --skill supabase-postgres-best-practices
+```

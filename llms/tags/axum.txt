@@ -1,0 +1,5 @@
+# Skills tagged axum
+
+1 skill:
+
+- [rc-axum](https://raw.githubusercontent.com/rodolfochicone/rc-project/main/skills/stacks/rc-axum/SKILL.md): Implements and reviews Axum 0.8+ APIs in Rust — routing, State, extractors, Tower middleware, typed errors, WebSockets, CORS, timeouts, hardening. Use when building or changing Axum backends, handlers, middleware, or WS endpoints. Do not use for SvelteKit (rc-sveltekit), the SQLx data layer alone (rc-sqlx), or Rust language idioms (rc-rust). Category: 🖥️ Backend. Tags: rust, axum, api. Maturity: beta. Goes well with: rc-sqlx. Install: `npx skills add rodolfochicone/rc-project --skill rc-axum`

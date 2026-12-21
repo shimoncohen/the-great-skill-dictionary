@@ -20,18 +20,23 @@ No clone is needed: every file below is on the web. In a clone, read the local c
 
 ```bash
 base=https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main
-curl -fsSL "$base/llms.txt"                 # the tag list: read this first
+curl -fsSL "$base/llms.txt"                 # the starter kits and the tag list: read this first
+curl -fsSL "$base/llms/kits/frontend.txt"   # one starter kit, with all its install commands
 curl -fsSL "$base/llms/tags/slides.txt"     # one tag's skills
 curl -fsSL "$base/index.json"               # every field of every skill
 ```
 
-1. Pick the 3 to 5 tags closest in meaning to the task, such as `slides`, `presentations` and `ui-design` for the
+1. For a broad request, such as setting up for frontend work or backend work in Go, offer the closest starter kit
+   from `llms.txt` first: its file, `llms/kits/<kit>.txt`, lists a curated set of skills that work together, their
+   total cost and every install command. A language kit includes the Backend kit's skills. Then go on with the tags
+   if the user wants something the kit lacks.
+2. Pick the 3 to 5 tags closest in meaning to the task, such as `slides`, `presentations` and `ui-design` for the
    deck above.
-2. Read each tag's file, `llms/tags/<tag>.txt`. Skills listed under several of your
+3. Read each tag's file, `llms/tags/<tag>.txt`. Skills listed under several of your
    tags are the strongest matches.
-3. A tag file with more than 100 skills lists the other tags its skills carry instead: follow the one closest to
+4. A tag file with more than 100 skills lists the other tags its skills carry instead: follow the one closest to
    the task, `llms/tags/<tag>/<other>.txt`.
-4. Nothing fits? Pick a few neighbouring tags and read those.
+5. Nothing fits? Pick a few neighbouring tags and read those.
 
 Recommend only skills named in these files, by the name they give: a skill already installed in your own
 environment is not a catalog entry, even when it has a similar name. Each line gives the skill's name, what it
@@ -47,11 +52,11 @@ python3 scripts/find.py "<task>" --agent CC --limit 20     # skills tested on th
 
 ## 2. Pick and present
 
-Show the user the best two or three: name, one line on what it does, maturity, agents, cost and the install command.
-Prefer `stable` over `beta`, skills tested on the user's agent, and a lower always-on cost when the rest is equal.
-Before recommending one, open its skills.sh page and mention any audit marked as a warning or failure, with the
-reason its report gives.
-Say why each fits the task. If two overlap, say which you would pick and why.
+For a kit, show its title, what it is for, its skills and its always-on total, and offer to run its install commands.
+Otherwise show the user the best two or three: name, one line on what it does, maturity, agents, cost and the install
+command. Prefer `stable` over `beta`, skills tested on the user's agent, and a lower always-on cost when the rest is
+equal. Before recommending one, open its skills.sh page and mention any audit marked as a warning or failure, with the
+reason its report gives. Say why each fits the task. If two overlap, say which you would pick and why.
 
 ## 3. Nothing fits? Search the wider ecosystem
 

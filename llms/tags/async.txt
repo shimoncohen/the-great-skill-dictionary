@@ -1,0 +1,6 @@
+# Skills tagged async
+
+2 skills:
+
+- [fastapi-templates](https://raw.githubusercontent.com/wshobson/agents/main/plugins/api-scaffolding/skills/fastapi-templates/SKILL.md): Create production-ready FastAPI projects with async patterns, dependency injection, and comprehensive error handling. Use when building new FastAPI applications or setting up backend API projects. Category: 🖥️ Backend. Tags: python, fastapi, api, async. Maturity: stable. Install: `npx skills add wshobson/agents --skill fastapi-templates`
+- [rust-async-patterns](https://raw.githubusercontent.com/wshobson/agents/main/plugins/systems-programming/skills/rust-async-patterns/SKILL.md): Master Rust async programming with Tokio, async traits, error handling, and concurrent patterns. Use when building async Rust applications, implementing concurrent systems, or debugging async code. Category: 🖥️ Backend. Tags: rust, async. Maturity: stable. Install: `npx skills add wshobson/agents --skill rust-async-patterns`

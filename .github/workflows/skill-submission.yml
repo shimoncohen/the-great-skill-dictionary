@@ -217,14 +217,18 @@ jobs:
           } > /tmp/duplicates-comment.md
           gh issue comment "$ISSUE" --repo "$REPO" --body-file /tmp/duplicates-comment.md
 
-      - name: Suggest related skills on the pull request
+      - name: Suggest related skills and list starter kits on the pull request
         if: env.KIND == 'skill' && steps.pr.outputs.pull-request-operation == 'created'
         continue-on-error: true
         env:
           PR_URL: ${{ steps.pr.outputs.pull-request-url }}
           NAME: ${{ steps.add.outputs.name }}
         run: |
-          python3 scripts/related.py "$NAME" > /tmp/related.txt
+          {
+            python3 scripts/related.py "$NAME"
+            echo
+            python3 scripts/kits.py fit "$NAME"
+          } > /tmp/related.txt
           gh pr comment "$PR_URL" --repo "$REPO" --body-file /tmp/related.txt
 
       - name: Comment on issue

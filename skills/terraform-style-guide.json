@@ -23,5 +23,8 @@
     "label": "hashicorp/agent-skills",
     "url": "https://github.com/hashicorp/agent-skills/tree/main/plugins/terraform/skills/terraform-style-guide"
   },
-  "source": "https://raw.githubusercontent.com/hashicorp/agent-skills/main/plugins/terraform/skills/terraform-style-guide/SKILL.md"
+  "source": "https://raw.githubusercontent.com/hashicorp/agent-skills/main/plugins/terraform/skills/terraform-style-guide/SKILL.md",
+  "kits": [
+    "devops"
+  ]
 }

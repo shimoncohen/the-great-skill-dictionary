@@ -1,0 +1,15 @@
+{
+  "name": "backend",
+  "title": "Backend",
+  "description": "Server-side work in any language: API design, auth, Postgres, local services, messaging and observability.",
+  "tags": [
+    "api",
+    "auth",
+    "sql",
+    "postgres",
+    "migrations",
+    "observability",
+    "queues"
+  ],
+  "reviewed": "2026-12"
+}

@@ -22,5 +22,9 @@
     "label": "docker/skills",
     "url": "https://github.com/docker/skills/tree/main/skills/docker-compose-patterns"
   },
-  "source": "https://raw.githubusercontent.com/docker/skills/main/skills/docker-compose-patterns/SKILL.md"
+  "source": "https://raw.githubusercontent.com/docker/skills/main/skills/docker-compose-patterns/SKILL.md",
+  "kits": [
+    "devops",
+    "backend"
+  ]
 }

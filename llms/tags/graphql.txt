@@ -1,0 +1,5 @@
+# Skills tagged graphql
+
+1 skill:
+
+- [api-design-principles](https://raw.githubusercontent.com/wshobson/agents/main/plugins/backend-development/skills/api-design-principles/SKILL.md): Master REST and GraphQL API design principles to build intuitive, scalable, and maintainable APIs that delight developers. Use when designing new APIs, reviewing API specifications, or establishing API design standards. Category: 🖥️ Backend. Tags: api, graphql. Maturity: stable. Install: `npx skills add wshobson/agents --skill api-design-principles`

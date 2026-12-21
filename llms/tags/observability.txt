@@ -1,0 +1,6 @@
+# Skills tagged observability
+
+2 skills:
+
+- [observability](https://raw.githubusercontent.com/sivaprasadreddy/sivalabs-agent-skills/main/skills/observability/SKILL.md): Design application observability through structured logs, metrics, traces, correlation, health signals, and actionable operational diagnostics. Category: 🖥️ Backend. Tags: observability, logging. Maturity: stable. Goes well with: python-observability. Install: `npx skills add sivaprasadreddy/sivalabs-agent-skills --skill observability`
+- [python-observability](https://raw.githubusercontent.com/wshobson/agents/main/plugins/python-development/skills/python-observability/SKILL.md): Python observability patterns including structured logging, metrics, and distributed tracing. Use when adding logging, implementing metrics collection, setting up tracing, or debugging production systems. Category: 🖥️ Backend. Tags: python, observability, logging. Maturity: stable. Goes well with: observability. Install: `npx skills add wshobson/agents --skill python-observability`

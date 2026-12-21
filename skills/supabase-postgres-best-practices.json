@@ -23,5 +23,8 @@
     "label": "supabase/agent-skills",
     "url": "https://github.com/supabase/agent-skills/tree/main/skills/supabase-postgres-best-practices"
   },
-  "source": "https://raw.githubusercontent.com/supabase/agent-skills/main/skills/supabase-postgres-best-practices/SKILL.md"
+  "source": "https://raw.githubusercontent.com/supabase/agent-skills/main/skills/supabase-postgres-best-practices/SKILL.md",
+  "kits": [
+    "backend"
+  ]
 }

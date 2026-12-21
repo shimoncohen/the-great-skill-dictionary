@@ -1,0 +1,5 @@
+# Skills tagged fastify
+
+1 skill:
+
+- [fastify-typescript](https://raw.githubusercontent.com/Mindrally/skills/main/fastify-typescript/SKILL.md): Guidelines for building high-performance APIs with Fastify and TypeScript, covering validation, Prisma integration, and testing best practices. Category: 🖥️ Backend. Tags: typescript, nodejs, fastify, api. Maturity: beta. Install: `npx skills add Mindrally/skills --skill fastify-typescript`

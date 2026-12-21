@@ -1,0 +1,17 @@
+# Starter kit: DevOps
+
+Containers, CI pipelines and infrastructure as code.
+
+3 skills, ~140 tokens always on and ~3.9k if every skill is invoked:
+
+- [docker-compose-patterns](https://raw.githubusercontent.com/docker/skills/main/skills/docker-compose-patterns/SKILL.md): Creates, changes, and debugs Docker Compose setups, with a compose validation script. Category: ☁️ DevOps & Cloud. Tags: docker, containers. Maturity: stable. Install: `npx skills add docker/skills --skill docker-compose-patterns`
+- [github-actions-templates](https://raw.githubusercontent.com/wshobson/agents/main/plugins/cicd-automation/skills/github-actions-templates/SKILL.md): Production-ready GitHub Actions workflows for testing, building, and deploying. Category: ☁️ DevOps & Cloud. Tags: ci-cd, github-actions. Maturity: stable. Install: `npx skills add wshobson/agents --skill github-actions-templates`
+- [terraform-style-guide](https://raw.githubusercontent.com/hashicorp/agent-skills/main/plugins/terraform/skills/terraform-style-guide/SKILL.md): HashiCorp's official HCL style conventions for writing and reviewing Terraform. Category: ☁️ DevOps & Cloud. Tags: terraform, infrastructure-as-code, code-review. Maturity: stable. Install: `npx skills add hashicorp/agent-skills --skill terraform-style-guide`
+
+Install them all:
+
+```bash
+npx skills add docker/skills --skill docker-compose-patterns
+npx skills add wshobson/agents --skill github-actions-templates
+npx skills add hashicorp/agent-skills --skill terraform-style-guide
+```

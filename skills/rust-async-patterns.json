@@ -1,0 +1,29 @@
+{
+  "name": "rust-async-patterns",
+  "description": "Master Rust async programming with Tokio, async traits, error handling, and concurrent patterns. Use when building async Rust applications, implementing concurrent systems, or debugging async code",
+  "category": "🖥️ Backend",
+  "tags": [
+    "rust",
+    "async"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-05-22",
+  "cost": {
+    "invoke": 471,
+    "always_on": 35,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "wshobson/agents",
+    "url": "https://github.com/wshobson/agents/tree/main/plugins/systems-programming/skills/rust-async-patterns"
+  },
+  "source": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/systems-programming/skills/rust-async-patterns/SKILL.md",
+  "kits": [
+    "backend-rust"
+  ]
+}

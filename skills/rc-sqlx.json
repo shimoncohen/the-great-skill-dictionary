@@ -1,0 +1,31 @@
+{
+  "name": "rc-sqlx",
+  "description": "Implements and reviews SQLx 0.8+ with PostgreSQL in Rust — PgPool, query/query_as, bind parameters, transactions, migrations, compile-time macros, database tests. Use when writing or changing SQLx/Postgres access from Rust. Do not use for Axum routing alone (rc-axum), SvelteKit (rc-sveltekit), Rust idioms (rc-rust), or non-Rust ORMs",
+  "category": "🖥️ Backend",
+  "tags": [
+    "rust",
+    "sql",
+    "postgres",
+    "migrations"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "beta",
+  "license": "MIT",
+  "last_edit": "2026-08-06",
+  "cost": {
+    "invoke": 536,
+    "always_on": 60,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "rodolfochicone/rc-project",
+    "url": "https://github.com/rodolfochicone/rc-project/tree/main/skills/stacks/rc-sqlx"
+  },
+  "source": "https://raw.githubusercontent.com/rodolfochicone/rc-project/main/skills/stacks/rc-sqlx/SKILL.md",
+  "kits": [
+    "backend-rust"
+  ]
+}

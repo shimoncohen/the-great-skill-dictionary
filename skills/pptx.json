@@ -23,5 +23,8 @@
     "label": "anthropics/skills",
     "url": "https://github.com/anthropics/skills/tree/main/skills/pptx"
   },
-  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/SKILL.md"
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/SKILL.md",
+  "kits": [
+    "office-documents"
+  ]
 }
