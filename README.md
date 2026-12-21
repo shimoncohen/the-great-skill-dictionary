@@ -340,4 +340,4 @@ Repos that expose a **Claude Code plugin marketplace** (a `.claude-plugin/market
 
 ## Contributing
 
-Want to add a skill? Preferred: open a [Skill submission issue](../../issues/new?template=skill-submission.yml) — automation infers the details and opens a PR for review. Adding a [collection](../../issues/new?template=collection-submission.yml) or [plugin marketplace](../../issues/new?template=plugin-submission.yml) works the same way. Manual PRs also welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) for the skill file template and rules.
+Want to add a skill? Preferred: open a [Skill submission issue](../../issues/new?template=skill-submission.yml) — automation infers the details and opens a PR for review. Adding a [collection](../../issues/new?template=collection-submission.yml) or [plugin marketplace](../../issues/new?template=plugin-submission.yml) works the same way. Manual PRs also welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) for the skill file template and rules. CI fails on a skill that looks like one already listed until the PR says how the two relate ([docs/duplicates.md](docs/duplicates.md)).

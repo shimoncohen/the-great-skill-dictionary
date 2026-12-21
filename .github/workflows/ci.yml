@@ -22,3 +22,6 @@ jobs:
 
       - name: README tables, index.json and llms.txt match skills/
         run: python3 scripts/dictionary.py generate --check
+
+      - name: No undeclared duplicate skills
+        run: python3 scripts/duplicates.py

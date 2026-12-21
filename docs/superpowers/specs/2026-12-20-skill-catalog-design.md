@@ -44,7 +44,7 @@ its own PR.
 | --- | --- |
 | Where skill data lives | One JSON file per skill under `skills/`; README tables are generated from them. |
 | Tags | A fixed vocabulary in `tags.json`, grown on purpose in the PR that needs a new tag. CI suggests the closest existing tag. Not GitHub issue labels. |
-| Duplicates | Blocking: CI fails on an exact name or URL match, and on a likely duplicate (similarity ≥ 0.9) unless the PR states it complements or replaces the existing skill, with a one-sentence reason. Thresholds start at 0.9 and 0.6 and get tuned on real data. |
+| Duplicates | Blocking: CI fails on a shared `source`, and on any pair scoring 0.5 or more (TF-IDF cosine) unless one of the two files declares a relation (`complements` or `replaces`) with a one-sentence reason. The spec's first 0.9 block and 0.6 warning would have caught none of three real copies (0.55 to 0.77). |
 | Search surface | `index.json`, `llms.txt`, a `find` command and a bundled skill. No hosted site or MCP server for now. |
 | Grading | The Maturity column stays as is. |
 | skills.sh | Linked, not called: each skill with a `SKILL.md` links to its skills.sh page, which shows live installs and security audits. Stored install counts changed one of 78 test searches, so they were not worth a monthly sweep. |
@@ -76,8 +76,11 @@ A second PR links each skill to its skills.sh page for installs and security aud
 
 ### 4. Duplicate check in CI
 
-A PR that adds a skill is compared with every existing one (TF-IDF over name, description and tags). The skill file
-gains a `relation` field (`new`, `complements`, `replaces`) with a reason; `replaces` marks the old skill superseded.
+`scripts/duplicates.py` compares every pair of skills on every PR (TF-IDF cosine over the words `find.py` searches)
+and fails at 0.5 or more unless one file of the pair has a `relations` entry for the other: `complements` or
+`replaces`, with a reason. `replaces` requires the old skill to be `archived`. A shared `source` always fails. The
+submission workflow comments the same message on the issue; the maintainer declares the relation at review.
+[docs/duplicates.md](../../duplicates.md) has the measurements.
 
 ### 5. Related skills and a graph
 
@@ -97,5 +100,5 @@ registries and plugin marketplaces stay hand-edited rows for now.
 
 ## Open questions
 
-- Duplicate thresholds (0.9 and 0.6) are not yet measured on real submissions.
+- The 0.5 limit is measured on the catalog and three hand-picked copies, not yet on real submissions.
 - Stale submission PR #32 (`slack-gif-creator`) and test issue #31: merge or close.
