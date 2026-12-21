@@ -22,5 +22,12 @@
     "label": "obra/superpowers",
     "url": "https://github.com/obra/superpowers"
   },
-  "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/systematic-debugging/SKILL.md"
+  "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/systematic-debugging/SKILL.md",
+  "relations": [
+    {
+      "skill": "test-driven-development",
+      "kind": "pairs_with",
+      "reason": "systematic-debugging finds the cause; test-driven-development writes the failing test that proves the fix."
+    }
+  ]
 }

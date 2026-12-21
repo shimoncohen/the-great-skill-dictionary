@@ -174,6 +174,7 @@ jobs:
             Closes #${{ env.ISSUE }}
           add-paths: |
             README.md
+            docs/graph.md
             index.json
             llms.txt
             llms/
@@ -215,6 +216,16 @@ jobs:
             echo '```'
           } > /tmp/duplicates-comment.md
           gh issue comment "$ISSUE" --repo "$REPO" --body-file /tmp/duplicates-comment.md
+
+      - name: Suggest related skills on the pull request
+        if: env.KIND == 'skill' && steps.pr.outputs.pull-request-operation == 'created'
+        continue-on-error: true
+        env:
+          PR_URL: ${{ steps.pr.outputs.pull-request-url }}
+          NAME: ${{ steps.add.outputs.name }}
+        run: |
+          python3 scripts/related.py "$NAME" > /tmp/related.txt
+          gh pr comment "$PR_URL" --repo "$REPO" --body-file /tmp/related.txt
 
       - name: Comment on issue
         if: steps.pr.outputs.pull-request-operation == 'created' && steps.add.outputs.automerge != 'true'

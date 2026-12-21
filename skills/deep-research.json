@@ -24,5 +24,12 @@
     "label": "affaan-m/ECC",
     "url": "https://github.com/affaan-m/ECC/tree/main/.agents/skills/deep-research"
   },
-  "source": "https://raw.githubusercontent.com/affaan-m/ECC/main/.agents/skills/deep-research/SKILL.md"
+  "source": "https://raw.githubusercontent.com/affaan-m/ECC/main/.agents/skills/deep-research/SKILL.md",
+  "relations": [
+    {
+      "skill": "literature-review",
+      "kind": "alternative_to",
+      "reason": "Both write cited research: deep-research searches the open web, literature-review searches academic databases."
+    }
+  ]
 }

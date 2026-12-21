@@ -22,5 +22,12 @@
     "label": "obra/superpowers",
     "url": "https://github.com/obra/superpowers"
   },
-  "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-plans/SKILL.md"
+  "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-plans/SKILL.md",
+  "relations": [
+    {
+      "skill": "subagent-driven-development",
+      "kind": "pairs_with",
+      "reason": "writing-plans produces the plan that subagent-driven-development carries out task by task."
+    }
+  ]
 }

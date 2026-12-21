@@ -2,4 +2,4 @@
 
 1 skill:
 
-- [brainstorming](https://raw.githubusercontent.com/obra/superpowers/main/skills/brainstorming/SKILL.md): Turns ideas into validated designs through collaborative dialogue before any code. Category: 🛠️ Engineering Workflow. Tags: planning, design-docs, requirements. Maturity: stable. Install: `npx skills add obra/superpowers --skill brainstorming`
+- [brainstorming](https://raw.githubusercontent.com/obra/superpowers/main/skills/brainstorming/SKILL.md): Turns ideas into validated designs through collaborative dialogue before any code. Category: 🛠️ Engineering Workflow. Tags: planning, design-docs, requirements. Maturity: stable. Requires: writing-plans. Install: `npx skills add obra/superpowers --skill brainstorming`

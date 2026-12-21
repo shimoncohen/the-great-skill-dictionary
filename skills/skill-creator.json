@@ -26,7 +26,7 @@
   "relations": [
     {
       "skill": "writing-skills",
-      "kind": "complements",
+      "kind": "pairs_with",
       "reason": "Anthropic's skill-creator guides creating and packaging a new skill; obra's writing-skills covers authoring practice and testing a skill TDD-style."
     }
   ]

@@ -2,4 +2,4 @@
 
 1 skill:
 
-- [xlsx](https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md): Creates and edits Excel spreadsheets with formulas. Category: 📄 Documents. Tags: office-files, spreadsheets, data. Maturity: stable. Install: `npx skills add anthropics/skills --skill xlsx`
+- [xlsx](https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md): Creates and edits Excel spreadsheets with formulas. Category: 📄 Documents. Tags: office-files, spreadsheets, data. Maturity: stable. Goes well with: exploratory-data-analysis. Install: `npx skills add anthropics/skills --skill xlsx`

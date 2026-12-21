@@ -23,5 +23,12 @@
     "label": "anthropics/skills",
     "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design"
   },
-  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md"
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md",
+  "relations": [
+    {
+      "skill": "web-design-guidelines",
+      "kind": "pairs_with",
+      "reason": "frontend-design builds the interface; web-design-guidelines reviews it against interface guidelines."
+    }
+  ]
 }

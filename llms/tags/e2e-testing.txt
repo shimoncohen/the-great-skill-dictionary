@@ -2,4 +2,4 @@
 
 1 skill:
 
-- [webapp-testing](https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md): Drives and tests local web apps with Playwright. Category: 🧪 Testing. Tags: e2e-testing, playwright, frontend. Maturity: stable. Install: `npx skills add anthropics/skills --skill webapp-testing`
+- [webapp-testing](https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md): Drives and tests local web apps with Playwright. Category: 🧪 Testing. Tags: e2e-testing, playwright, frontend. Maturity: stable. Alternatives: playwright-cli. Install: `npx skills add anthropics/skills --skill webapp-testing`

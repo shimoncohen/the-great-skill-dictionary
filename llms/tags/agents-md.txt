@@ -2,4 +2,4 @@
 
 1 skill:
 
-- [ponytail-lite](https://github.com/ilindaniel/ponytail-lite): Single AGENTS.md that stops agents over-engineering — think like a lazy senior dev. Lite, plugin-free fork of ponytail. Category: 🛠️ Engineering Workflow. Tags: guardrails, simplicity, agents-md. Maturity: stable.
+- [ponytail-lite](https://github.com/ilindaniel/ponytail-lite): Single AGENTS.md that stops agents over-engineering — think like a lazy senior dev. Lite, plugin-free fork of ponytail. Category: 🛠️ Engineering Workflow. Tags: guardrails, simplicity, agents-md. Maturity: stable. Alternatives: karpathy-guidelines.

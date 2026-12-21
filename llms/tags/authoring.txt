@@ -2,5 +2,5 @@
 
 2 skills:
 
-- [skill-creator](https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md): Guides creating, structuring, and packaging new skills. Category: 🧩 Meta. Tags: skills, authoring. Maturity: stable. Install: `npx skills add anthropics/skills --skill skill-creator`
-- [writing-skills](https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-skills/SKILL.md): Best practices for authoring and testing skills, TDD-style. Category: 🧩 Meta. Tags: skills, authoring, tdd. Maturity: stable. Install: `npx skills add obra/superpowers --skill writing-skills`
+- [skill-creator](https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md): Guides creating, structuring, and packaging new skills. Category: 🧩 Meta. Tags: skills, authoring. Maturity: stable. Goes well with: find-skills, writing-skills. Install: `npx skills add anthropics/skills --skill skill-creator`
+- [writing-skills](https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-skills/SKILL.md): Best practices for authoring and testing skills, TDD-style. Category: 🧩 Meta. Tags: skills, authoring, tdd. Maturity: stable. Goes well with: skill-creator. Requires: test-driven-development. Install: `npx skills add obra/superpowers --skill writing-skills`

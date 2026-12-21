@@ -23,5 +23,12 @@
     "label": "obra/superpowers",
     "url": "https://github.com/obra/superpowers"
   },
-  "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-skills/SKILL.md"
+  "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-skills/SKILL.md",
+  "relations": [
+    {
+      "skill": "test-driven-development",
+      "kind": "requires",
+      "reason": "writing-skills applies the red-green-refactor cycle that test-driven-development defines."
+    }
+  ]
 }

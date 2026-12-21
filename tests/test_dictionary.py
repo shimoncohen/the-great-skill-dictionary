@@ -10,6 +10,8 @@ import dictionary
 import duplicates
 import find
 import outputs
+import related
+import relations
 
 
 class TestFrontmatter(unittest.TestCase):
@@ -299,6 +301,7 @@ class TestSkillFiles(unittest.TestCase):
             "tag format": _skill(tags=["Has Space"]),
             "empty relations": _skill(relations=[]),
             "relation kind": _skill(relations=[_relation(kind="similar")]),
+            "retired relation kind": _skill(relations=[_relation(kind="complements")]),
             "relation without reason": _skill(relations=[_relation(reason=" ")]),
             "relation extra key": _skill(relations=[dict(_relation(), note="x")]),
             "relation target name": _skill(relations=[_relation(skill="../evil")]),
@@ -307,6 +310,11 @@ class TestSkillFiles(unittest.TestCase):
         for label, skill in bad.items():
             with self.subTest(label), self.assertRaises(ValueError):
                 catalog.validate_skill(skill)
+
+    def test_every_relation_kind_is_accepted(self):
+        for kind in ("pairs_with", "alternative_to", "replaces", "requires"):
+            with self.subTest(kind):
+                catalog.validate_skill(_skill(relations=[_relation(kind=kind)]))
 
 
 @mock.patch.object(catalog, "CATEGORIES", TWO_CATEGORIES)
@@ -714,7 +722,7 @@ def _skill(name="alpha", url="https://github.com/a/r/tree/main/skills/alpha", **
     return skill
 
 
-def _relation(skill="beta", kind="complements", reason="Each does something the other does not."):
+def _relation(skill="beta", kind="pairs_with", reason="Each does something the other does not."):
     return {"skill": skill, "kind": kind, "reason": reason}
 
 
@@ -1141,7 +1149,7 @@ class TestDuplicates(unittest.TestCase):
         found = duplicates.problems(self.skills())
         self.assertEqual(len(found), 1)
         self.assertIn("pdf and pdf-tools look alike", found[0])
-        self.assertIn('{"skill": "pdf-tools", "kind": "complements"', found[0])
+        self.assertIn('{"skill": "pdf-tools", "kind": "alternative_to"', found[0])
 
     def test_relation_declared_on_either_side_clears_the_pair(self):
         self.assertEqual(duplicates.problems(self.skills(relations=[_relation("pdf")])), [])
@@ -1190,3 +1198,86 @@ class TestDuplicates(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRelations(unittest.TestCase):
+    def skills(self):
+        return [
+            _skill("alpha", relations=[_relation("beta", "pairs_with"), _relation("gamma", "replaces")]),
+            _skill("beta", category="🔍 Research", relations=[_relation("delta", "requires")]),
+            _skill("gamma", maturity="archived", relations=[_relation("delta", "alternative_to")]),
+            _skill("delta"),
+        ]
+
+    def test_links_show_each_relation_from_both_ends(self):
+        found = relations.links(self.skills())
+        self.assertEqual(found["alpha"], {"Goes well with": {"beta"}, "Replaces": {"gamma"}})
+        self.assertEqual(found["beta"], {"Goes well with": {"alpha"}, "Requires": {"delta"}})
+        self.assertEqual(found["gamma"], {"Replaced by": {"alpha"}, "Alternatives": {"delta"}})
+        self.assertEqual(found["delta"], {"Required by": {"beta"}, "Alternatives": {"gamma"}})
+
+    def test_links_text_uses_a_fixed_label_order(self):
+        text = relations.links_text({"Requires": {"z"}, "Goes well with": {"b", "a"}})
+        self.assertEqual(text, " Goes well with: a, b. Requires: z.")
+        self.assertEqual(relations.links_text({}), "")
+
+    def test_tag_file_lines_carry_relations(self):
+        files = outputs.llms_outputs(self.skills())
+        self.assertIn("Maturity: stable. Alternatives: gamma. Required by: beta. Install:",
+                      files["llms/tags/testing.txt"])
+
+    def test_anchors_match_the_readme_table_of_contents(self):
+        with open(os.path.join(os.path.dirname(__file__), "..", "README.md"), encoding="utf-8") as f:
+            readme = f.read()
+        for category in catalog.CATEGORIES:
+            with self.subTest(category):
+                self.assertIn(f"- [{category}]({relations.anchor(category)})\n", readme)
+
+    @mock.patch.object(catalog, "CATEGORIES", TWO_CATEGORIES)
+    def test_graph_draws_each_category_with_relations_in_both_categories(self):
+        text = relations.render_graph(self.skills())
+        self.assertTrue(text.startswith(
+            "# Skill graph\n\n- [🔍 Research](#-research)\n- [🧪 Testing](#-testing)\n"))
+        research = text.split("## 🔍 Research")[1].split("## ")[0]
+        self.assertIn('alpha["alpha"] ---|pairs with| beta["beta"]', research)
+        self.assertIn('beta["beta"] -->|requires| delta["delta"]', research)
+        self.assertNotIn("gamma", research)
+        testing = text.split("## 🧪 Testing")[1]
+        self.assertIn('alpha["alpha"] -->|replaces| gamma["gamma"]', testing)
+        self.assertIn('gamma["gamma"] -.-|alternative to| delta["delta"]', testing)
+
+    def test_graph_node_ids_have_no_hyphens(self):
+        text = relations.render_graph([_skill("a-b", relations=[_relation("c-d")]), _skill("c-d")])
+        self.assertIn('a_b["a-b"] ---|pairs with| c_d["c-d"]', text)
+
+    def test_graph_without_relations_says_so(self):
+        self.assertIn("No skill declares a relation yet.", relations.render_graph([_skill()]))
+
+
+class TestRelatedSuggestions(unittest.TestCase):
+    def test_rarer_shared_tags_rank_first_and_related_skills_are_left_out(self):
+        skills = [
+            _skill("me", tags=["common", "rare"], relations=[_relation("linked")]),
+            _skill("linked", tags=["rare"]),
+            _skill("rare-match", tags=["rare"]),
+            _skill("common-match", tags=["common"]),
+            _skill("other-common", tags=["common"]),
+            _skill("third-common", tags=["common"]),
+            _skill("unrelated", tags=["elsewhere"]),
+        ]
+        self.assertEqual(related.suggestions(skills, "me"), [
+            ("rare-match", ["rare"]), ("common-match", ["common"]), ("other-common", ["common"]),
+            ("third-common", ["common"])])
+
+    def test_a_relation_declared_by_the_other_skill_also_counts(self):
+        skills = [_skill("me"), _skill("them", relations=[_relation("me")])]
+        self.assertEqual(related.suggestions(skills, "me"), [])
+
+    def test_limit(self):
+        skills = [_skill("me")] + [_skill(f"s{i}") for i in range(4)]
+        self.assertEqual(len(related.suggestions(skills, "me", limit=2)), 2)
+
+    @mock.patch.object(catalog, "load_skills", lambda: [_skill("me")])
+    def test_unknown_skill_exits_2(self):
+        with mock.patch("sys.stderr"):
+            self.assertEqual(related.main(["nope"]), 2)

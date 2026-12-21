@@ -23,5 +23,12 @@
     "label": "anthropics/skills",
     "url": "https://github.com/anthropics/skills/tree/main/skills/brand-guidelines"
   },
-  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/brand-guidelines/SKILL.md"
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/brand-guidelines/SKILL.md",
+  "relations": [
+    {
+      "skill": "web-artifacts-builder",
+      "kind": "pairs_with",
+      "reason": "web-artifacts-builder builds claude.ai artifacts; brand-guidelines applies Anthropic's colours and typography to them."
+    }
+  ]
 }

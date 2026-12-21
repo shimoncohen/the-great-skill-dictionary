@@ -1,8 +1,9 @@
-"""Generated files: README tables, index.json, and the llms files agents read (llms.txt, the tag index, and one
-file per tag under llms/tags/)."""
+"""Generated files: README tables, index.json, docs/graph.md, and the llms files agents read (llms.txt, the tag
+index, and one file per tag under llms/tags/)."""
 import os
 
 from catalog import INDEX_FILE, README, install_command, load_skills, render_index, render_readme
+from relations import GRAPH_FILE, links, links_text, render_graph
 
 LLMS_FILE = "llms.txt"
 LLMS_DIR = "llms"
@@ -26,15 +27,16 @@ def plural(n):
     return f"{n} skill" + ("" if n == 1 else "s")
 
 
-def llms_line(skill):
+def llms_line(skill, related):
     install = install_command(skill)
     return (f"- [{skill['name']}]({skill['source'] or skill['repo']['url']}): {skill['description'].rstrip('.')}. "
             f"Category: {skill['category']}. Tags: {', '.join(skill['tags'])}. Maturity: {skill['maturity']}."
+            + links_text(related.get(skill["name"], {}))
             + (f" Install: `{install}`" if install else ""))
 
 
-def skill_lines(skills):
-    return [llms_line(s) for s in sorted(skills, key=lambda s: s["name"])]
+def skill_lines(skills, related):
+    return [llms_line(s, related) for s in sorted(skills, key=lambda s: s["name"])]
 
 
 def render_llms(skills):
@@ -59,13 +61,13 @@ def render_llms(skills):
     return "\n".join(lines) + "\n"
 
 
-def tag_files(skills, path):
+def tag_files(skills, path, related):
     """Yield (file path, content) for the skills carrying every tag in `path`, splitting by a further tag when the
     file would pass SPLIT_AT skills."""
     file_path = f"{TAGS_DIR}/{'/'.join(path)}.txt"
     lines = [f"# Skills tagged {' and '.join(path)}", ""]
     if len(skills) <= SPLIT_AT:
-        yield file_path, "\n".join(lines + [f"{plural(len(skills))}:", ""] + skill_lines(skills)) + "\n"
+        yield file_path, "\n".join(lines + [f"{plural(len(skills))}:", ""] + skill_lines(skills, related)) + "\n"
         return
     counts = tag_counts(skills, exclude=path)
     rest = [s for s in skills if set(s["tags"]) <= set(path)]
@@ -73,16 +75,17 @@ def tag_files(skills, path):
               f"`{RAW_BASE}/{TAGS_DIR}/{'/'.join(path)}/<tag>.txt`.", ""]
     lines += [f"- {tag}: {n}" for tag, n in counts.items()]
     if rest:
-        lines += ["", "## Skills with no other tag", ""] + skill_lines(rest)
+        lines += ["", "## Skills with no other tag", ""] + skill_lines(rest, related)
     yield file_path, "\n".join(lines) + "\n"
     for tag in counts:
-        yield from tag_files([s for s in skills if tag in s["tags"]], path + (tag,))
+        yield from tag_files([s for s in skills if tag in s["tags"]], path + (tag,), related)
 
 
 def llms_outputs(skills):
     outputs = {LLMS_FILE: render_llms(skills)}
+    related = links(skills)
     for tag in tag_counts(skills):
-        outputs.update(tag_files([s for s in skills if tag in s["tags"]], (tag,)))
+        outputs.update(tag_files([s for s in skills if tag in s["tags"]], (tag,), related))
     return outputs
 
 
@@ -105,7 +108,8 @@ def write_outputs(check=False):
     skills = load_skills()
     with open(README) as f:
         readme = f.read()
-    outputs = {README: render_readme(readme, skills), INDEX_FILE: render_index(skills), **llms_outputs(skills)}
+    outputs = {README: render_readme(readme, skills), INDEX_FILE: render_index(skills),
+               GRAPH_FILE: render_graph(skills), **llms_outputs(skills)}
     stale = []
     for path, content in outputs.items():
         current = open(path).read() if os.path.exists(path) else None

@@ -23,5 +23,12 @@
     "label": "obra/superpowers",
     "url": "https://github.com/obra/superpowers"
   },
-  "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/brainstorming/SKILL.md"
+  "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/brainstorming/SKILL.md",
+  "relations": [
+    {
+      "skill": "writing-plans",
+      "kind": "requires",
+      "reason": "brainstorming ends by handing the approved design to writing-plans."
+    }
+  ]
 }

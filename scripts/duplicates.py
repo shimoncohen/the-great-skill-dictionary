@@ -73,10 +73,10 @@ def similarity_problems(skills, threshold=THRESHOLD):
         "If one copies the other, keep one file and delete the other. Otherwise add this entry to the "
         f"\"relations\" list of skills/{a['name']}.json or of skills/{b['name']}.json (naming the other skill), "
         "creating the list if it is missing:\n"
-        f"  {{\"skill\": \"{b['name']}\", \"kind\": \"complements\", "
-        "\"reason\": \"<one sentence: what each does that the other does not>\"}\n"
-        f"Use \"kind\": \"replaces\" when {a['name']} supersedes {b['name']}, and set {b['name']}'s maturity to "
-        "archived."
+        f"  {{\"skill\": \"{b['name']}\", \"kind\": \"alternative_to\", "
+        "\"reason\": \"<one sentence: how the two differ, so a user can pick one>\"}\n"
+        "Use \"kind\": \"pairs_with\" when they are used together, or \"replaces\" when "
+        f"{a['name']} supersedes {b['name']} (and set {b['name']}'s maturity to archived)."
         for score, a, b in similar_pairs(skills, threshold) if not declared(a, b)
     ]
 

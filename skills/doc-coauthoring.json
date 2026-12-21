@@ -23,5 +23,12 @@
     "label": "anthropics/skills",
     "url": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring"
   },
-  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/doc-coauthoring/SKILL.md"
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/doc-coauthoring/SKILL.md",
+  "relations": [
+    {
+      "skill": "docx",
+      "kind": "pairs_with",
+      "reason": "doc-coauthoring shapes the content; docx produces it as a Word file."
+    }
+  ]
 }

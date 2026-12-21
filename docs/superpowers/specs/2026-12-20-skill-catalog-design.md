@@ -44,7 +44,7 @@ its own PR.
 | --- | --- |
 | Where skill data lives | One JSON file per skill under `skills/`; README tables are generated from them. |
 | Tags | A fixed vocabulary in `tags.json`, grown on purpose in the PR that needs a new tag. CI suggests the closest existing tag. Not GitHub issue labels. |
-| Duplicates | Blocking: CI fails on a shared `source`, and on any pair scoring 0.5 or more (TF-IDF cosine) unless one of the two files declares a relation (`complements` or `replaces`) with a one-sentence reason. The spec's first 0.9 block and 0.6 warning would have caught none of three real copies (0.55 to 0.77). |
+| Duplicates | Blocking: CI fails on a shared `source`, and on any pair scoring 0.5 or more (TF-IDF cosine) unless one of the two files declares a relation (any kind, see related skills below) with a one-sentence reason. The spec's first 0.9 block and 0.6 warning would have caught none of three real copies (0.55 to 0.77). |
 | Search surface | `index.json`, the llms files, a `find` command and a bundled skill. Agents pick skills by reading the catalog, not by `find`'s word matching: the tag list in `llms.txt`, then the files of the 3 to 5 tags that fit. A tag file over 100 skills splits by a second tag, so no file grows with the catalog. No hosted site, MCP server or embedding index for now. |
 | Grading | The Maturity column stays as is. |
 | skills.sh | Linked, not called: each skill with a `SKILL.md` links to its skills.sh page, which shows live installs and security audits. Stored install counts changed one of 78 test searches, so they were not worth a monthly sweep. |
@@ -87,15 +87,21 @@ same model, through an API key or a local model download.
 ### 4. Duplicate check in CI
 
 `scripts/duplicates.py` compares every pair of skills on every PR (TF-IDF cosine over the words `find.py` searches)
-and fails at 0.5 or more unless one file of the pair has a `relations` entry for the other: `complements` or
-`replaces`, with a reason. `replaces` requires the old skill to be `archived`. A shared `source` always fails. The
+and fails at 0.5 or more unless one file of the pair has a `relations` entry for the other, of any kind (phase 5),
+with a reason. `replaces` requires the old skill to be `archived`. A shared `source` always fails. The
 submission workflow comments the same message on the issue; the maintainer declares the relation at review.
 [docs/duplicates.md](../../duplicates.md) has the measurements.
 
 ### 5. Related skills and a graph
 
-Typed links between skills: `pairs_with`, `alternative_to`, `superseded_by`, `requires`. The README shows a "Goes well
-with" column; `docs/graph.md` draws the graph in Mermaid. CI suggests links for a new skill from shared tags.
+The `relations` field from phase 4 takes four kinds: `pairs_with`, `alternative_to`, `replaces` and `requires`.
+`complements` is retired, since it meant both "use together" and "pick one". The similarity check stays blocking;
+its message suggests `alternative_to`, so users see how two similar skills differ and pick one. Each skill's line in
+the tag files lists its relations from both sides, where agents read them, instead of a README column (the tables
+already have 10). `docs/graph.md` draws one Mermaid graph per category, since one graph of the whole catalog would be
+unreadable at scale. `scripts/related.py` suggests relations from shared tags, weighting rare tags higher, and the
+submission workflow comments them on new PRs without blocking. Relations for the skills already listed were proposed
+from that list and the skills' own `SKILL.md` text, and approved by the maintainer.
 
 ### 6. Later
 
