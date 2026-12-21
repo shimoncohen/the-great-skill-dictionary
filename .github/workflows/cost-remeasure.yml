@@ -1,4 +1,4 @@
-name: Monthly re-measure (costs + last edit)
+name: Monthly re-measure (costs, last edit, skills.sh)
 on:
   schedule:
     - cron: "17 4 1 * *"   # 04:17 UTC on the 1st of each month
@@ -22,17 +22,22 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/dictionary.py remeasure --date "$(date -u +%Y-%m)"
 
+      - name: Refresh skills.sh installs and audits
+        run: python3 scripts/skills_sh.py --date "$(date -u +%Y-%m)"
+
       - name: Create pull request
         uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
         with:
           # PAT so CI triggers on the PR (required check for the main ruleset)
           token: ${{ secrets.SUBMISSION_PAT }}
           branch: cost-remeasure
-          title: "chore: monthly re-measure (token costs, last-edit dates)"
-          commit-message: "chore: re-measure token costs and last-edit dates"
+          title: "chore: monthly re-measure (token costs, last-edit dates, skills.sh stats)"
+          commit-message: "chore: re-measure token costs, last-edit dates and skills.sh stats"
           body: |
             Automated monthly refresh of token counts and Last edit dates in
-            `skills/*.json` for every skill with a source URL, with the README
+            `skills/*.json` for every skill with a source URL, plus skills.sh
+            install counts and audit results (a failed skills.sh call keeps the
+            previous values), with the README
             tables, index.json and llms.txt regenerated (collections/registries
             carry self-updating badges). Review before merging.
           add-paths: |

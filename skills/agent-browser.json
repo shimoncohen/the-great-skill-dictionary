@@ -21,5 +21,16 @@
     "label": "vercel-labs/agent-browser",
     "url": "https://github.com/vercel-labs/agent-browser/tree/main/skills/agent-browser"
   },
-  "source": "https://raw.githubusercontent.com/vercel-labs/agent-browser/main/skills/agent-browser/SKILL.md"
+  "source": "https://raw.githubusercontent.com/vercel-labs/agent-browser/main/skills/agent-browser/SKILL.md",
+  "skills_sh": {
+    "installs": 2092512,
+    "audits": {
+      "agent-trust-hub": "pass",
+      "runlayer": "fail",
+      "snyk": "warn",
+      "socket": "pass",
+      "zeroleaks": "pass"
+    },
+    "checked": "2026-12"
+  }
 }

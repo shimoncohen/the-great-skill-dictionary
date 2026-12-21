@@ -23,5 +23,16 @@
     "label": "obra/superpowers",
     "url": "https://github.com/obra/superpowers"
   },
-  "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-skills/SKILL.md"
+  "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-skills/SKILL.md",
+  "skills_sh": {
+    "installs": 269920,
+    "audits": {
+      "agent-trust-hub": "pass",
+      "runlayer": "pass",
+      "snyk": "warn",
+      "socket": "pass",
+      "zeroleaks": "pass"
+    },
+    "checked": "2026-12"
+  }
 }

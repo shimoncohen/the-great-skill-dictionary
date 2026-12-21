@@ -23,5 +23,16 @@
     "label": "obra/superpowers",
     "url": "https://github.com/obra/superpowers"
   },
-  "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/test-driven-development/SKILL.md"
+  "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/test-driven-development/SKILL.md",
+  "skills_sh": {
+    "installs": 320535,
+    "audits": {
+      "agent-trust-hub": "pass",
+      "runlayer": "pass",
+      "snyk": "pass",
+      "socket": "pass",
+      "zeroleaks": "pass"
+    },
+    "checked": "2026-12"
+  }
 }

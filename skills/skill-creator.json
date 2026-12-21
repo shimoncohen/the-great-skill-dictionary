@@ -22,5 +22,16 @@
     "label": "anthropics/skills",
     "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator"
   },
-  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md"
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md",
+  "skills_sh": {
+    "installs": 469454,
+    "audits": {
+      "agent-trust-hub": "pass",
+      "runlayer": "fail",
+      "snyk": "pass",
+      "socket": "warn",
+      "zeroleaks": "pass"
+    },
+    "checked": "2026-12"
+  }
 }

@@ -24,5 +24,16 @@
     "label": "anthropics/skills",
     "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder"
   },
-  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/SKILL.md"
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/SKILL.md",
+  "skills_sh": {
+    "installs": 160899,
+    "audits": {
+      "agent-trust-hub": "pass",
+      "runlayer": "pass",
+      "snyk": "warn",
+      "socket": "pass",
+      "zeroleaks": "pass"
+    },
+    "checked": "2026-12"
+  }
 }

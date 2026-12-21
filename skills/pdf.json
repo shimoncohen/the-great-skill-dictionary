@@ -23,5 +23,16 @@
     "label": "anthropics/skills",
     "url": "https://github.com/anthropics/skills/tree/main/skills/pdf"
   },
-  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md"
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md",
+  "skills_sh": {
+    "installs": 255387,
+    "audits": {
+      "agent-trust-hub": "pass",
+      "runlayer": "pass",
+      "snyk": "pass",
+      "socket": "pass",
+      "zeroleaks": "pass"
+    },
+    "checked": "2026-12"
+  }
 }

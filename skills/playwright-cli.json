@@ -23,5 +23,16 @@
     "label": "microsoft/playwright-cli",
     "url": "https://github.com/microsoft/playwright-cli/tree/main/skills/playwright-cli"
   },
-  "source": "https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md"
+  "source": "https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md",
+  "skills_sh": {
+    "installs": 249381,
+    "audits": {
+      "agent-trust-hub": "pass",
+      "runlayer": "pass",
+      "snyk": "fail",
+      "socket": "pass",
+      "zeroleaks": "pass"
+    },
+    "checked": "2026-12"
+  }
 }

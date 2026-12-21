@@ -22,5 +22,16 @@
     "label": "anthropics/skills",
     "url": "https://github.com/anthropics/skills/tree/main/skills/internal-comms"
   },
-  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/SKILL.md"
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/SKILL.md",
+  "skills_sh": {
+    "installs": 97117,
+    "audits": {
+      "agent-trust-hub": "pass",
+      "runlayer": "pass",
+      "snyk": "warn",
+      "socket": "pass",
+      "zeroleaks": "pass"
+    },
+    "checked": "2026-12"
+  }
 }

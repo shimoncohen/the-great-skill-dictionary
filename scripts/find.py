@@ -63,6 +63,18 @@ def matches_filters(skill, tags, category, agent):
             and (not agent or agent in skill["agents"] or "✅ any" in skill["agents"]))
 
 
+def installs(skill):
+    return (skill.get("skills_sh") or {}).get("installs", 0)
+
+
+def skills_sh_line(skill):
+    stats = skill.get("skills_sh")
+    if not stats:
+        return None
+    audit = ", ".join(f"{k} {v}" for k, v in sorted(stats["audits"].items())) or "not audited yet"
+    return f"   skills.sh: {stats['installs']:,} installs | audits: {audit} ({stats['checked']})"
+
+
 def rank(skills, query="", tags=(), category=None, agent=None):
     """Matching skills as (score, skill), best first. Scores come from the whole
     catalog, so a filter does not change how rare a word counts as."""
@@ -70,8 +82,8 @@ def rank(skills, query="", tags=(), category=None, agent=None):
     scores = bm25([document(s) for s in skills], query_terms) if skills else []
     hits = [(score, s) for score, s in zip(scores, skills)
             if (score > 0 or not query_terms) and matches_filters(s, tags, category, agent)]
-    hits.sort(key=lambda h: (-round(h[0], 6), MATURITY_RANK[h[1]["maturity"]], -portability(h[1]),
-                             h[1]["cost"]["always_on"], h[1]["name"]))
+    hits.sort(key=lambda h: (-round(h[0], 6), MATURITY_RANK[h[1]["maturity"]], -installs(h[1]),
+                             -portability(h[1]), h[1]["cost"]["always_on"], h[1]["name"]))
     return hits
 
 
@@ -82,9 +94,10 @@ def format_hit(position, skill):
         f"   {skill['description']}",
         f"   tags: {', '.join(skill['tags'])} | agents: {', '.join(skill['agents'])} "
         f"| cost ~{cost['invoke']} / ~{cost['always_on']} tokens (invoke / always-on)",
+        skills_sh_line(skill),
         f"   install: {skill['install'] or 'see ' + skill['repo']['url']}",
     ]
-    return "\n".join(lines)
+    return "\n".join(line for line in lines if line)
 
 
 def positive_int(text):

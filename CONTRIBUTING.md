@@ -46,6 +46,7 @@ python3 scripts/dictionary.py generate --check  # what CI runs
 9. **Last edit:** `YYYY-MM-DD` of the newest upstream commit touching the skill's directory. Use `—` if unknown — the monthly sweep fills and refreshes it for skills whose `repo.url` is a GitHub tree link. Submit skill URLs from the default branch or a tag; branch names containing `/` can't be resolved and show `—`.
 10. **Repo:** `url` must start with `https://github.com/`; link the skill's directory (a tree link) when it has one. `label` is the link text.
 11. **Source:** the raw `SKILL.md` URL the monthly sweep re-measures costs from, or `null` when there is none.
+12. **skills_sh:** leave it out. The monthly sweep adds the skill's [skills.sh](https://skills.sh) install count and audit results ([docs/search.md](docs/search.md#skillssh-installs-and-audits)).
 
 ## Collections, registries & plugin rows
 

@@ -3,6 +3,7 @@
 - [Command](#command)
 - [How results are ranked](#how-results-are-ranked)
 - [Files for agents](#files-for-agents)
+- [skills.sh installs and audits](#skillssh-installs-and-audits)
 
 ## Command
 
@@ -31,8 +32,9 @@ searches the wider, unvetted skills.sh index.
    ranking most search engines start from. Rare words count for more than common ones. The name and tags count
    twice, because they are short and chosen on purpose. Filler words such as "make", "my" and "the" are ignored, and
    simple endings are trimmed, so "testing" matches "tests".
-2. **Ties** go to the higher maturity (`stable`, then `beta`, `experimental`, `archived`), then to the more portable
-   skill (`✅ any`, then the most agents), then to the lower always-on token cost.
+2. **Ties** go to the higher maturity (`stable`, then `beta`, `experimental`, `archived`), then to the skill with more
+   [skills.sh](https://skills.sh) installs, then to the more portable skill (`✅ any`, then the most agents), then to
+   the lower always-on token cost.
 
 A skill that shares no word with the query is left out. When a good skill is missed because it uses other words, the
 fix is a tag that names what it does (`slides` on `pptx`), not a change to the ranking.
@@ -44,6 +46,27 @@ when any of them is out of date.
 
 - **[index.json](../index.json):** `categories`, `tags` (each tag in use with how many skills carry it) and `skills`.
   Each skill has every field of its file under `skills/`, plus `install`: the `npx skills add` command, or `null`
-  when the skill has no `SKILL.md`.
+  when the skill has no `SKILL.md`. `skills_sh` is described below.
 - **[llms.txt](../llms.txt):** the catalog in the [llms.txt](https://llmstxt.org/) format, one line per skill grouped
   by category, linking to each skill's `SKILL.md`.
+
+## skills.sh installs and audits
+
+Once a month, `scripts/skills_sh.py` looks up each skill that has a `SKILL.md` on [skills.sh](https://skills.sh), the
+skills CLI's public index, and stores what it finds in the skill's `skills_sh` field:
+
+- `installs`: how many times the skills CLI has installed it.
+- `audits`: each security partner's verdict (`pass`, `warn` or `fail`), keyed by partner, such as `snyk` or `socket`.
+  An empty object means skills.sh has not audited it yet.
+- `checked`: the month of the lookup, `YYYY-MM`.
+
+The field is `null` in `index.json`, and absent from the skill file, until skills.sh lists the skill under its
+`owner/repo/name`. The sweep never clears it: a failed call, a skill skills.sh stops listing, or audits it stops
+returning keep their last values, and `checked` shows the month they are from. The sweep never fails CI.
+
+It matches skills through `https://skills.sh/api/search`, which needs no login but is not in the
+[skills.sh API docs](https://skills.sh/docs/api): the documented search needs a Vercel login a GitHub Actions job
+cannot get. If skills.sh changes it, the values stop updating until the script is fixed. Audits come from the
+documented `https://skills.sh/api/v1/skills/audit/{owner}/{repo}/{skill}`.
+
+`find.py` prints installs and audits under each result.

@@ -23,5 +23,14 @@
     "label": "android/skills",
     "url": "https://github.com/android/skills/tree/main/devtools/android-cli"
   },
-  "source": "https://raw.githubusercontent.com/android/skills/main/devtools/android-cli/SKILL.md"
+  "source": "https://raw.githubusercontent.com/android/skills/main/devtools/android-cli/SKILL.md",
+  "skills_sh": {
+    "installs": 4920,
+    "audits": {
+      "agent-trust-hub": "fail",
+      "snyk": "warn",
+      "socket": "pass"
+    },
+    "checked": "2026-12"
+  }
 }

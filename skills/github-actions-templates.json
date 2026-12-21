@@ -22,5 +22,16 @@
     "label": "wshobson/agents",
     "url": "https://github.com/wshobson/agents/tree/main/plugins/cicd-automation/skills/github-actions-templates"
   },
-  "source": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/cicd-automation/skills/github-actions-templates/SKILL.md"
+  "source": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/cicd-automation/skills/github-actions-templates/SKILL.md",
+  "skills_sh": {
+    "installs": 19483,
+    "audits": {
+      "agent-trust-hub": "pass",
+      "runlayer": "pass",
+      "snyk": "pass",
+      "socket": "pass",
+      "zeroleaks": "pass"
+    },
+    "checked": "2026-12"
+  }
 }
