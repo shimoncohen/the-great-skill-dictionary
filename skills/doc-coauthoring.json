@@ -2,6 +2,11 @@
   "name": "doc-coauthoring",
   "description": "Structured doc co-writing workflow: context gathering, drafting, reader-testing",
   "category": "📚 Documentation",
+  "tags": [
+    "writing",
+    "documentation",
+    "planning"
+  ],
   "trigger": "auto",
   "agents": [
     "✅ any"

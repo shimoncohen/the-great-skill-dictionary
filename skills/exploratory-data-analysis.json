@@ -1,0 +1,26 @@
+{
+  "name": "exploratory-data-analysis",
+  "description": "Bounded local profiling of CSV, TSV, JSON, and other scientific data files",
+  "category": "📊 Data & Analytics",
+  "tags": [
+    "data",
+    "data-analysis"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-10-01",
+  "cost": {
+    "invoke": 2268,
+    "always_on": 58,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "K-Dense-AI/scientific-agent-skills",
+    "url": "https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/exploratory-data-analysis"
+  },
+  "source": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/exploratory-data-analysis/SKILL.md"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "dispatching-parallel-agents",
+  "description": "Splits two or more independent tasks across parallel agents",
+  "category": "🤖 Agents & Orchestration",
+  "tags": [
+    "subagents",
+    "parallel-work"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "CC",
+    "CX",
+    "GM",
+    "CP"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-07-24",
+  "cost": {
+    "invoke": 1124,
+    "always_on": 23,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "obra/superpowers",
+    "url": "https://github.com/obra/superpowers/tree/main/skills/dispatching-parallel-agents"
+  },
+  "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/dispatching-parallel-agents/SKILL.md"
+}

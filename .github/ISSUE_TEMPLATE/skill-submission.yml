@@ -30,6 +30,18 @@ body:
         - 🔍 Research
         - 📄 Documents
         - 💼 Business & Productivity
+        - ☁️ DevOps & Cloud
+        - 📊 Data & Analytics
+        - 🤖 Agents & Orchestration
+        - 📱 Mobile
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Comma-separated tags, as many as describe the skill, preferably from [tags.json](https://github.com/shimoncohen/the-great-skill-dictionary/blob/main/tags.json). A tag that isn't there yet is added with your submission.
+      placeholder: testing, playwright
     validations:
       required: true
   - type: dropdown

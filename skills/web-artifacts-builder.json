@@ -2,6 +2,11 @@
   "name": "web-artifacts-builder",
   "description": "Generates code for elaborate claude.ai artifacts using React and Tailwind",
   "category": "🌐 Web Development",
+  "tags": [
+    "artifacts",
+    "react",
+    "tailwind"
+  ],
   "trigger": "auto",
   "agents": [
     "CC"

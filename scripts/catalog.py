@@ -1,9 +1,11 @@
 """Skill catalog: one JSON file per skill under skills/, rendered into the README tables."""
+import difflib
 import json
 import os
 import re
 
 SKILLS_DIR = "skills"
+TAGS_FILE = "tags.json"
 PLACEHOLDER = "No skills cataloged yet — [contribute](#contributing)!"
 TABLE_HEADER = (
     "| Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo |\n"
@@ -16,18 +18,20 @@ CATEGORIES = {
     "🎨 Design & Frontend", "🌐 Web Development", "📚 Documentation",
     "🔒 Security", "🔌 API & Integration", "🧠 Memory & Knowledge",
     "⚙️ Automation & Scheduling", "🧩 Meta", "🔍 Research",
-    "📄 Documents", "💼 Business & Productivity",
+    "📄 Documents", "💼 Business & Productivity", "☁️ DevOps & Cloud",
+    "📊 Data & Analytics", "🤖 Agents & Orchestration", "📱 Mobile",
 }
 AGENT_CODES = {"✅ any", "CC", "CX", "GM", "CP"}
 MATURITIES = {"stable", "beta", "experimental", "archived"}
 TRIGGERS = {"auto", "manual", "always-on"}
 
 # Field order of a skill file, so every file diffs the same way.
-FIELDS = ("name", "description", "category", "trigger", "agents", "maturity",
+FIELDS = ("name", "description", "category", "tags", "trigger", "agents", "maturity",
           "license", "last_edit", "cost", "repo", "source")
 
 # SECURITY: the name comes from an untrusted SKILL.md and becomes a file name.
-# This is the Agent Skills spec's own rule (lowercase, digits, single hyphens).
+# This is the Agent Skills spec's own rule (lowercase, digits, single hyphens),
+# reused for tags.
 _NAME_RE = re.compile(r"\A[a-z0-9]+(-[a-z0-9]+)*\Z")
 _MONTH_RE = re.compile(r"\A\d{4}-\d{2}\Z")
 # Only table rows, one blank line and the footnote: a hand-written note inside
@@ -121,6 +125,10 @@ def validate_skill(skill):
     if not (isinstance(cost.get("invoke"), int) and isinstance(cost.get("always_on"), int)
             and _MONTH_RE.match(cost.get("measured", ""))):
         raise ValueError(f"cost needs integer invoke/always_on and measured YYYY-MM: {skill['name']}")
+    tags = skill["tags"]
+    if not (isinstance(tags, list) and tags and len(set(tags)) == len(tags)
+            and all(isinstance(t, str) and _NAME_RE.match(t) for t in tags)):
+        raise ValueError(f"tags must be one or more distinct lowercase-hyphen words: {skill['name']}")
     if not skill["repo"]["url"].startswith("https://github.com/"):
         raise ValueError(f"repo URL must start with https://github.com/: {skill['name']}")
     # The monthly sweep fetches `source` in CI, so hand-written files must not point elsewhere.
@@ -128,12 +136,39 @@ def validate_skill(skill):
         raise ValueError(f"source must be null or a raw.githubusercontent.com URL: {skill['name']}")
 
 
+def load_tags(tags_file=TAGS_FILE):
+    with open(tags_file) as f:
+        tags = json.load(f)
+    if tags != sorted(set(tags)) or not all(_NAME_RE.match(t) for t in tags):
+        raise ValueError(f"{tags_file} must be a sorted list of distinct lowercase-hyphen words")
+    return tags
+
+
+def save_tags(tags, tags_file=TAGS_FILE):
+    with open(tags_file, "w") as f:
+        json.dump(sorted(set(tags)), f, indent=2)
+        f.write("\n")
+
+
+def closest_tags(tag, vocabulary, cutoff=0.6):
+    return difflib.get_close_matches(tag, vocabulary, n=3, cutoff=cutoff)
+
+
+def check_tags(skill, vocabulary):
+    for tag in skill["tags"]:
+        if tag not in vocabulary:
+            hint = ", ".join(closest_tags(tag, vocabulary)) or "none close"
+            raise ValueError(f"unknown tag {tag!r} in {skill['name']} (closest: {hint}); "
+                             f"use an existing tag or add it to {TAGS_FILE}")
+
+
 def skill_path(name, skills_dir=SKILLS_DIR):
     validate_name(name)
     return os.path.join(skills_dir, f"{name}.json")
 
 
-def load_skills(skills_dir=SKILLS_DIR):
+def load_skills(skills_dir=SKILLS_DIR, tags_file=TAGS_FILE):
+    vocabulary = load_tags(tags_file)
     skills = []
     for fn in sorted(os.listdir(skills_dir)):
         if not fn.endswith(".json"):
@@ -141,6 +176,7 @@ def load_skills(skills_dir=SKILLS_DIR):
         with open(os.path.join(skills_dir, fn)) as f:
             skill = json.load(f)
         validate_skill(skill)
+        check_tags(skill, vocabulary)
         if fn != f"{skill['name']}.json":
             raise ValueError(f"file name must match the skill name: {fn} holds {skill['name']}")
         skills.append(skill)

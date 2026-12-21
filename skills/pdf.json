@@ -2,6 +2,11 @@
   "name": "pdf",
   "description": "Generates and manipulates PDFs: forms, merging, extraction",
   "category": "📄 Documents",
+  "tags": [
+    "office-files",
+    "pdf",
+    "forms"
+  ],
   "trigger": "auto",
   "agents": [
     "CC"

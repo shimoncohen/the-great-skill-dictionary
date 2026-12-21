@@ -2,6 +2,10 @@
   "name": "internal-comms",
   "description": "Drafts status reports, newsletters, and FAQs in a consistent internal voice",
   "category": "💼 Business & Productivity",
+  "tags": [
+    "writing",
+    "communication"
+  ],
   "trigger": "auto",
   "agents": [
     "✅ any"

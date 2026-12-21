@@ -51,11 +51,15 @@ Directory conventions may change between agent versions — check your agent's d
 - [🧪 Testing](#-testing)
 - [🎨 Design & Frontend](#-design--frontend)
 - [🌐 Web Development](#-web-development)
+- [📱 Mobile](#-mobile)
 - [📚 Documentation](#-documentation)
 - [🔒 Security](#-security)
 - [🔌 API & Integration](#-api--integration)
+- [☁️ DevOps & Cloud](#%EF%B8%8F-devops--cloud)
+- [📊 Data & Analytics](#-data--analytics)
 - [🧠 Memory & Knowledge](#-memory--knowledge)
 - [⚙️ Automation & Scheduling](#%EF%B8%8F-automation--scheduling)
+- [🤖 Agents & Orchestration](#-agents--orchestration)
 - [🧩 Meta](#-meta)
 - [🔍 Research](#-research)
 - [📄 Documents](#-documents)
@@ -121,6 +125,17 @@ Building and shipping web applications end to end.
 
 *Token counts approximate, measured as of 2026-07.*
 
+## 📱 Mobile
+
+iOS and Android app development: native, cross-platform, and app-store workflows.
+
+| Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| android-cli | Installs and drives Google's `android` CLI: projects, emulators, APK installs, SDK, docs | auto | CC · CX | ~5.4k / ~110 | stable | Apache-2.0 | 2026-12-14 | [android/skills](https://github.com/android/skills/tree/main/devtools/android-cli) |
+| swiftui-pro | Reviews SwiftUI code for modern APIs, maintainability, and performance | auto | ✅ any | ~1.1k / ~30 | beta | MIT | 2026-10-26 | [twostraws/SwiftUI-Agent-Skill](https://github.com/twostraws/SwiftUI-Agent-Skill/tree/main/swiftui-pro) |
+
+*Token counts approximate, measured as of 2026-12.*
+
 ## 📚 Documentation
 
 Writing, generating, and maintaining docs.
@@ -152,17 +167,60 @@ APIs, MCP servers, and service integration.
 
 *Token counts approximate, measured as of 2026-11.*
 
+## ☁️ DevOps & Cloud
+
+CI/CD, containers, infrastructure as code, and cloud operations.
+
+| Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| docker-compose-patterns | Creates, changes, and debugs Docker Compose setups, with a compose validation script | auto | ✅ any | ~1.8k / ~70 | stable | Apache-2.0 | 2026-12-07 | [docker/skills](https://github.com/docker/skills/tree/main/skills/docker-compose-patterns) |
+| github-actions-templates | Production-ready GitHub Actions workflows for testing, building, and deploying | auto | ✅ any | ~950 / ~40 | stable | MIT | 2026-09-29 | [wshobson/agents](https://github.com/wshobson/agents/tree/main/plugins/cicd-automation/skills/github-actions-templates) |
+| terraform-style-guide | HashiCorp's official HCL style conventions for writing and reviewing Terraform | auto | ✅ any | ~1.2k / ~30 | stable | MPL-2.0 | 2026-08-10 | [hashicorp/agent-skills](https://github.com/hashicorp/agent-skills/tree/main/plugins/terraform/skills/terraform-style-guide) |
+
+*Token counts approximate, measured as of 2026-12.*
+
+## 📊 Data & Analytics
+
+SQL, notebooks, data analysis, and charts.
+
+| Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| exploratory-data-analysis | Bounded local profiling of CSV, TSV, JSON, and other scientific data files | auto | ✅ any | ~2.3k / ~60 | stable | MIT | 2026-10-01 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/exploratory-data-analysis) |
+| supabase-postgres-best-practices | Postgres schema, query, and index practices from Supabase, for any Postgres | auto | ✅ any | ~570 / ~160 | stable | MIT | 2026-07-30 | [supabase/agent-skills](https://github.com/supabase/agent-skills/tree/main/skills/supabase-postgres-best-practices) |
+
+*Token counts approximate, measured as of 2026-12.*
+
 ## 🧠 Memory & Knowledge
 
 Persistent memory, knowledge graphs, and recall across sessions.
 
-No skills cataloged yet — [contribute](#contributing)!
+| Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| obsidian-markdown | Writes Obsidian-flavored Markdown: wikilinks, embeds, callouts, and properties | auto | ✅ any | ~1.3k / ~50 | stable | MIT | 2026-12-14 | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills/tree/main/plugins/obsidian/skills/obsidian-markdown) |
+
+*Token counts approximate, measured as of 2026-12.*
 
 ## ⚙️ Automation & Scheduling
 
 Recurring tasks, background workers, and scheduled agent runs.
 
-No skills cataloged yet — [contribute](#contributing)!
+| Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| agent-browser | Browser automation CLI for agents: navigate, fill forms, click, screenshot, extract | auto | CC | ~610 / ~180 | stable | Apache-2.0 | 2026-11-13 | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser/tree/main/skills/agent-browser) |
+| playwright-cli | Automates browser interactions and web testing through the Playwright CLI | auto | CC · CP | ~2.8k / ~20 | stable | Apache-2.0 | 2026-12-10 | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli/tree/main/skills/playwright-cli) |
+
+*Token counts approximate, measured as of 2026-12.*
+
+## 🤖 Agents & Orchestration
+
+Subagents, parallel work, handoffs between agents, and multi-agent workflows.
+
+| Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| dispatching-parallel-agents | Splits two or more independent tasks across parallel agents | auto | CC · CX · GM · CP | ~1.1k / ~20 | stable | MIT | 2026-07-24 | [obra/superpowers](https://github.com/obra/superpowers/tree/main/skills/dispatching-parallel-agents) |
+| subagent-driven-development | Executes an implementation plan task by task through subagents, with review between tasks | auto | CC · CX · GM · CP | ~3.8k / ~20 | stable | MIT | 2026-12-12 | [obra/superpowers](https://github.com/obra/superpowers/tree/main/skills/subagent-driven-development) |
+
+*Token counts approximate, measured as of 2026-12.*
 
 ## 🧩 Meta
 
@@ -180,7 +238,12 @@ Skills for making skills: skill/plugin/agent development and skill discovery.
 
 Multi-source research, fact-checking, and synthesis.
 
-No skills cataloged yet — [contribute](#contributing)!
+| Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| deep-research | Multi-source web research with cited reports, using the Firecrawl and Exa MCP servers | auto | CC · CX · CP | ~870 / ~50 | stable | MIT | 2026-09-18 | [affaan-m/ECC](https://github.com/affaan-m/ECC/tree/main/.agents/skills/deep-research) |
+| literature-review | Systematic, scoping, and narrative literature reviews over PubMed, arXiv, and Semantic Scholar | auto | ✅ any | ~2k / ~70 | stable | MIT | 2026-10-01 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/literature-review) |
+
+*Token counts approximate, measured as of 2026-12.*
 
 ## 📄 Documents
 

@@ -2,6 +2,11 @@
   "name": "test-driven-development",
   "description": "Red-green-refactor loop enforcement for every feature and bugfix",
   "category": "🛠️ Engineering Workflow",
+  "tags": [
+    "tdd",
+    "unit-testing",
+    "guardrails"
+  ],
   "trigger": "auto",
   "agents": [
     "✅ any"

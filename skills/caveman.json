@@ -2,6 +2,10 @@
   "name": "caveman",
   "description": "Compressed replies, ~75% fewer output tokens, full technical accuracy kept",
   "category": "🪙 Token Reduction",
+  "tags": [
+    "tokens",
+    "output-style"
+  ],
   "trigger": "manual",
   "agents": [
     "✅ any"

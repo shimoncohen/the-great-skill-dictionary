@@ -1,0 +1,27 @@
+{
+  "name": "playwright-cli",
+  "description": "Automates browser interactions and web testing through the Playwright CLI",
+  "category": "⚙️ Automation & Scheduling",
+  "tags": [
+    "browser-automation",
+    "playwright"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "CC",
+    "CP"
+  ],
+  "maturity": "stable",
+  "license": "Apache-2.0",
+  "last_edit": "2026-12-10",
+  "cost": {
+    "invoke": 2792,
+    "always_on": 16,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "microsoft/playwright-cli",
+    "url": "https://github.com/microsoft/playwright-cli/tree/main/skills/playwright-cli"
+  },
+  "source": "https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md"
+}

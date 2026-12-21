@@ -2,6 +2,10 @@
   "name": "skill-creator",
   "description": "Guides creating, structuring, and packaging new skills",
   "category": "🧩 Meta",
+  "tags": [
+    "skills",
+    "authoring"
+  ],
   "trigger": "auto",
   "agents": [
     "✅ any"

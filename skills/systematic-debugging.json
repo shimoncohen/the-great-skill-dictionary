@@ -2,6 +2,10 @@
   "name": "systematic-debugging",
   "description": "Root-cause-first debugging discipline; forbids guess-and-check fixes",
   "category": "🛠️ Engineering Workflow",
+  "tags": [
+    "debugging",
+    "guardrails"
+  ],
   "trigger": "auto",
   "agents": [
     "✅ any"

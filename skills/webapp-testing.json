@@ -2,6 +2,11 @@
   "name": "webapp-testing",
   "description": "Drives and tests local web apps with Playwright",
   "category": "🧪 Testing",
+  "tags": [
+    "e2e-testing",
+    "playwright",
+    "frontend"
+  ],
   "trigger": "auto",
   "agents": [
     "CC"

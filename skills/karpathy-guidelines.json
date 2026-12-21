@@ -2,6 +2,10 @@
   "name": "karpathy-guidelines",
   "description": "Behavioral guardrails against common LLM coding mistakes: overcomplication, non-surgical edits",
   "category": "🛠️ Engineering Workflow",
+  "tags": [
+    "guardrails",
+    "simplicity"
+  ],
   "trigger": "auto",
   "agents": [
     "✅ any"

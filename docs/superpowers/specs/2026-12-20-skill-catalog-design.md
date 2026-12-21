@@ -62,7 +62,7 @@ Rendering today's 25 skills reproduces the current README byte for byte. Skill n
 
 ### 2. Tags and more categories
 
-`tags.json` holds the vocabulary; each skill gets 2–5 tags. New categories for spread. CI fails on an unknown tag and
+`tags.json` holds the vocabulary; each skill gets as many tags as fit it (at least one). New categories for spread. CI fails on an unknown tag and
 names the closest one (`difflib`). The submission issue form gains a tags field.
 
 ### 3. Search for agents and people

@@ -2,6 +2,10 @@
   "name": "semgrep",
   "description": "Authors and refines Semgrep static-analysis rules",
   "category": "🔒 Security",
+  "tags": [
+    "static-analysis",
+    "vulnerabilities"
+  ],
   "trigger": "auto",
   "agents": [
     "CC",

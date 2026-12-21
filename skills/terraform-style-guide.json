@@ -1,0 +1,27 @@
+{
+  "name": "terraform-style-guide",
+  "description": "HashiCorp's official HCL style conventions for writing and reviewing Terraform",
+  "category": "☁️ DevOps & Cloud",
+  "tags": [
+    "terraform",
+    "infrastructure-as-code",
+    "code-review"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MPL-2.0",
+  "last_edit": "2026-08-10",
+  "cost": {
+    "invoke": 1221,
+    "always_on": 27,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "hashicorp/agent-skills",
+    "url": "https://github.com/hashicorp/agent-skills/tree/main/plugins/terraform/skills/terraform-style-guide"
+  },
+  "source": "https://raw.githubusercontent.com/hashicorp/agent-skills/main/plugins/terraform/skills/terraform-style-guide/SKILL.md"
+}

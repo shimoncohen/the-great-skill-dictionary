@@ -168,6 +168,7 @@ jobs:
           add-paths: |
             README.md
             skills/
+            tags.json
 
       # Trust gate: `automerge` is computed by dictionary.py (collection and
       # plugin submissions only) — stars come from the GitHub API, and the
