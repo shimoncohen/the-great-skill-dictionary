@@ -23,9 +23,5 @@
     "label": "trailofbits/skills",
     "url": "https://github.com/trailofbits/skills/tree/main/plugins/static-analysis/skills/semgrep"
   },
-  "source": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/static-analysis/skills/semgrep/SKILL.md",
-  "skills_sh": {
-    "installs": 13019,
-    "checked": "2026-12"
-  }
+  "source": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/static-analysis/skills/semgrep/SKILL.md"
 }

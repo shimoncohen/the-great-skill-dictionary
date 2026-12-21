@@ -24,9 +24,5 @@
     "label": "vercel-labs/agent-skills",
     "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines"
   },
-  "source": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/web-design-guidelines/SKILL.md",
-  "skills_sh": {
-    "installs": 1005418,
-    "checked": "2026-12"
-  }
+  "source": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/web-design-guidelines/SKILL.md"
 }

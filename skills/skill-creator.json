@@ -22,9 +22,5 @@
     "label": "anthropics/skills",
     "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator"
   },
-  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md",
-  "skills_sh": {
-    "installs": 469454,
-    "checked": "2026-12"
-  }
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md"
 }

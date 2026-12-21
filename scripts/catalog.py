@@ -38,8 +38,6 @@ FIELDS = ("name", "description", "category", "tags", "trigger", "agents", "matur
 # SECURITY: the name comes from an untrusted SKILL.md and becomes a file name.
 # This is the Agent Skills spec's own rule (lowercase, digits, single hyphens),
 # reused for tags.
-# Written by the monthly sweep (scripts/skills_sh.py); absent until a skill is found on skills.sh.
-OPTIONAL_FIELDS = ("skills_sh",)
 _NAME_RE = re.compile(r"\A[a-z0-9]+(-[a-z0-9]+)*\Z")
 _MONTH_RE = re.compile(r"\A\d{4}-\d{2}\Z")
 _REPO_URL_RE = re.compile(r"\Ahttps://github\.com/[^/\s]+/[^/\s]+")
@@ -143,11 +141,6 @@ def validate_skill(skill):
     # The monthly sweep fetches `source` in CI, so hand-written files must not point elsewhere.
     if skill["source"] is not None and not skill["source"].startswith("https://raw.githubusercontent.com/"):
         raise ValueError(f"source must be null or a raw.githubusercontent.com URL: {skill['name']}")
-    stats = skill.get("skills_sh")
-    if stats is not None and not (
-            isinstance(stats, dict) and set(stats) == {"installs", "checked"}
-            and type(stats["installs"]) is int and stats["installs"] >= 0 and _MONTH_RE.match(str(stats["checked"]))):
-        raise ValueError(f"skills_sh needs only integer installs and checked YYYY-MM: {skill['name']}")
 
 
 def load_tags(tags_file=TAGS_FILE):
@@ -197,15 +190,11 @@ def load_skills(skills_dir=SKILLS_DIR, tags_file=TAGS_FILE):
     return skills
 
 
-def stored_fields(skill):
-    return {k: skill[k] for k in FIELDS + OPTIONAL_FIELDS if skill.get(k) is not None or k in FIELDS}
-
-
 def save_skill(skill, skills_dir=SKILLS_DIR):
     validate_skill(skill)
     os.makedirs(skills_dir, exist_ok=True)
     with open(skill_path(skill["name"], skills_dir), "w") as f:
-        json.dump(stored_fields(skill), f, indent=2, ensure_ascii=False)
+        json.dump({k: skill[k] for k in FIELDS}, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
 
@@ -218,9 +207,12 @@ def install_command(skill):
     return f"npx skills add {owner_repo} --skill {skill['name']}"
 
 
-def skills_sh_id(skill):
+def skills_sh_url(skill):
+    """The skill's skills.sh page (installs and security audits); None when it has no SKILL.md."""
+    if not skill["source"]:
+        return None
     owner_repo = "/".join(skill["repo"]["url"].split("/")[3:5])
-    return f"{owner_repo}/{skill['name']}".lower()  # skills.sh lowercases ids
+    return f"https://skills.sh/{owner_repo}/{skill['name']}".lower()  # skills.sh lowercases ids
 
 
 def skill_row(skill):
@@ -262,12 +254,6 @@ def render_readme(text, skills):
     return text
 
 
-def skills_sh_entry(skill):
-    """The stored stats plus the skill's skills.sh page, which shows its security audits; None when unlisted."""
-    stats = skill.get("skills_sh")
-    return dict(stats, url=f"https://skills.sh/{skills_sh_id(skill)}") if stats else None
-
-
 def render_index(skills):
     tag_counts = {}
     for skill in skills:
@@ -276,7 +262,7 @@ def render_index(skills):
     index = {
         "categories": sorted(CATEGORIES),
         "tags": dict(sorted(tag_counts.items())),
-        "skills": [dict({k: s[k] for k in FIELDS}, skills_sh=skills_sh_entry(s), install=install_command(s))
+        "skills": [dict({k: s[k] for k in FIELDS}, install=install_command(s), skills_sh=skills_sh_url(s))
                    for s in sorted(skills, key=lambda s: s["name"])],
     }
     return json.dumps(index, indent=2, ensure_ascii=False) + "\n"

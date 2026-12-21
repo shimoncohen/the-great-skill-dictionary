@@ -24,9 +24,5 @@
     "label": "affaan-m/ECC",
     "url": "https://github.com/affaan-m/ECC/tree/main/.agents/skills/deep-research"
   },
-  "source": "https://raw.githubusercontent.com/affaan-m/ECC/main/.agents/skills/deep-research/SKILL.md",
-  "skills_sh": {
-    "installs": 14926,
-    "checked": "2026-12"
-  }
+  "source": "https://raw.githubusercontent.com/affaan-m/ECC/main/.agents/skills/deep-research/SKILL.md"
 }

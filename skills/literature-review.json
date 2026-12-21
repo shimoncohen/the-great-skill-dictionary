@@ -22,9 +22,5 @@
     "label": "K-Dense-AI/scientific-agent-skills",
     "url": "https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/literature-review"
   },
-  "source": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/literature-review/SKILL.md",
-  "skills_sh": {
-    "installs": 3009,
-    "checked": "2026-12"
-  }
+  "source": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/literature-review/SKILL.md"
 }

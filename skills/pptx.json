@@ -23,9 +23,5 @@
     "label": "anthropics/skills",
     "url": "https://github.com/anthropics/skills/tree/main/skills/pptx"
   },
-  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/SKILL.md",
-  "skills_sh": {
-    "installs": 282930,
-    "checked": "2026-12"
-  }
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/SKILL.md"
 }

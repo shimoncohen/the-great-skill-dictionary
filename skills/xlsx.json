@@ -23,9 +23,5 @@
     "label": "anthropics/skills",
     "url": "https://github.com/anthropics/skills/tree/main/skills/xlsx"
   },
-  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md",
-  "skills_sh": {
-    "installs": 222255,
-    "checked": "2026-12"
-  }
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md"
 }

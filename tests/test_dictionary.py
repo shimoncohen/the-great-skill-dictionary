@@ -1,5 +1,4 @@
 import unittest
-import io
 import json
 import tempfile
 import urllib.error
@@ -9,7 +8,6 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 import catalog
 import dictionary
 import find
-import skills_sh
 
 
 class TestFrontmatter(unittest.TestCase):
@@ -959,8 +957,13 @@ class TestIndexAndLlms(unittest.TestCase):
         self.assertEqual([s["name"] for s in index["skills"]], ["alpha", "zeta"])
         self.assertEqual(index["skills"][0]["install"], "npx skills add a/r --skill alpha")
         self.assertIsNone(index["skills"][1]["install"])
-        self.assertEqual(list(index["skills"][0]), [*catalog.FIELDS, "skills_sh", "install"])
-        self.assertIsNone(index["skills"][0]["skills_sh"])
+        self.assertEqual(list(index["skills"][0]), [*catalog.FIELDS, "install", "skills_sh"])
+
+    def test_index_links_the_lowercased_skills_sh_page_when_installable(self):
+        skills = [_skill(url="https://github.com/Ab/Repo/tree/main/alpha"), _skill("bare", source=None)]
+        index = json.loads(catalog.render_index(skills))
+        self.assertEqual(index["skills"][0]["skills_sh"], "https://skills.sh/ab/repo/alpha")
+        self.assertIsNone(index["skills"][1]["skills_sh"])
 
     def test_llms_groups_by_category_and_links_skill_md_or_repo(self):
         text = catalog.render_llms(self.skills())
@@ -1020,6 +1023,11 @@ class TestFind(unittest.TestCase):
                 find.parse_args(["x", "--limit", limit])
             self.assertEqual(raised.exception.code, 2)
 
+    def test_hit_links_skills_sh_only_when_installable(self):
+        index = json.loads(catalog.render_index([_skill(), _skill("bare", source=None)]))["skills"]
+        self.assertIn("   installs and security audits: https://skills.sh/a/r/alpha", find.format_hit(1, index[0]))
+        self.assertNotIn("skills.sh", find.format_hit(1, index[1]))
+
     def test_main_exit_codes_and_json(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "index.json")
@@ -1033,114 +1041,6 @@ class TestFind(unittest.TestCase):
             with mock.patch("sys.stderr") as err:
                 self.assertEqual(find.main(["quantum", "--index", path]), 1)
             self.assertIn("npx skills find quantum", "".join(c.args[0] for c in err.write.call_args_list))
-
-
-STATS = {"installs": 1200, "checked": "2026-12"}
-
-
-class TestSkillsShField(unittest.TestCase):
-    def test_saved_only_when_set_and_validated(self):
-        with tempfile.TemporaryDirectory() as d:
-            catalog.save_skill(_skill(), d)
-            self.assertNotIn("skills_sh", json.load(open(os.path.join(d, "alpha.json"))))
-            catalog.save_skill(_skill(skills_sh=STATS), d)
-            self.assertEqual(json.load(open(os.path.join(d, "alpha.json")))["skills_sh"], STATS)
-        for bad in ("many", {"installs": "1k", "checked": "2026-12"}, {"installs": -1, "checked": "2026-12"},
-                    {"installs": True, "checked": "2026-12"}, {"installs": 1, "checked": "Dec"},
-                    {"installs": 1}, dict(STATS, audits={})):
-            with self.subTest(bad=bad), self.assertRaises(ValueError):
-                catalog.validate_skill(_skill(skills_sh=bad))
-
-    def test_index_adds_the_skills_sh_page(self):
-        skill = _skill(url="https://github.com/Ab/Repo/tree/main/alpha", skills_sh=STATS)
-        index = json.loads(catalog.render_index([skill, _skill("bare")]))
-        self.assertEqual(index["skills"][0]["skills_sh"], dict(STATS, url="https://skills.sh/ab/repo/alpha"))
-        self.assertIsNone(index["skills"][1]["skills_sh"])
-
-
-class TestSkillsShRefresh(unittest.TestCase):
-    SEARCH = {"skills": [{"id": "other/r/alpha", "installs": 9}, {"id": "a/r/alpha", "installs": 1200}]}
-
-    def fetcher(self, search=None, seen=None):
-        def fetch(url):
-            if seen is not None:
-                seen.append(url)
-            if isinstance(search, Exception):
-                raise search
-            return search or self.SEARCH
-        return fetch
-
-    def test_matches_exact_id(self):
-        skill, seen = _skill(), []
-        self.assertTrue(skills_sh.refresh(skill, "2026-12", self.fetcher(seen=seen)))
-        self.assertEqual(skill["skills_sh"], STATS)
-        self.assertEqual(seen, ["https://skills.sh/api/search?q=alpha&owner=a&limit=200"])
-
-    def test_id_match_ignores_case(self):
-        for api_id in ("ab/repo/alpha", "Ab/Repo/alpha"):
-            with self.subTest(api_id):
-                skill = _skill(url="https://github.com/Ab/Repo")
-                skills_sh.refresh(skill, "2026-12", self.fetcher(search={"skills": [{"id": api_id, "installs": 7}]}))
-                self.assertEqual(skill["skills_sh"]["installs"], 7)
-
-    def test_not_listed_keeps_previous_values(self):
-        skill = _skill(skills_sh=STATS)
-        self.assertFalse(skills_sh.refresh(skill, "2027-01", self.fetcher(search={"skills": []})))
-        self.assertEqual(skill["skills_sh"], STATS)
-        fresh = _skill()
-        skills_sh.refresh(fresh, "2027-01", self.fetcher(search={"skills": []}))
-        self.assertNotIn("skills_sh", fresh)
-
-    def test_failed_call_keeps_previous_values(self):
-        failures = {"down": urllib.error.URLError("down"), "503": urllib.error.HTTPError("u", 503, "x", {}, None),
-                    "connection reset": ConnectionResetError("reset"), "changed shape": {"results": []}}
-        for bad in (float("inf"), -5, True, None, "12"):
-            failures[f"installs {bad!r}"] = {"skills": [{"id": "a/r/alpha", "installs": bad}]}
-        for label, search in failures.items():
-            with self.subTest(label), mock.patch("sys.stderr"):
-                skill = _skill(skills_sh=STATS)
-                self.assertFalse(skills_sh.refresh(skill, "2027-01", self.fetcher(search=search)))
-                self.assertEqual(skill["skills_sh"], STATS)
-
-    def test_rate_limit_waits_and_retries_once(self):
-        limited = urllib.error.HTTPError("u", 429, "Too Many Requests", {}, None)
-        ok = mock.MagicMock()
-        ok.__enter__.return_value = io.BytesIO(b'{"skills": []}')
-        waits = []
-        with mock.patch("urllib.request.urlopen", side_effect=[limited, ok]):
-            self.assertEqual(skills_sh.fetch_json("https://x", wait=waits.append), {"skills": []})
-        self.assertEqual(waits, [1.1, 60, 1.1])
-        with mock.patch("urllib.request.urlopen", side_effect=[limited, limited]), \
-                self.assertRaises(urllib.error.HTTPError):
-            skills_sh.fetch_json("https://x", wait=waits.append)
-
-    def test_main_exits_zero_and_saves_when_every_call_fails(self):
-        skills, saved = [_skill(skills_sh=STATS), _skill("bare", source=None)], []
-        with mock.patch.multiple(skills_sh, load_skills=lambda: skills, save_skill=saved.append,
-                                 write_outputs=mock.DEFAULT, fetch_json=mock.Mock(side_effect=OSError("down"))), \
-                mock.patch("sys.stderr"), mock.patch("sys.stdout"):
-            self.assertEqual(skills_sh.main(["--date", "2027-01"]), 0)
-        self.assertEqual(saved, [_skill(skills_sh=STATS)])
-
-    def test_bad_date_is_a_usage_error_before_any_call(self):
-        with mock.patch.object(skills_sh, "load_skills") as load, mock.patch("sys.stderr"), \
-                self.assertRaises(SystemExit) as exit_:
-            skills_sh.main(["--date", "2026-12-01"])
-        self.assertEqual(exit_.exception.code, 2)
-        load.assert_not_called()
-
-
-class TestFindSkillsSh(unittest.TestCase):
-    def test_installs_break_ties_after_maturity(self):
-        skills = [_skill("few", skills_sh=dict(STATS, installs=5)), _skill("none"),
-                  _skill("many", skills_sh=STATS), _skill("beta-many", maturity="beta", skills_sh=STATS)]
-        self.assertEqual(_hit_names(find.rank(skills, "")), ["many", "few", "none", "beta-many"])
-
-    def test_hit_shows_installs_and_audit_page_only_when_known(self):
-        stats = dict(STATS, url="https://skills.sh/a/r/alpha")
-        line = "   skills.sh: 1,200 installs (2026-12) | security audits: https://skills.sh/a/r/alpha"
-        self.assertIn(line, find.format_hit(1, dict(_skill(skills_sh=stats), install=None)))
-        self.assertNotIn("skills.sh", find.format_hit(1, dict(_skill(skills_sh=None), install=None)))
 
 
 if __name__ == "__main__":

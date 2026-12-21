@@ -23,9 +23,5 @@
     "label": "anthropics/skills",
     "url": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring"
   },
-  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/doc-coauthoring/SKILL.md",
-  "skills_sh": {
-    "installs": 115923,
-    "checked": "2026-12"
-  }
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/doc-coauthoring/SKILL.md"
 }

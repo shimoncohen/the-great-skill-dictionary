@@ -23,9 +23,5 @@
     "label": "anthropics/skills",
     "url": "https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator"
   },
-  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/slack-gif-creator/SKILL.md",
-  "skills_sh": {
-    "installs": 91364,
-    "checked": "2026-12"
-  }
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/slack-gif-creator/SKILL.md"
 }

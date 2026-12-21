@@ -22,9 +22,5 @@
     "label": "vercel-labs/skills",
     "url": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills"
   },
-  "source": "https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md",
-  "skills_sh": {
-    "installs": 4886075,
-    "checked": "2026-12"
-  }
+  "source": "https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md"
 }

@@ -23,9 +23,5 @@
     "label": "trailofbits/skills",
     "url": "https://github.com/trailofbits/skills/tree/main/plugins/differential-review/skills/differential-review"
   },
-  "source": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/differential-review/skills/differential-review/SKILL.md",
-  "skills_sh": {
-    "installs": 14182,
-    "checked": "2026-12"
-  }
+  "source": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/differential-review/skills/differential-review/SKILL.md"
 }

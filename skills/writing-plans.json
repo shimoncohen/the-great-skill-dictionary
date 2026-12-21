@@ -22,9 +22,5 @@
     "label": "obra/superpowers",
     "url": "https://github.com/obra/superpowers"
   },
-  "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-plans/SKILL.md",
-  "skills_sh": {
-    "installs": 344200,
-    "checked": "2026-12"
-  }
+  "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-plans/SKILL.md"
 }

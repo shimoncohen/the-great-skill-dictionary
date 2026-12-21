@@ -43,7 +43,7 @@ python3 scripts/find.py "write a research report" --agent CC
 python3 scripts/find.py --tag playwright
 ```
 
-It ranks skills by how well their name, tags and description match; ties go to stable, most-installed, portable and cheaper ones. [docs/search.md](docs/search.md) covers the filters and the JSON output.
+It ranks skills by how well their name, tags and description match; ties go to stable, portable and cheaper ones. [docs/search.md](docs/search.md) covers the filters and the JSON output.
 
 For agents:
 

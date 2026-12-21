@@ -23,9 +23,5 @@
     "label": "microsoft/playwright-cli",
     "url": "https://github.com/microsoft/playwright-cli/tree/main/skills/playwright-cli"
   },
-  "source": "https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md",
-  "skills_sh": {
-    "installs": 249381,
-    "checked": "2026-12"
-  }
+  "source": "https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md"
 }

@@ -20,7 +20,7 @@ The README tables become generated output. Each skill lives in `skills/<name>.js
 That one change makes the rest cheap: a machine-readable index for agents, a tag vocabulary checked in CI, a blocking
 duplicate check on PRs, and a graph of related skills.
 
-Install and broad search reuse Vercel's skills CLI and the skills.sh APIs instead of building our own. Each phase is
+Install and broad search reuse Vercel's skills CLI and skills.sh instead of building our own. Each phase is
 its own PR.
 
 ## First questions
@@ -47,7 +47,7 @@ its own PR.
 | Duplicates | Blocking: CI fails on an exact name or URL match, and on a likely duplicate (similarity ≥ 0.9) unless the PR states it complements or replaces the existing skill, with a one-sentence reason. Thresholds start at 0.9 and 0.6 and get tuned on real data. |
 | Search surface | `index.json`, `llms.txt`, a `find` command and a bundled skill. No hosted site or MCP server for now. |
 | Grading | The Maturity column stays as is. |
-| skills.sh APIs | Used only in the monthly sweep. A failed call keeps last month's values and never fails CI. |
+| skills.sh | Linked, not called: each skill with a `SKILL.md` links to its skills.sh page, which shows live installs and security audits. Stored install counts changed one of 78 test searches, so they were not worth a monthly sweep. |
 
 ## Phases
 
@@ -72,7 +72,7 @@ over name, description and tags, then by maturity, portability and cost; it is i
 `dictionary.py` is already past the size limit. A bundled `skills/find-in-dictionary/SKILL.md` searches the catalog
 first and hands off to `npx skills find` and `npx skills add` for the rest. The README gains an Install column.
 
-A second PR adds skills.sh install counts and audit results to the monthly sweep, and installs to the ranking.
+A second PR links each skill to its skills.sh page for installs and security audits.
 
 ### 4. Duplicate check in CI
 

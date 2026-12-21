@@ -23,9 +23,5 @@
     "label": "hashicorp/agent-skills",
     "url": "https://github.com/hashicorp/agent-skills/tree/main/plugins/terraform/skills/terraform-style-guide"
   },
-  "source": "https://raw.githubusercontent.com/hashicorp/agent-skills/main/plugins/terraform/skills/terraform-style-guide/SKILL.md",
-  "skills_sh": {
-    "installs": 14873,
-    "checked": "2026-12"
-  }
+  "source": "https://raw.githubusercontent.com/hashicorp/agent-skills/main/plugins/terraform/skills/terraform-style-guide/SKILL.md"
 }
