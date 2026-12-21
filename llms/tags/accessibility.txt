@@ -2,4 +2,4 @@
 
 1 skill:
 
-- [web-design-guidelines](https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/web-design-guidelines/SKILL.md): Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against best practices". Category: 🎨 Design & Frontend. Tags: frontend, accessibility, code-review, ui-design. Maturity: stable. Install: `npx skills add vercel-labs/agent-skills --skill web-design-guidelines`
+- [web-design-guidelines](https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/web-design-guidelines/SKILL.md): Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against best practices". Category: 🎨 Design & Frontend. Tags: frontend, accessibility, code-review, ui-design. Maturity: stable. Goes well with: frontend-design. Install: `npx skills add vercel-labs/agent-skills --skill web-design-guidelines`

@@ -117,7 +117,7 @@
       "relations": [
         {
           "skill": "playwright-cli",
-          "kind": "complements",
+          "kind": "alternative_to",
           "reason": "Vercel's agent-browser is a browser CLI made for agents; Microsoft's playwright-cli drives Playwright for tests and automation."
         }
       ],
@@ -180,7 +180,13 @@
         "url": "https://github.com/obra/superpowers"
       },
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/brainstorming/SKILL.md",
-      "relations": [],
+      "relations": [
+        {
+          "skill": "writing-plans",
+          "kind": "requires",
+          "reason": "brainstorming ends by handing the approved design to writing-plans."
+        }
+      ],
       "install": "npx skills add obra/superpowers --skill brainstorming",
       "skills_sh": "https://skills.sh/obra/superpowers/brainstorming"
     },
@@ -210,7 +216,13 @@
         "url": "https://github.com/anthropics/skills/tree/main/skills/brand-guidelines"
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/brand-guidelines/SKILL.md",
-      "relations": [],
+      "relations": [
+        {
+          "skill": "web-artifacts-builder",
+          "kind": "pairs_with",
+          "reason": "web-artifacts-builder builds claude.ai artifacts; brand-guidelines applies Anthropic's colours and typography to them."
+        }
+      ],
       "install": "npx skills add anthropics/skills --skill brand-guidelines",
       "skills_sh": "https://skills.sh/anthropics/skills/brand-guidelines"
     },
@@ -270,7 +282,13 @@
         "url": "https://github.com/affaan-m/ECC/tree/main/.agents/skills/deep-research"
       },
       "source": "https://raw.githubusercontent.com/affaan-m/ECC/main/.agents/skills/deep-research/SKILL.md",
-      "relations": [],
+      "relations": [
+        {
+          "skill": "literature-review",
+          "kind": "alternative_to",
+          "reason": "Both write cited research: deep-research searches the open web, literature-review searches academic databases."
+        }
+      ],
       "install": "npx skills add affaan-m/ECC --skill deep-research",
       "skills_sh": "https://skills.sh/affaan-m/ecc/deep-research"
     },
@@ -300,7 +318,13 @@
         "url": "https://github.com/trailofbits/skills/tree/main/plugins/differential-review/skills/differential-review"
       },
       "source": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/differential-review/skills/differential-review/SKILL.md",
-      "relations": [],
+      "relations": [
+        {
+          "skill": "semgrep",
+          "kind": "pairs_with",
+          "reason": "differential-review finds a vulnerability in a change; semgrep turns that pattern into a rule that catches it next time."
+        }
+      ],
       "install": "npx skills add trailofbits/skills --skill differential-review",
       "skills_sh": "https://skills.sh/trailofbits/skills/differential-review"
     },
@@ -362,7 +386,13 @@
         "url": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring"
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/doc-coauthoring/SKILL.md",
-      "relations": [],
+      "relations": [
+        {
+          "skill": "docx",
+          "kind": "pairs_with",
+          "reason": "doc-coauthoring shapes the content; docx produces it as a Word file."
+        }
+      ],
       "install": "npx skills add anthropics/skills --skill doc-coauthoring",
       "skills_sh": "https://skills.sh/anthropics/skills/doc-coauthoring"
     },
@@ -450,7 +480,13 @@
         "url": "https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/exploratory-data-analysis"
       },
       "source": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/exploratory-data-analysis/SKILL.md",
-      "relations": [],
+      "relations": [
+        {
+          "skill": "xlsx",
+          "kind": "pairs_with",
+          "reason": "exploratory-data-analysis profiles a data file; xlsx builds the spreadsheet from it."
+        }
+      ],
       "install": "npx skills add K-Dense-AI/scientific-agent-skills --skill exploratory-data-analysis",
       "skills_sh": "https://skills.sh/k-dense-ai/scientific-agent-skills/exploratory-data-analysis"
     },
@@ -482,7 +518,7 @@
       "relations": [
         {
           "skill": "skill-creator",
-          "kind": "complements",
+          "kind": "pairs_with",
           "reason": "find-skills finds an existing skill to install; skill-creator makes a new one when none fits."
         }
       ],
@@ -515,7 +551,13 @@
         "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design"
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md",
-      "relations": [],
+      "relations": [
+        {
+          "skill": "web-design-guidelines",
+          "kind": "pairs_with",
+          "reason": "frontend-design builds the interface; web-design-guidelines reviews it against interface guidelines."
+        }
+      ],
       "install": "npx skills add anthropics/skills --skill frontend-design",
       "skills_sh": "https://skills.sh/anthropics/skills/frontend-design"
     },
@@ -602,7 +644,13 @@
         "url": "https://github.com/forrestchang/andrej-karpathy-skills"
       },
       "source": "https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/skills/karpathy-guidelines/SKILL.md",
-      "relations": [],
+      "relations": [
+        {
+          "skill": "ponytail-lite",
+          "kind": "alternative_to",
+          "reason": "Both are guardrails against over-engineering: karpathy-guidelines is a skill, ponytail-lite a single AGENTS.md file."
+        }
+      ],
       "install": "npx skills add forrestchang/andrej-karpathy-skills --skill karpathy-guidelines",
       "skills_sh": "https://skills.sh/forrestchang/andrej-karpathy-skills/karpathy-guidelines"
     },
@@ -874,7 +922,7 @@
       "relations": [
         {
           "skill": "writing-skills",
-          "kind": "complements",
+          "kind": "pairs_with",
           "reason": "Anthropic's skill-creator guides creating and packaging a new skill; obra's writing-skills covers authoring practice and testing a skill TDD-style."
         }
       ],
@@ -1028,7 +1076,13 @@
         "url": "https://github.com/obra/superpowers"
       },
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/systematic-debugging/SKILL.md",
-      "relations": [],
+      "relations": [
+        {
+          "skill": "test-driven-development",
+          "kind": "pairs_with",
+          "reason": "systematic-debugging finds the cause; test-driven-development writes the failing test that proves the fix."
+        }
+      ],
       "install": "npx skills add obra/superpowers --skill systematic-debugging",
       "skills_sh": "https://skills.sh/obra/superpowers/systematic-debugging"
     },
@@ -1209,7 +1263,13 @@
         "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing"
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md",
-      "relations": [],
+      "relations": [
+        {
+          "skill": "playwright-cli",
+          "kind": "alternative_to",
+          "reason": "Both drive a browser with Playwright: webapp-testing tests a local web app, playwright-cli is a general browser CLI."
+        }
+      ],
       "install": "npx skills add anthropics/skills --skill webapp-testing",
       "skills_sh": "https://skills.sh/anthropics/skills/webapp-testing"
     },
@@ -1238,7 +1298,13 @@
         "url": "https://github.com/obra/superpowers"
       },
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-plans/SKILL.md",
-      "relations": [],
+      "relations": [
+        {
+          "skill": "subagent-driven-development",
+          "kind": "pairs_with",
+          "reason": "writing-plans produces the plan that subagent-driven-development carries out task by task."
+        }
+      ],
       "install": "npx skills add obra/superpowers --skill writing-plans",
       "skills_sh": "https://skills.sh/obra/superpowers/writing-plans"
     },
@@ -1268,7 +1334,13 @@
         "url": "https://github.com/obra/superpowers"
       },
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-skills/SKILL.md",
-      "relations": [],
+      "relations": [
+        {
+          "skill": "test-driven-development",
+          "kind": "requires",
+          "reason": "writing-skills applies the red-green-refactor cycle that test-driven-development defines."
+        }
+      ],
       "install": "npx skills add obra/superpowers --skill writing-skills",
       "skills_sh": "https://skills.sh/obra/superpowers/writing-skills"
     },

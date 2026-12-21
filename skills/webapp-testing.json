@@ -23,5 +23,12 @@
     "label": "anthropics/skills",
     "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing"
   },
-  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md"
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md",
+  "relations": [
+    {
+      "skill": "playwright-cli",
+      "kind": "alternative_to",
+      "reason": "Both drive a browser with Playwright: webapp-testing tests a local web app, playwright-cli is a general browser CLI."
+    }
+  ]
 }

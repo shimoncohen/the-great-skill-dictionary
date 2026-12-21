@@ -26,7 +26,7 @@
   "relations": [
     {
       "skill": "skill-creator",
-      "kind": "complements",
+      "kind": "pairs_with",
       "reason": "find-skills finds an existing skill to install; skill-creator makes a new one when none fits."
     }
   ]

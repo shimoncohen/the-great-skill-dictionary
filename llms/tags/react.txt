@@ -3,4 +3,4 @@
 2 skills:
 
 - [vercel-react-best-practices](https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/react-best-practices/SKILL.md): React and Next.js performance patterns from the Vercel team. Category: 🎨 Design & Frontend. Tags: frontend, react, performance. Maturity: stable. Install: `npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices`
-- [web-artifacts-builder](https://raw.githubusercontent.com/anthropics/skills/main/skills/web-artifacts-builder/SKILL.md): Generates code for elaborate claude.ai artifacts using React and Tailwind. Category: 🌐 Web Development. Tags: artifacts, react, tailwind. Maturity: stable. Install: `npx skills add anthropics/skills --skill web-artifacts-builder`
+- [web-artifacts-builder](https://raw.githubusercontent.com/anthropics/skills/main/skills/web-artifacts-builder/SKILL.md): Generates code for elaborate claude.ai artifacts using React and Tailwind. Category: 🌐 Web Development. Tags: artifacts, react, tailwind. Maturity: stable. Goes well with: brand-guidelines. Install: `npx skills add anthropics/skills --skill web-artifacts-builder`

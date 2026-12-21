@@ -22,5 +22,12 @@
     "label": "andrej-karpathy-skills",
     "url": "https://github.com/forrestchang/andrej-karpathy-skills"
   },
-  "source": "https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/skills/karpathy-guidelines/SKILL.md"
+  "source": "https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/skills/karpathy-guidelines/SKILL.md",
+  "relations": [
+    {
+      "skill": "ponytail-lite",
+      "kind": "alternative_to",
+      "reason": "Both are guardrails against over-engineering: karpathy-guidelines is a skill, ponytail-lite a single AGENTS.md file."
+    }
+  ]
 }

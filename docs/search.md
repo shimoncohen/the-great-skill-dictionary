@@ -52,7 +52,7 @@ when any of them is out of date.
 - **[llms.txt](../llms.txt):** the entry point, in the [llms.txt](https://llmstxt.org/) format. It says how to
   read the catalog and lists every tag with how many skills carry it, a few tokens per tag.
 - **`llms/tags/<tag>.txt`:** every skill with that tag, one line each: name, what it does, category, tags, maturity,
-  install command, and a link to its `SKILL.md`. For example [llms/tags/playwright.txt](../llms/tags/playwright.txt).
+  related skills ([relations.md](relations.md)), install command, and a link to its `SKILL.md`. For example [llms/tags/playwright.txt](../llms/tags/playwright.txt).
 - **`llms/tags/<tag>/<other>.txt`:** once a tag has more than 100 skills, its file lists the other tags its skills
   carry with their counts, and each pair gets its own file of the skills carrying both. Skills with no other tag stay
   in the tag's file. Splitting repeats the same way if a pair's file passes 100.

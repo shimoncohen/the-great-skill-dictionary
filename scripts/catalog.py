@@ -28,7 +28,7 @@ CATEGORIES = {
 AGENT_CODES = {"✅ any", "CC", "CX", "GM", "CP"}
 MATURITIES = {"stable", "beta", "experimental", "archived"}
 TRIGGERS = {"auto", "manual", "always-on"}
-RELATION_KINDS = {"complements", "replaces"}
+RELATION_KINDS = {"pairs_with", "alternative_to", "replaces", "requires"}
 
 # Field order of a skill file, so every file diffs the same way.
 FIELDS = ("name", "description", "category", "tags", "trigger", "agents", "maturity",

@@ -51,6 +51,8 @@ For agents:
 - [`llms.txt`](llms.txt) lists every tag, and `llms/tags/<tag>.txt` lists each tag's skills in one short line each. An agent picks the tags that fit a request by meaning and reads only those files, so the reading stays small however big the catalog gets.
 - The bundled `find-in-dictionary` skill teaches an agent to read the catalog this way and fall back to `npx skills find`. Install it with `npx skills add shimoncohen/the-great-skill-dictionary --skill find-in-dictionary` (add `-g` for every project).
 
+Each skill's line in the tag files also names related skills: ones that go well with it, alternatives to it, and ones it replaces or requires. [docs/graph.md](docs/graph.md) draws them as one graph per category, and [docs/relations.md](docs/relations.md) explains the kinds.
+
 ## Installing skills
 
 The Install column's `npx skills add` command works for most agents. To install by hand instead, copy the skill folder (the one containing `SKILL.md`) into your agent's skill directory:

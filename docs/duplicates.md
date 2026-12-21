@@ -21,22 +21,10 @@ on that pull request stays red until a maintainer declares the relation or drops
 
 ## Declaring a relation
 
-Add a `relations` list to one of the two skill files. Each entry names the other skill, a kind and one sentence
-saying why both belong in the catalog:
-
-```json
-"relations": [
-  {"skill": "writing-skills", "kind": "complements", "reason": "One sentence: what each does that the other does not."}
-]
-```
-
-| Kind | Meaning |
-| --- | --- |
-| `complements` | Both stay: they overlap but each does something the other does not. |
-| `replaces` | This skill supersedes the other one. Set the other skill's maturity to `archived` in the same PR. |
-
-One side is enough; the check reads both files. [index.json](../index.json) lists each relation under the skill whose
-file declares it.
+Add a `relations` entry to one of the two skill files naming the other: any kind clears the pair. For two skills
+that do the same job, that is usually `alternative_to`, with a sentence on how they differ so a user can pick one.
+The error message prints this entry ready to fill in. [relations.md](relations.md#declaring-a-relation) has the
+format and every kind.
 
 ## How similarity is scored
 
@@ -48,5 +36,6 @@ cosine similarity, from 0 (no words in common) to 1 (the same words).
 The limit of 0.5 comes from the catalog and from real copies tried against it. A Slack GIF skill copied from another
 repository scored 0.77 against `slack-gif-creator`, another `webapp-testing` 0.59 and another `pdf` 0.55. An unrelated
 Helm skill scored 0.04. The weighting needs a catalog of more than a handful of skills: with only two, every word they
-share weighs nothing. Among the skills already listed, the closest pairs were the three now declared as
-`complements`, at 0.53 to 0.68; the next one down scored 0.48.
+share weighs nothing. Among the skills already listed, the closest pairs were the three declared first
+(`skill-creator` with `writing-skills` and `find-skills` with `skill-creator`, now `pairs_with`; `agent-browser` with
+`playwright-cli`, now `alternative_to`), at 0.53 to 0.68; the next one down scored 0.48.

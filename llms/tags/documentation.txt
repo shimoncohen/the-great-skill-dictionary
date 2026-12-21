@@ -2,4 +2,4 @@
 
 1 skill:
 
-- [doc-coauthoring](https://raw.githubusercontent.com/anthropics/skills/main/skills/doc-coauthoring/SKILL.md): Structured doc co-writing workflow: context gathering, drafting, reader-testing. Category: 📚 Documentation. Tags: writing, documentation, planning. Maturity: stable. Install: `npx skills add anthropics/skills --skill doc-coauthoring`
+- [doc-coauthoring](https://raw.githubusercontent.com/anthropics/skills/main/skills/doc-coauthoring/SKILL.md): Structured doc co-writing workflow: context gathering, drafting, reader-testing. Category: 📚 Documentation. Tags: writing, documentation, planning. Maturity: stable. Goes well with: docx. Install: `npx skills add anthropics/skills --skill doc-coauthoring`

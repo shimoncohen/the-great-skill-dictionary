@@ -2,4 +2,4 @@
 
 1 skill:
 
-- [web-artifacts-builder](https://raw.githubusercontent.com/anthropics/skills/main/skills/web-artifacts-builder/SKILL.md): Generates code for elaborate claude.ai artifacts using React and Tailwind. Category: 🌐 Web Development. Tags: artifacts, react, tailwind. Maturity: stable. Install: `npx skills add anthropics/skills --skill web-artifacts-builder`
+- [web-artifacts-builder](https://raw.githubusercontent.com/anthropics/skills/main/skills/web-artifacts-builder/SKILL.md): Generates code for elaborate claude.ai artifacts using React and Tailwind. Category: 🌐 Web Development. Tags: artifacts, react, tailwind. Maturity: stable. Goes well with: brand-guidelines. Install: `npx skills add anthropics/skills --skill web-artifacts-builder`

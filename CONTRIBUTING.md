@@ -2,10 +2,10 @@
 
 Preferred: open a [Skill submission issue](../../issues/new?template=skill-submission.yml). Automation reads the `SKILL.md`, fills in every field and opens a PR.
 
-For a manual PR, add one file, `skills/<skill-name>.json`, then regenerate. `generate` rewrites the README skill tables, [index.json](index.json), [llms.txt](llms.txt) and the tag files under `llms/tags/`; don't edit them by hand: CI fails when they don't match `skills/`.
+For a manual PR, add one file, `skills/<skill-name>.json`, then regenerate. `generate` rewrites the README skill tables, [index.json](index.json), [docs/graph.md](docs/graph.md), [llms.txt](llms.txt) and the tag files under `llms/tags/`; don't edit them by hand: CI fails when they don't match `skills/`.
 
 ```sh
-python3 scripts/dictionary.py generate          # rewrite README tables, index.json and llms files from skills/
+python3 scripts/dictionary.py generate          # rewrite README tables, index.json, graph and llms files from skills/
 python3 scripts/dictionary.py generate --check  # what CI runs
 ```
 
@@ -48,7 +48,7 @@ python3 scripts/dictionary.py generate --check  # what CI runs
 9. **Last edit:** `YYYY-MM-DD` of the newest upstream commit touching the skill's directory. Use `—` if unknown — the monthly sweep fills and refreshes it for skills whose `repo.url` is a GitHub tree link. Submit skill URLs from the default branch or a tag; branch names containing `/` can't be resolved and show `—`.
 10. **Repo:** `url` must start with `https://github.com/`; link the skill's directory (a tree link) when it has one. `label` is the link text.
 11. **Source:** the raw `SKILL.md` URL the monthly sweep re-measures costs from, or `null` when there is none.
-12. **Relations (optional):** CI fails when a skill looks like one already listed, or shares its `source`. If both belong in the catalog, add a `relations` list to either file naming the other skill as `complements` or `replaces`, with a one-sentence reason; [docs/duplicates.md](docs/duplicates.md) shows the format.
+12. **Relations (optional):** CI fails when a skill looks like one already listed, or shares its `source`. If both belong in the catalog, add a `relations` list to either file naming the other skill, usually as `alternative_to`, with a one-sentence reason. Relations also record skills that go well together (`pairs_with`), replace (`replaces`) or need (`requires`) another; [docs/relations.md](docs/relations.md) shows the format, and `python3 scripts/related.py <name>` suggests candidates.
 
 ## Collections, registries & plugin rows
 

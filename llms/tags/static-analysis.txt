@@ -2,4 +2,4 @@
 
 1 skill:
 
-- [semgrep](https://raw.githubusercontent.com/trailofbits/skills/main/plugins/static-analysis/skills/semgrep/SKILL.md): Authors and refines Semgrep static-analysis rules. Category: 🔒 Security. Tags: static-analysis, vulnerabilities. Maturity: stable. Install: `npx skills add trailofbits/skills --skill semgrep`
+- [semgrep](https://raw.githubusercontent.com/trailofbits/skills/main/plugins/static-analysis/skills/semgrep/SKILL.md): Authors and refines Semgrep static-analysis rules. Category: 🔒 Security. Tags: static-analysis, vulnerabilities. Maturity: stable. Goes well with: differential-review. Install: `npx skills add trailofbits/skills --skill semgrep`

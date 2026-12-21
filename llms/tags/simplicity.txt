@@ -2,5 +2,5 @@
 
 2 skills:
 
-- [karpathy-guidelines](https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/skills/karpathy-guidelines/SKILL.md): Behavioral guardrails against common LLM coding mistakes: overcomplication, non-surgical edits. Category: 🛠️ Engineering Workflow. Tags: guardrails, simplicity. Maturity: stable. Install: `npx skills add forrestchang/andrej-karpathy-skills --skill karpathy-guidelines`
-- [ponytail-lite](https://github.com/ilindaniel/ponytail-lite): Single AGENTS.md that stops agents over-engineering — think like a lazy senior dev. Lite, plugin-free fork of ponytail. Category: 🛠️ Engineering Workflow. Tags: guardrails, simplicity, agents-md. Maturity: stable.
+- [karpathy-guidelines](https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/skills/karpathy-guidelines/SKILL.md): Behavioral guardrails against common LLM coding mistakes: overcomplication, non-surgical edits. Category: 🛠️ Engineering Workflow. Tags: guardrails, simplicity. Maturity: stable. Alternatives: ponytail-lite. Install: `npx skills add forrestchang/andrej-karpathy-skills --skill karpathy-guidelines`
+- [ponytail-lite](https://github.com/ilindaniel/ponytail-lite): Single AGENTS.md that stops agents over-engineering — think like a lazy senior dev. Lite, plugin-free fork of ponytail. Category: 🛠️ Engineering Workflow. Tags: guardrails, simplicity, agents-md. Maturity: stable. Alternatives: karpathy-guidelines.
