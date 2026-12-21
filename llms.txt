@@ -2,9 +2,26 @@
 
 > A curated, graded catalog of agent skills (SKILL.md) for Claude Code, Codex, Gemini CLI, Copilot CLI and other Agent Skills clients. Each skill has a category, tags, maturity, token cost and an install command.
 
-The catalog has 40 skills under 68 tags. To find skills for a request, pick the 3 to 5 tags below closest to it in meaning and read each one's file at `https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/tags/<tag>.txt`. Skills found under several of the tags you picked are the strongest matches. A tag with more than 100 skills has a file that lists the other tags its skills carry: follow the one closest to the request. If nothing fits, try a few neighbouring tags.
+The catalog has 59 skills under 87 tags. To find skills for a request, pick the 3 to 5 tags below closest to it in meaning and read each one's file at `https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/tags/<tag>.txt`. Skills found under several of the tags you picked are the strongest matches. A tag with more than 100 skills has a file that lists the other tags its skills carry: follow the one closest to the request. If nothing fits, try a few neighbouring tags.
 
 Every field of every skill is in [index.json](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/index.json). Install a skill with the `npx skills add` command shown next to it.
+
+## Starter kits
+
+A kit is a curated set of skills for one kind of work, with every install command. For a broad request (setting up for frontend work, say), read the closest kit's file before the tags.
+
+- [Backend](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/backend.txt): Server-side work in any language: API design, auth, Postgres, local services, messaging and observability. 6 skills, ~360 tokens always on.
+- [Backend: Go](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/backend-go.txt): Go backends: idiomatic Go, HTTP services and database access, on top of the Backend kit. 9 skills, ~520 tokens always on.
+- [Backend: Java](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/backend-java.txt): Java backends with Spring Boot, Hibernate and Spring Security, on top of the Backend kit. 9 skills, ~540 tokens always on.
+- [Backend: Node](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/backend-node.txt): Node.js backends in TypeScript with NestJS or Fastify and Prisma, on top of the Backend kit. 9 skills, ~530 tokens always on.
+- [Backend: Python](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/backend-python.txt): Python backends with FastAPI or Django, on top of the Backend kit. 9 skills, ~460 tokens always on.
+- [Backend: Rust](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/backend-rust.txt): Rust backends with Tokio, Axum and SQLx, on top of the Backend kit. 9 skills, ~520 tokens always on.
+- [DevOps](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/devops.txt): Containers, CI pipelines and infrastructure as code. 3 skills, ~140 tokens always on.
+- [Frontend](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/frontend.txt): Design, build, review and test web interfaces. 5 skills, ~220 tokens always on.
+- [Office documents](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/office-documents.txt): Create, edit and read Word, PDF, PowerPoint and Excel files. 4 skills, ~610 tokens always on.
+- [Plan, test and debug](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/plan-test-debug.txt): Plan work before coding, build it test-first, debug by finding the cause, and hand tasks to subagents. 6 skills, ~140 tokens always on.
+- [Security review](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/security-review.txt): Review code changes for vulnerabilities, by reading the diff and with static analysis. 2 skills, ~240 tokens always on.
+- [Skill authoring](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/skill-authoring.txt): Find an existing agent skill, or write and test a new one. 4 skills, ~170 tokens always on.
 
 ## Tags
 
@@ -12,15 +29,18 @@ Every field of every skill is in [index.json](https://raw.githubusercontent.com/
 - agents-md: 1
 - android: 1
 - animation: 1
-- api: 1
+- api: 10
 - artifacts: 2
+- async: 2
+- auth: 3
 - authoring: 2
+- axum: 1
 - branding: 1
 - browser-automation: 2
 - ci-cd: 1
 - citations: 2
 - cli: 1
-- code-review: 4
+- code-review: 6
 - communication: 1
 - containers: 1
 - css: 1
@@ -30,38 +50,54 @@ Every field of every skill is in [index.json](https://raw.githubusercontent.com/
 - design-docs: 2
 - design-system: 1
 - discovery: 1
+- django: 1
 - docker: 1
 - documentation: 1
 - e2e-testing: 1
+- fastapi: 1
+- fastify: 1
 - forms: 1
 - frontend: 4
 - github-actions: 1
+- go: 3
+- graphql: 1
 - guardrails: 4
 - images: 1
 - infrastructure-as-code: 1
 - ios: 1
+- java: 3
 - knowledge-base: 1
 - literature-review: 1
+- logging: 2
 - mcp: 1
+- migrations: 2
+- nestjs: 1
+- nodejs: 3
+- observability: 2
 - obsidian: 1
 - office-files: 4
+- orm: 3
 - output-style: 1
 - parallel-work: 1
 - pdf: 1
-- performance: 2
+- performance: 4
 - planning: 4
 - playwright: 2
-- postgres: 1
+- postgres: 4
 - presentations: 1
-- python: 1
+- prisma: 1
+- python: 4
+- queues: 1
 - react: 2
 - requirements: 1
+- rust: 3
 - simplicity: 2
 - skills: 3
 - slack: 1
 - slides: 1
 - spreadsheets: 1
-- sql: 1
+- spring: 2
+- sql: 6
 - static-analysis: 1
 - subagents: 2
 - swiftui: 1
@@ -69,7 +105,7 @@ Every field of every skill is in [index.json](https://raw.githubusercontent.com/
 - tdd: 2
 - terraform: 1
 - tokens: 1
-- typescript: 1
+- typescript: 4
 - ui-design: 2
 - unit-testing: 1
 - vulnerabilities: 2

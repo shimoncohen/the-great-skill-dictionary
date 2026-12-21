@@ -23,5 +23,8 @@
     "label": "trailofbits/skills",
     "url": "https://github.com/trailofbits/skills/tree/main/plugins/static-analysis/skills/semgrep"
   },
-  "source": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/static-analysis/skills/semgrep/SKILL.md"
+  "source": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/static-analysis/skills/semgrep/SKILL.md",
+  "kits": [
+    "security-review"
+  ]
 }

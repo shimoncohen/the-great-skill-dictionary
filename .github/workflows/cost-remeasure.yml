@@ -1,4 +1,4 @@
-name: Monthly re-measure (costs + last edit)
+name: Monthly re-measure (costs + last edit) and starter kit review
 on:
   schedule:
     - cron: "17 4 1 * *"   # 04:17 UTC on the 1st of each month
@@ -7,12 +7,15 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 jobs:
   remeasure:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          fetch-depth: 0  # the kit review dates each skill by the commit that added it
 
       - name: Run tests
         run: python3 -m unittest tests.test_dictionary
@@ -42,3 +45,22 @@ jobs:
             llms.txt
             llms/
             skills/
+
+      - name: Keep the starter kit review issue current
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="Starter kits to review"
+          python3 scripts/kits.py review --date "$(date -u +%Y-%m)" > /tmp/kit-review.md
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
+            --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)
+          if [ -s /tmp/kit-review.md ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file /tmp/kit-review.md
+            else
+              gh issue create --title "$title" --body-file /tmp/kit-review.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "Every starter kit is reviewed and has no new fitting skills."
+          fi

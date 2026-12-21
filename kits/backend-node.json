@@ -1,0 +1,13 @@
+{
+  "name": "backend-node",
+  "title": "Backend: Node",
+  "description": "Node.js backends in TypeScript with NestJS or Fastify and Prisma, on top of the Backend kit.",
+  "tags": [
+    "nodejs",
+    "nestjs",
+    "fastify",
+    "prisma"
+  ],
+  "reviewed": "2026-12",
+  "extends": "backend"
+}

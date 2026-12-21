@@ -1,0 +1,10 @@
+{
+  "name": "security-review",
+  "title": "Security review",
+  "description": "Review code changes for vulnerabilities, by reading the diff and with static analysis.",
+  "tags": [
+    "vulnerabilities",
+    "static-analysis"
+  ],
+  "reviewed": "2026-12"
+}

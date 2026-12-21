@@ -1,4 +1,4 @@
-# Skill catalog: data files, tags, search, duplicate check and related skills
+# Skill catalog: data files, tags, search, duplicate check, related skills and starter kits
 
 - [TLDR](#tldr)
 - [First questions](#first-questions)
@@ -9,7 +9,8 @@
   - [3. Search for agents and people](#3-search-for-agents-and-people)
   - [4. Duplicate check in CI](#4-duplicate-check-in-ci)
   - [5. Related skills and a graph](#5-related-skills-and-a-graph)
-  - [6. Later](#6-later)
+  - [6. Starter kits](#6-starter-kits)
+  - [7. Later](#7-later)
 - [Changes to the original design](#changes-to-the-original-design)
 - [Open questions](#open-questions)
 
@@ -18,7 +19,7 @@
 The README tables become generated output. Each skill lives in `skills/<name>.json` with its existing fields
 (category, trigger, agents, cost, maturity, license, last edit, repo) plus, in later phases, tags and related skills.
 That one change makes the rest cheap: a machine-readable index for agents, a tag vocabulary checked in CI, a blocking
-duplicate check on PRs, and a graph of related skills.
+duplicate check on PRs, a graph of related skills, and starter kits that keep themselves current.
 
 Install and broad search reuse Vercel's skills CLI and skills.sh instead of building our own. Each phase is
 its own PR.
@@ -47,6 +48,7 @@ its own PR.
 | Duplicates | Blocking: CI fails on a shared `source`, and on any pair scoring 0.5 or more (TF-IDF cosine) unless one of the two files declares a relation (any kind, see related skills below) with a one-sentence reason. The spec's first 0.9 block and 0.6 warning would have caught none of three real copies (0.55 to 0.77). |
 | Search surface | `index.json`, the llms files, a `find` command and a bundled skill. Agents pick skills by reading the catalog, not by `find`'s word matching: the tag list in `llms.txt`, then the files of the 3 to 5 tags that fit. A tag file over 100 skills splits by a second tag, so no file grows with the catalog. No hosted site, MCP server or embedding index for now. |
 | Grading | The Maturity column stays as is. |
+| Starter kits | `kits/<name>.json` holds a kit's title, description, tags and `reviewed` month; each skill lists its kits, filled in automatically from tag matches when a submission becomes a PR. CI keeps kits valid, and a monthly issue lists kits due for review. |
 | skills.sh | Linked, not called: each skill with a `SKILL.md` links to its skills.sh page, which shows live installs and security audits. Stored install counts changed one of 78 test searches, so they were not worth a monthly sweep. |
 
 ## Phases
@@ -103,9 +105,55 @@ unreadable at scale. `scripts/related.py` suggests relations from shared tags, w
 submission workflow comments them on new PRs without blocking. Relations for the skills already listed were proposed
 from that list and the skills' own `SKILL.md` text, and approved by the maintainer.
 
-### 6. Later
+### 6. Starter kits
 
-Starter kits (sets of skills for a use case). A GitHub Pages site and the Agent Skills well-known discovery index stay
+A kit is a set of skills for one use case, such as frontend or backend work, with its total cost. Existing bundles
+cover one publisher each: `npx skills add owner/repo` installs one repository's skills, and a Claude Code plugin ships
+one author's skills. A kit crosses publishers and is graded like the rest of the catalog.
+
+**Data.** `kits/<name>.json` holds `name`, `title`, `description`, `tags` (from `tags.json`), `reviewed` (a month,
+such as `2026-12`) and an optional `extends` (another kit's name). Membership lives on the skill, like its category: an
+optional `kits` list in `skills/<name>.json`. A skill fits a kit when it shares one of the kit's tags; for a kit that
+extends another, it must also share a tag with the parent, so `python` alone does not put a notebook skill in a Python
+backend kit.
+
+**Staying current.** Kits go stale in four ways, and each has an answer:
+
+| How a kit goes stale | What keeps it current |
+| --- | --- |
+| Its skills' costs change | Totals are computed by `generate`, so the monthly re-measure updates them. |
+| A skill in it is archived or replaced | CI fails and names the replacement when a `replaces` relation exists. |
+| A fitting skill is added to the catalog | A submission PR gets `kits` filled in from the kits that share a tag with it, so it joins on merge. |
+| Nobody has looked at it in a while | The monthly workflow keeps one issue, "Starter kits to review", listing kits reviewed 6 or more months ago and fitting skills added since. Bumping `reviewed` clears a kit. |
+
+The automatic fill skips a kit when the skill is an `alternative_to` a skill already in it, or when it would push the
+kit over the budget, and the PR comment says which and why. The maintainer can change `kits` before merging.
+
+**Checks** (`generate --check`): a skill names an unknown kit; a kit uses a tag outside `tags.json`; a kit has no
+skills; a kit holds two skills that are `alternative_to` each other; a kit's always-on total is over 1,000 tokens;
+a kit holds a skill that `requires` one outside it; a kit holds an archived skill; a kit extends an unknown kit, itself, or a kit that extends another.
+
+**Outputs.** A "Starter kits" README section after "Installing skills" (one row per kit: title, skills, always-on
+and invoke totals). A kit list in `llms.txt` linking `llms/kits/<kit>.txt`, which holds the kit's description and each
+skill's tag-file line with its install command. A top-level `kits` list in `index.json`. The `find-in-dictionary`
+skill offers a kit first for a broad request. Code lives in a new `scripts/kits.py`, since `dictionary.py` is
+already over 400 lines.
+
+**Extending kits.** A language kit, such as Backend: Python, `extends` the language-neutral Backend kit. Its outputs
+list the parent's skills first, its install commands cover both, and its totals and budget count both. A kit may
+extend one kit that extends nothing, so chains stay one level deep. A language kit is added once it has 3 skills of
+its own.
+
+**First kits:** Frontend, Plan test debug, Security review, Office documents, Skill authoring, DevOps, Backend, and
+Backend: Python, Java, Go, Node and Rust. There is no Research kit, because its two skills are alternatives. Backend
+holds language-neutral skills (API design, auth, migrations, Postgres, Docker Compose, observability, messaging);
+each language kit holds 3 skills for its frameworks and data access, such as FastAPI, Django and Python
+observability. This phase adds those backend skills, chosen by the maintainer from researched candidate lists, and a
+Backend category.
+
+### 7. Later
+
+A GitHub Pages site and the Agent Skills well-known discovery index stay
 parked: the index installs only `SKILL.md` and its pinned digests go stale.
 
 ## Changes to the original design
@@ -117,4 +165,5 @@ registries and plugin marketplaces stay hand-edited rows for now.
 ## Open questions
 
 - The 0.5 limit is measured on the catalog and three hand-picked copies, not yet on real submissions.
+- The 1,000-token kit budget and the 6-month review interval are first guesses, to tune once kits are used.
 - Stale submission PR #32 (`slack-gif-creator`) and test issue #31: merge or close.

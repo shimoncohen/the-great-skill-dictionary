@@ -1,0 +1,37 @@
+{
+  "name": "python-observability",
+  "description": "Python observability patterns including structured logging, metrics, and distributed tracing. Use when adding logging, implementing metrics collection, setting up tracing, or debugging production systems",
+  "category": "🖥️ Backend",
+  "tags": [
+    "python",
+    "observability",
+    "logging"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-10-30",
+  "cost": {
+    "invoke": 976,
+    "always_on": 32,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "wshobson/agents",
+    "url": "https://github.com/wshobson/agents/tree/main/plugins/python-development/skills/python-observability"
+  },
+  "source": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/python-development/skills/python-observability/SKILL.md",
+  "relations": [
+    {
+      "skill": "observability",
+      "kind": "pairs_with",
+      "reason": "observability sets what to log, measure and trace in any language; python-observability does it in Python with structlog and correlation IDs."
+    }
+  ],
+  "kits": [
+    "backend-python"
+  ]
+}

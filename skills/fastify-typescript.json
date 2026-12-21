@@ -1,0 +1,31 @@
+{
+  "name": "fastify-typescript",
+  "description": "Guidelines for building high-performance APIs with Fastify and TypeScript, covering validation, Prisma integration, and testing best practices",
+  "category": "🖥️ Backend",
+  "tags": [
+    "typescript",
+    "nodejs",
+    "fastify",
+    "api"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "beta",
+  "license": "Apache-2.0",
+  "last_edit": "2026-10-08",
+  "cost": {
+    "invoke": 1031,
+    "always_on": 23,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "Mindrally/skills",
+    "url": "https://github.com/Mindrally/skills/tree/main/fastify-typescript"
+  },
+  "source": "https://raw.githubusercontent.com/Mindrally/skills/main/fastify-typescript/SKILL.md",
+  "kits": [
+    "backend-node"
+  ]
+}

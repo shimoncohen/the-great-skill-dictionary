@@ -40,24 +40,28 @@ fix is a tag that names what it does (`slides` on `pptx`), not a change to the r
 
 ## Files for agents
 
-`python3 scripts/dictionary.py generate` writes both files from `skills/`, along with the README tables, and CI fails
-when any of them is out of date.
+`python3 scripts/dictionary.py generate` writes these files from `skills/` and `kits/`, along with the README tables,
+and CI fails when any of them is out of date.
 
-- **[index.json](../index.json):** `categories`, `tags` (each tag in use with how many skills carry it) and `skills`.
-  Each skill has every field of its file under `skills/`, `relations` (empty when the file declares none, see
-  [duplicates.md](duplicates.md)), plus `install`: the `npx skills add` command, and
+- **[index.json](../index.json):** `categories`, `tags` (each tag in use with how many skills carry it), `kits` and
+  `skills`. Each kit has its file's fields, `extends` (`null` when it builds on no kit), its `skills` (the parent's
+  first), its `always_on` and `invoke` totals and its `install` commands ([kits.md](kits.md)). Each skill has every
+  field of its file under `skills/`, `relations` (empty when the file declares none, see
+  [duplicates.md](duplicates.md)), `kits` (empty when it is in none), plus `install`: the `npx skills add` command, and
   `skills_sh`: the skill's [skills.sh](https://skills.sh) page, which shows its install count and its security audits
   from skills.sh's partners (Gen Agent Trust Hub, Socket, Snyk and others), each linking to its report. Both are
   `null` when the skill has no `SKILL.md`.
 - **[llms.txt](../llms.txt):** the entry point, in the [llms.txt](https://llmstxt.org/) format. It says how to
-  read the catalog and lists every tag with how many skills carry it, a few tokens per tag.
+  read the catalog, lists the starter kits and lists every tag with how many skills carry it, a few tokens per tag.
+- **`llms/kits/<kit>.txt`:** a starter kit's description, its totals, one line per skill (the parent kit's first) in
+  the tag files' format, and every install command.
 - **`llms/tags/<tag>.txt`:** every skill with that tag, one line each: name, what it does, category, tags, maturity,
   related skills ([relations.md](relations.md)), install command, and a link to its `SKILL.md`. For example [llms/tags/playwright.txt](../llms/tags/playwright.txt).
 - **`llms/tags/<tag>/<other>.txt`:** once a tag has more than 100 skills, its file lists the other tags its skills
   carry with their counts, and each pair gets its own file of the skills carrying both. Skills with no other tag stay
   in the tag's file. Splitting repeats the same way if a pair's file passes 100.
 
-`generate` deletes tag files and folders once no skill needs them. The tag itself stays in
+`generate` deletes tag and kit files and folders once no skill or kit needs them. The tag itself stays in
 [tags.json](../tags.json) for later skills; only tags in use appear in `llms.txt` and `index.json`.
 
 ### How an agent should read them
@@ -66,7 +70,8 @@ when any of them is out of date.
 meaning instead, as long as it reads the skills. No file it reads grows with the catalog, so this holds at thousands
 of skills:
 
-1. Read `llms.txt` and pick the 3 to 5 tags closest in meaning to the request.
+1. Read `llms.txt`. For a broad request, such as setting up for backend work in Go, offer the closest starter kit
+   first. Otherwise, or for what the kit lacks, pick the 3 to 5 tags closest in meaning to the request.
 2. Read those tags' files. Skills found under several of them are the strongest matches.
 3. When a tag's file lists other tags instead of skills, follow the one closest to the request.
 

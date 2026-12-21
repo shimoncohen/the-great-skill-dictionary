@@ -9,6 +9,7 @@
 - [📚 Documentation](#-documentation)
 - [🔍 Research](#-research)
 - [🔒 Security](#-security)
+- [🖥️ Backend](#%EF%B8%8F-backend)
 - [🛠️ Engineering Workflow](#%EF%B8%8F-engineering-workflow)
 - [🤖 Agents & Orchestration](#-agents--orchestration)
 - [🧩 Meta](#-meta)
@@ -81,6 +82,14 @@ graph LR
     differential_review["differential-review"] ---|pairs with| semgrep["semgrep"]
 ```
 
+## 🖥️ Backend
+
+```mermaid
+graph LR
+    python_observability["python-observability"] ---|pairs with| observability["observability"]
+    rc_axum["rc-axum"] ---|pairs with| rc_sqlx["rc-sqlx"]
+```
+
 ## 🛠️ Engineering Workflow
 
 ```mermaid
@@ -106,6 +115,7 @@ graph LR
     find_skills["find-skills"] ---|pairs with| skill_creator["skill-creator"]
     skill_creator["skill-creator"] ---|pairs with| writing_skills["writing-skills"]
     writing_skills["writing-skills"] -->|requires| test_driven_development["test-driven-development"]
+    writing_skills["writing-skills"] ---|pairs with| find_skills["find-skills"]
 ```
 
 ## 🧪 Testing

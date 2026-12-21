@@ -12,6 +12,7 @@
     "🔌 API & Integration",
     "🔍 Research",
     "🔒 Security",
+    "🖥️ Backend",
     "🛠️ Engineering Workflow",
     "🤖 Agents & Orchestration",
     "🧠 Memory & Knowledge",
@@ -24,15 +25,18 @@
     "agents-md": 1,
     "android": 1,
     "animation": 1,
-    "api": 1,
+    "api": 10,
     "artifacts": 2,
+    "async": 2,
+    "auth": 3,
     "authoring": 2,
+    "axum": 1,
     "branding": 1,
     "browser-automation": 2,
     "ci-cd": 1,
     "citations": 2,
     "cli": 1,
-    "code-review": 4,
+    "code-review": 6,
     "communication": 1,
     "containers": 1,
     "css": 1,
@@ -42,38 +46,54 @@
     "design-docs": 2,
     "design-system": 1,
     "discovery": 1,
+    "django": 1,
     "docker": 1,
     "documentation": 1,
     "e2e-testing": 1,
+    "fastapi": 1,
+    "fastify": 1,
     "forms": 1,
     "frontend": 4,
     "github-actions": 1,
+    "go": 3,
+    "graphql": 1,
     "guardrails": 4,
     "images": 1,
     "infrastructure-as-code": 1,
     "ios": 1,
+    "java": 3,
     "knowledge-base": 1,
     "literature-review": 1,
+    "logging": 2,
     "mcp": 1,
+    "migrations": 2,
+    "nestjs": 1,
+    "nodejs": 3,
+    "observability": 2,
     "obsidian": 1,
     "office-files": 4,
+    "orm": 3,
     "output-style": 1,
     "parallel-work": 1,
     "pdf": 1,
-    "performance": 2,
+    "performance": 4,
     "planning": 4,
     "playwright": 2,
-    "postgres": 1,
+    "postgres": 4,
     "presentations": 1,
-    "python": 1,
+    "prisma": 1,
+    "python": 4,
+    "queues": 1,
     "react": 2,
     "requirements": 1,
+    "rust": 3,
     "simplicity": 2,
     "skills": 3,
     "slack": 1,
     "slides": 1,
     "spreadsheets": 1,
-    "sql": 1,
+    "spring": 2,
+    "sql": 6,
     "static-analysis": 1,
     "subagents": 2,
     "swiftui": 1,
@@ -81,7 +101,7 @@
     "tdd": 2,
     "terraform": 1,
     "tokens": 1,
-    "typescript": 1,
+    "typescript": 4,
     "ui-design": 2,
     "unit-testing": 1,
     "vulnerabilities": 2,
@@ -89,6 +109,375 @@
     "word": 1,
     "writing": 4
   },
+  "kits": [
+    {
+      "name": "backend",
+      "title": "Backend",
+      "description": "Server-side work in any language: API design, auth, Postgres, local services, messaging and observability.",
+      "tags": [
+        "api",
+        "auth",
+        "sql",
+        "postgres",
+        "migrations",
+        "observability",
+        "queues"
+      ],
+      "extends": null,
+      "reviewed": "2026-12",
+      "skills": [
+        "api-design-principles",
+        "auth-implementation-patterns",
+        "docker-compose-patterns",
+        "external-integrations-and-messaging",
+        "observability",
+        "supabase-postgres-best-practices"
+      ],
+      "always_on": 356,
+      "invoke": 4519,
+      "install": [
+        "npx skills add wshobson/agents --skill api-design-principles",
+        "npx skills add wshobson/agents --skill auth-implementation-patterns",
+        "npx skills add docker/skills --skill docker-compose-patterns",
+        "npx skills add sivaprasadreddy/sivalabs-agent-skills --skill external-integrations-and-messaging",
+        "npx skills add sivaprasadreddy/sivalabs-agent-skills --skill observability",
+        "npx skills add supabase/agent-skills --skill supabase-postgres-best-practices"
+      ]
+    },
+    {
+      "name": "backend-go",
+      "title": "Backend: Go",
+      "description": "Go backends: idiomatic Go, HTTP services and database access, on top of the Backend kit.",
+      "tags": [
+        "go"
+      ],
+      "extends": "backend",
+      "reviewed": "2026-12",
+      "skills": [
+        "api-design-principles",
+        "auth-implementation-patterns",
+        "docker-compose-patterns",
+        "external-integrations-and-messaging",
+        "observability",
+        "supabase-postgres-best-practices",
+        "go",
+        "golang-api-server",
+        "golang-database"
+      ],
+      "always_on": 516,
+      "invoke": 10672,
+      "install": [
+        "npx skills add wshobson/agents --skill api-design-principles",
+        "npx skills add wshobson/agents --skill auth-implementation-patterns",
+        "npx skills add docker/skills --skill docker-compose-patterns",
+        "npx skills add sivaprasadreddy/sivalabs-agent-skills --skill external-integrations-and-messaging",
+        "npx skills add sivaprasadreddy/sivalabs-agent-skills --skill observability",
+        "npx skills add supabase/agent-skills --skill supabase-postgres-best-practices",
+        "npx skills add spf13/go-skills --skill go",
+        "npx skills add HoangNguyen0403/agent-skills-standard --skill golang-api-server",
+        "npx skills add HoangNguyen0403/agent-skills-standard --skill golang-database"
+      ]
+    },
+    {
+      "name": "backend-java",
+      "title": "Backend: Java",
+      "description": "Java backends with Spring Boot, Hibernate and Spring Security, on top of the Backend kit.",
+      "tags": [
+        "java",
+        "spring"
+      ],
+      "extends": "backend",
+      "reviewed": "2026-12",
+      "skills": [
+        "api-design-principles",
+        "auth-implementation-patterns",
+        "docker-compose-patterns",
+        "external-integrations-and-messaging",
+        "observability",
+        "supabase-postgres-best-practices",
+        "java-hibernate-jpa",
+        "java-springboot",
+        "spring-security"
+      ],
+      "always_on": 535,
+      "invoke": 6997,
+      "install": [
+        "npx skills add wshobson/agents --skill api-design-principles",
+        "npx skills add wshobson/agents --skill auth-implementation-patterns",
+        "npx skills add docker/skills --skill docker-compose-patterns",
+        "npx skills add sivaprasadreddy/sivalabs-agent-skills --skill external-integrations-and-messaging",
+        "npx skills add sivaprasadreddy/sivalabs-agent-skills --skill observability",
+        "npx skills add supabase/agent-skills --skill supabase-postgres-best-practices",
+        "npx skills add github/awesome-copilot --skill java-hibernate-jpa",
+        "npx skills add github/awesome-copilot --skill java-springboot",
+        "npx skills add github/awesome-copilot --skill spring-security"
+      ]
+    },
+    {
+      "name": "backend-node",
+      "title": "Backend: Node",
+      "description": "Node.js backends in TypeScript with NestJS or Fastify and Prisma, on top of the Backend kit.",
+      "tags": [
+        "nodejs",
+        "nestjs",
+        "fastify",
+        "prisma"
+      ],
+      "extends": "backend",
+      "reviewed": "2026-12",
+      "skills": [
+        "api-design-principles",
+        "auth-implementation-patterns",
+        "docker-compose-patterns",
+        "external-integrations-and-messaging",
+        "observability",
+        "supabase-postgres-best-practices",
+        "fastify-typescript",
+        "nestjs-expert",
+        "prisma-patterns"
+      ],
+      "always_on": 530,
+      "invoke": 9617,
+      "install": [
+        "npx skills add wshobson/agents --skill api-design-principles",
+        "npx skills add wshobson/agents --skill auth-implementation-patterns",
+        "npx skills add docker/skills --skill docker-compose-patterns",
+        "npx skills add sivaprasadreddy/sivalabs-agent-skills --skill external-integrations-and-messaging",
+        "npx skills add sivaprasadreddy/sivalabs-agent-skills --skill observability",
+        "npx skills add supabase/agent-skills --skill supabase-postgres-best-practices",
+        "npx skills add Mindrally/skills --skill fastify-typescript",
+        "npx skills add jeffallan/claude-skills --skill nestjs-expert",
+        "npx skills add affaan-m/everything-claude-code --skill prisma-patterns"
+      ]
+    },
+    {
+      "name": "backend-python",
+      "title": "Backend: Python",
+      "description": "Python backends with FastAPI or Django, on top of the Backend kit.",
+      "tags": [
+        "python",
+        "fastapi",
+        "django"
+      ],
+      "extends": "backend",
+      "reviewed": "2026-12",
+      "skills": [
+        "api-design-principles",
+        "auth-implementation-patterns",
+        "docker-compose-patterns",
+        "external-integrations-and-messaging",
+        "observability",
+        "supabase-postgres-best-practices",
+        "django-perf-review",
+        "fastapi-templates",
+        "python-observability"
+      ],
+      "always_on": 464,
+      "invoke": 8173,
+      "install": [
+        "npx skills add wshobson/agents --skill api-design-principles",
+        "npx skills add wshobson/agents --skill auth-implementation-patterns",
+        "npx skills add docker/skills --skill docker-compose-patterns",
+        "npx skills add sivaprasadreddy/sivalabs-agent-skills --skill external-integrations-and-messaging",
+        "npx skills add sivaprasadreddy/sivalabs-agent-skills --skill observability",
+        "npx skills add supabase/agent-skills --skill supabase-postgres-best-practices",
+        "npx skills add getsentry/skills --skill django-perf-review",
+        "npx skills add wshobson/agents --skill fastapi-templates",
+        "npx skills add wshobson/agents --skill python-observability"
+      ]
+    },
+    {
+      "name": "backend-rust",
+      "title": "Backend: Rust",
+      "description": "Rust backends with Tokio, Axum and SQLx, on top of the Backend kit.",
+      "tags": [
+        "rust",
+        "axum"
+      ],
+      "extends": "backend",
+      "reviewed": "2026-12",
+      "skills": [
+        "api-design-principles",
+        "auth-implementation-patterns",
+        "docker-compose-patterns",
+        "external-integrations-and-messaging",
+        "observability",
+        "supabase-postgres-best-practices",
+        "rc-axum",
+        "rc-sqlx",
+        "rust-async-patterns"
+      ],
+      "always_on": 516,
+      "invoke": 6136,
+      "install": [
+        "npx skills add wshobson/agents --skill api-design-principles",
+        "npx skills add wshobson/agents --skill auth-implementation-patterns",
+        "npx skills add docker/skills --skill docker-compose-patterns",
+        "npx skills add sivaprasadreddy/sivalabs-agent-skills --skill external-integrations-and-messaging",
+        "npx skills add sivaprasadreddy/sivalabs-agent-skills --skill observability",
+        "npx skills add supabase/agent-skills --skill supabase-postgres-best-practices",
+        "npx skills add rodolfochicone/rc-project --skill rc-axum",
+        "npx skills add rodolfochicone/rc-project --skill rc-sqlx",
+        "npx skills add wshobson/agents --skill rust-async-patterns"
+      ]
+    },
+    {
+      "name": "devops",
+      "title": "DevOps",
+      "description": "Containers, CI pipelines and infrastructure as code.",
+      "tags": [
+        "docker",
+        "ci-cd",
+        "infrastructure-as-code"
+      ],
+      "extends": null,
+      "reviewed": "2026-12",
+      "skills": [
+        "docker-compose-patterns",
+        "github-actions-templates",
+        "terraform-style-guide"
+      ],
+      "always_on": 135,
+      "invoke": 3940,
+      "install": [
+        "npx skills add docker/skills --skill docker-compose-patterns",
+        "npx skills add wshobson/agents --skill github-actions-templates",
+        "npx skills add hashicorp/agent-skills --skill terraform-style-guide"
+      ]
+    },
+    {
+      "name": "frontend",
+      "title": "Frontend",
+      "description": "Design, build, review and test web interfaces.",
+      "tags": [
+        "frontend",
+        "ui-design",
+        "react",
+        "accessibility",
+        "css"
+      ],
+      "extends": null,
+      "reviewed": "2026-12",
+      "skills": [
+        "frontend-design",
+        "vercel-react-best-practices",
+        "web-artifacts-builder",
+        "web-design-guidelines",
+        "webapp-testing"
+      ],
+      "always_on": 220,
+      "invoke": 4760,
+      "install": [
+        "npx skills add anthropics/skills --skill frontend-design",
+        "npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices",
+        "npx skills add anthropics/skills --skill web-artifacts-builder",
+        "npx skills add vercel-labs/agent-skills --skill web-design-guidelines",
+        "npx skills add anthropics/skills --skill webapp-testing"
+      ]
+    },
+    {
+      "name": "office-documents",
+      "title": "Office documents",
+      "description": "Create, edit and read Word, PDF, PowerPoint and Excel files.",
+      "tags": [
+        "office-files"
+      ],
+      "extends": null,
+      "reviewed": "2026-12",
+      "skills": [
+        "docx",
+        "pdf",
+        "pptx",
+        "xlsx"
+      ],
+      "always_on": 610,
+      "invoke": 10200,
+      "install": [
+        "npx skills add anthropics/skills --skill docx",
+        "npx skills add anthropics/skills --skill pdf",
+        "npx skills add anthropics/skills --skill pptx",
+        "npx skills add anthropics/skills --skill xlsx"
+      ]
+    },
+    {
+      "name": "plan-test-debug",
+      "title": "Plan, test and debug",
+      "description": "Plan work before coding, build it test-first, debug by finding the cause, and hand tasks to subagents.",
+      "tags": [
+        "planning",
+        "design-docs",
+        "tdd",
+        "debugging",
+        "subagents"
+      ],
+      "extends": null,
+      "reviewed": "2026-12",
+      "skills": [
+        "brainstorming",
+        "dispatching-parallel-agents",
+        "subagent-driven-development",
+        "systematic-debugging",
+        "test-driven-development",
+        "writing-plans"
+      ],
+      "always_on": 140,
+      "invoke": 14330,
+      "install": [
+        "npx skills add obra/superpowers --skill brainstorming",
+        "npx skills add obra/superpowers --skill dispatching-parallel-agents",
+        "npx skills add obra/superpowers --skill subagent-driven-development",
+        "npx skills add obra/superpowers --skill systematic-debugging",
+        "npx skills add obra/superpowers --skill test-driven-development",
+        "npx skills add obra/superpowers --skill writing-plans"
+      ]
+    },
+    {
+      "name": "security-review",
+      "title": "Security review",
+      "description": "Review code changes for vulnerabilities, by reading the diff and with static analysis.",
+      "tags": [
+        "vulnerabilities",
+        "static-analysis"
+      ],
+      "extends": null,
+      "reviewed": "2026-12",
+      "skills": [
+        "differential-review",
+        "semgrep"
+      ],
+      "always_on": 240,
+      "invoke": 4200,
+      "install": [
+        "npx skills add trailofbits/skills --skill differential-review",
+        "npx skills add trailofbits/skills --skill semgrep"
+      ]
+    },
+    {
+      "name": "skill-authoring",
+      "title": "Skill authoring",
+      "description": "Find an existing agent skill, or write and test a new one.",
+      "tags": [
+        "skills",
+        "authoring"
+      ],
+      "extends": null,
+      "reviewed": "2026-12",
+      "skills": [
+        "find-skills",
+        "skill-creator",
+        "test-driven-development",
+        "writing-skills"
+      ],
+      "always_on": 170,
+      "invoke": 12900,
+      "install": [
+        "npx skills add vercel-labs/skills --skill find-skills",
+        "npx skills add anthropics/skills --skill skill-creator",
+        "npx skills add obra/superpowers --skill test-driven-development",
+        "npx skills add obra/superpowers --skill writing-skills"
+      ]
+    }
+  ],
   "skills": [
     {
       "name": "agent-browser",
@@ -121,6 +510,7 @@
           "reason": "Vercel's agent-browser is a browser CLI made for agents; Microsoft's playwright-cli drives Playwright for tests and automation."
         }
       ],
+      "kits": [],
       "install": "npx skills add vercel-labs/agent-browser --skill agent-browser",
       "skills_sh": "https://skills.sh/vercel-labs/agent-browser/agent-browser"
     },
@@ -151,8 +541,73 @@
       },
       "source": "https://raw.githubusercontent.com/android/skills/main/devtools/android-cli/SKILL.md",
       "relations": [],
+      "kits": [],
       "install": "npx skills add android/skills --skill android-cli",
       "skills_sh": "https://skills.sh/android/skills/android-cli"
+    },
+    {
+      "name": "api-design-principles",
+      "description": "Master REST and GraphQL API design principles to build intuitive, scalable, and maintainable APIs that delight developers. Use when designing new APIs, reviewing API specifications, or establishing API design standards",
+      "category": "🖥️ Backend",
+      "tags": [
+        "api",
+        "graphql"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "stable",
+      "license": "MIT",
+      "last_edit": "2026-10-30",
+      "cost": {
+        "invoke": 627,
+        "always_on": 40,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "wshobson/agents",
+        "url": "https://github.com/wshobson/agents/tree/main/plugins/backend-development/skills/api-design-principles"
+      },
+      "source": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/backend-development/skills/api-design-principles/SKILL.md",
+      "relations": [],
+      "kits": [
+        "backend"
+      ],
+      "install": "npx skills add wshobson/agents --skill api-design-principles",
+      "skills_sh": "https://skills.sh/wshobson/agents/api-design-principles"
+    },
+    {
+      "name": "auth-implementation-patterns",
+      "description": "Master authentication and authorization patterns including JWT, OAuth2, session management, and RBAC to build secure, scalable access control systems. Use when implementing auth systems, securing APIs, or debugging security issues",
+      "category": "🖥️ Backend",
+      "tags": [
+        "auth",
+        "api"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "stable",
+      "license": "MIT",
+      "last_edit": "2026-10-30",
+      "cost": {
+        "invoke": 460,
+        "always_on": 40,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "wshobson/agents",
+        "url": "https://github.com/wshobson/agents/tree/main/plugins/developer-essentials/skills/auth-implementation-patterns"
+      },
+      "source": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/developer-essentials/skills/auth-implementation-patterns/SKILL.md",
+      "relations": [],
+      "kits": [
+        "backend"
+      ],
+      "install": "npx skills add wshobson/agents --skill auth-implementation-patterns",
+      "skills_sh": "https://skills.sh/wshobson/agents/auth-implementation-patterns"
     },
     {
       "name": "brainstorming",
@@ -186,6 +641,9 @@
           "kind": "requires",
           "reason": "brainstorming ends by handing the approved design to writing-plans."
         }
+      ],
+      "kits": [
+        "plan-test-debug"
       ],
       "install": "npx skills add obra/superpowers --skill brainstorming",
       "skills_sh": "https://skills.sh/obra/superpowers/brainstorming"
@@ -223,6 +681,7 @@
           "reason": "web-artifacts-builder builds claude.ai artifacts; brand-guidelines applies Anthropic's colours and typography to them."
         }
       ],
+      "kits": [],
       "install": "npx skills add anthropics/skills --skill brand-guidelines",
       "skills_sh": "https://skills.sh/anthropics/skills/brand-guidelines"
     },
@@ -252,6 +711,7 @@
       },
       "source": "https://raw.githubusercontent.com/JuliusBrussee/caveman/main/skills/caveman/SKILL.md",
       "relations": [],
+      "kits": [],
       "install": "npx skills add JuliusBrussee/caveman --skill caveman",
       "skills_sh": "https://skills.sh/juliusbrussee/caveman/caveman"
     },
@@ -289,6 +749,7 @@
           "reason": "Both write cited research: deep-research searches the open web, literature-review searches academic databases."
         }
       ],
+      "kits": [],
       "install": "npx skills add affaan-m/ECC --skill deep-research",
       "skills_sh": "https://skills.sh/affaan-m/ecc/deep-research"
     },
@@ -325,6 +786,9 @@
           "reason": "differential-review finds a vulnerability in a change; semgrep turns that pattern into a rule that catches it next time."
         }
       ],
+      "kits": [
+        "security-review"
+      ],
       "install": "npx skills add trailofbits/skills --skill differential-review",
       "skills_sh": "https://skills.sh/trailofbits/skills/differential-review"
     },
@@ -357,8 +821,47 @@
       },
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/dispatching-parallel-agents/SKILL.md",
       "relations": [],
+      "kits": [
+        "plan-test-debug"
+      ],
       "install": "npx skills add obra/superpowers --skill dispatching-parallel-agents",
       "skills_sh": "https://skills.sh/obra/superpowers/dispatching-parallel-agents"
+    },
+    {
+      "name": "django-perf-review",
+      "description": "Django performance code review. Use when asked to \"review Django performance\", \"find N+1 queries\", \"optimize Django\", \"check queryset performance\", \"database performance\", \"Django ORM issues\", or audit Django code for performance problems",
+      "category": "🖥️ Backend",
+      "tags": [
+        "python",
+        "django",
+        "performance",
+        "code-review",
+        "sql",
+        "orm"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "stable",
+      "license": "Apache-2.0",
+      "last_edit": "2026-09-28",
+      "cost": {
+        "invoke": 2059,
+        "always_on": 42,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "getsentry/skills",
+        "url": "https://github.com/getsentry/skills/tree/main/skills/django-perf-review"
+      },
+      "source": "https://raw.githubusercontent.com/getsentry/skills/main/skills/django-perf-review/SKILL.md",
+      "relations": [],
+      "kits": [
+        "backend-python"
+      ],
+      "install": "npx skills add getsentry/skills --skill django-perf-review",
+      "skills_sh": "https://skills.sh/getsentry/skills/django-perf-review"
     },
     {
       "name": "doc-coauthoring",
@@ -393,6 +896,7 @@
           "reason": "doc-coauthoring shapes the content; docx produces it as a Word file."
         }
       ],
+      "kits": [],
       "install": "npx skills add anthropics/skills --skill doc-coauthoring",
       "skills_sh": "https://skills.sh/anthropics/skills/doc-coauthoring"
     },
@@ -422,6 +926,10 @@
       },
       "source": "https://raw.githubusercontent.com/docker/skills/main/skills/docker-compose-patterns/SKILL.md",
       "relations": [],
+      "kits": [
+        "devops",
+        "backend"
+      ],
       "install": "npx skills add docker/skills --skill docker-compose-patterns",
       "skills_sh": "https://skills.sh/docker/skills/docker-compose-patterns"
     },
@@ -452,6 +960,9 @@
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/SKILL.md",
       "relations": [],
+      "kits": [
+        "office-documents"
+      ],
       "install": "npx skills add anthropics/skills --skill docx",
       "skills_sh": "https://skills.sh/anthropics/skills/docx"
     },
@@ -487,8 +998,109 @@
           "reason": "exploratory-data-analysis profiles a data file; xlsx builds the spreadsheet from it."
         }
       ],
+      "kits": [],
       "install": "npx skills add K-Dense-AI/scientific-agent-skills --skill exploratory-data-analysis",
       "skills_sh": "https://skills.sh/k-dense-ai/scientific-agent-skills/exploratory-data-analysis"
+    },
+    {
+      "name": "external-integrations-and-messaging",
+      "description": "Design resilient integrations with external services and asynchronous messaging, including timeouts, retries, idempotency, delivery guarantees, and failure recovery",
+      "category": "🖥️ Backend",
+      "tags": [
+        "api",
+        "queues"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "stable",
+      "license": "MIT",
+      "last_edit": "2026-11-29",
+      "cost": {
+        "invoke": 577,
+        "always_on": 25,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "sivaprasadreddy/sivalabs-agent-skills",
+        "url": "https://github.com/sivaprasadreddy/sivalabs-agent-skills/tree/main/skills/external-integrations-and-messaging"
+      },
+      "source": "https://raw.githubusercontent.com/sivaprasadreddy/sivalabs-agent-skills/main/skills/external-integrations-and-messaging/SKILL.md",
+      "relations": [],
+      "kits": [
+        "backend"
+      ],
+      "install": "npx skills add sivaprasadreddy/sivalabs-agent-skills --skill external-integrations-and-messaging",
+      "skills_sh": "https://skills.sh/sivaprasadreddy/sivalabs-agent-skills/external-integrations-and-messaging"
+    },
+    {
+      "name": "fastapi-templates",
+      "description": "Create production-ready FastAPI projects with async patterns, dependency injection, and comprehensive error handling. Use when building new FastAPI applications or setting up backend API projects",
+      "category": "🖥️ Backend",
+      "tags": [
+        "python",
+        "fastapi",
+        "api",
+        "async"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "stable",
+      "license": "MIT",
+      "last_edit": "2026-10-15",
+      "cost": {
+        "invoke": 619,
+        "always_on": 34,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "wshobson/agents",
+        "url": "https://github.com/wshobson/agents/tree/main/plugins/api-scaffolding/skills/fastapi-templates"
+      },
+      "source": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/api-scaffolding/skills/fastapi-templates/SKILL.md",
+      "relations": [],
+      "kits": [
+        "backend-python"
+      ],
+      "install": "npx skills add wshobson/agents --skill fastapi-templates",
+      "skills_sh": "https://skills.sh/wshobson/agents/fastapi-templates"
+    },
+    {
+      "name": "fastify-typescript",
+      "description": "Guidelines for building high-performance APIs with Fastify and TypeScript, covering validation, Prisma integration, and testing best practices",
+      "category": "🖥️ Backend",
+      "tags": [
+        "typescript",
+        "nodejs",
+        "fastify",
+        "api"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "beta",
+      "license": "Apache-2.0",
+      "last_edit": "2026-10-08",
+      "cost": {
+        "invoke": 1031,
+        "always_on": 23,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "Mindrally/skills",
+        "url": "https://github.com/Mindrally/skills/tree/main/fastify-typescript"
+      },
+      "source": "https://raw.githubusercontent.com/Mindrally/skills/main/fastify-typescript/SKILL.md",
+      "relations": [],
+      "kits": [
+        "backend-node"
+      ],
+      "install": "npx skills add Mindrally/skills --skill fastify-typescript",
+      "skills_sh": "https://skills.sh/mindrally/skills/fastify-typescript"
     },
     {
       "name": "find-skills",
@@ -521,6 +1133,9 @@
           "kind": "pairs_with",
           "reason": "find-skills finds an existing skill to install; skill-creator makes a new one when none fits."
         }
+      ],
+      "kits": [
+        "skill-authoring"
       ],
       "install": "npx skills add vercel-labs/skills --skill find-skills",
       "skills_sh": "https://skills.sh/vercel-labs/skills/find-skills"
@@ -558,6 +1173,9 @@
           "reason": "frontend-design builds the interface; web-design-guidelines reviews it against interface guidelines."
         }
       ],
+      "kits": [
+        "frontend"
+      ],
       "install": "npx skills add anthropics/skills --skill frontend-design",
       "skills_sh": "https://skills.sh/anthropics/skills/frontend-design"
     },
@@ -587,8 +1205,108 @@
       },
       "source": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/cicd-automation/skills/github-actions-templates/SKILL.md",
       "relations": [],
+      "kits": [
+        "devops"
+      ],
       "install": "npx skills add wshobson/agents --skill github-actions-templates",
       "skills_sh": "https://skills.sh/wshobson/agents/github-actions-templates"
+    },
+    {
+      "name": "go",
+      "description": "Use when the user writes, reviews, debugs, or refactors Go code — a `.go` file, `go.mod`, a Go package or web service, \"golang\", a goroutine or interface design question, or an error-handling decision. Not for Cobra/Viper CLI wiring (use cobra-viper), cutting a release (use go-release), reviewing a design doc or spec (use go-spec-reviewer), a Wails desktop app (use wails), or cross-filesystem moves and untrusted path segments (use fileflow-pathologize). Current through Go 1.27",
+      "category": "🖥️ Backend",
+      "tags": [
+        "go",
+        "code-review"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "stable",
+      "license": "Apache-2.0",
+      "last_edit": "2026-12-19",
+      "cost": {
+        "invoke": 4722,
+        "always_on": 95,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "spf13/go-skills",
+        "url": "https://github.com/spf13/go-skills/tree/main/go"
+      },
+      "source": "https://raw.githubusercontent.com/spf13/go-skills/main/go/SKILL.md",
+      "relations": [],
+      "kits": [
+        "backend-go"
+      ],
+      "install": "npx skills add spf13/go-skills --skill go",
+      "skills_sh": "https://skills.sh/spf13/go-skills/go"
+    },
+    {
+      "name": "golang-api-server",
+      "description": "Build HTTP services, REST APIs, and middleware in Go. Use when building Go HTTP servers, REST APIs, or custom middleware",
+      "category": "🖥️ Backend",
+      "tags": [
+        "go",
+        "api"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "stable",
+      "license": "MIT",
+      "last_edit": "2026-12-09",
+      "cost": {
+        "invoke": 832,
+        "always_on": 27,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "HoangNguyen0403/agent-skills-standard",
+        "url": "https://github.com/HoangNguyen0403/agent-skills-standard/tree/main/skills/golang/golang-api-server"
+      },
+      "source": "https://raw.githubusercontent.com/HoangNguyen0403/agent-skills-standard/main/skills/golang/golang-api-server/SKILL.md",
+      "relations": [],
+      "kits": [
+        "backend-go"
+      ],
+      "install": "npx skills add HoangNguyen0403/agent-skills-standard --skill golang-api-server",
+      "skills_sh": "https://skills.sh/hoangnguyen0403/agent-skills-standard/golang-api-server"
+    },
+    {
+      "name": "golang-database",
+      "description": "Implement Go database access with context, pool tuning, transaction boundaries, and repository seams. Use when building repositories, tuning `sql.DB` or `pgx`, or reviewing DB transaction flow in Go",
+      "category": "🖥️ Backend",
+      "tags": [
+        "go",
+        "sql",
+        "postgres"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "stable",
+      "license": "MIT",
+      "last_edit": "2026-08-24",
+      "cost": {
+        "invoke": 599,
+        "always_on": 38,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "HoangNguyen0403/agent-skills-standard",
+        "url": "https://github.com/HoangNguyen0403/agent-skills-standard/tree/main/skills/golang/golang-database"
+      },
+      "source": "https://raw.githubusercontent.com/HoangNguyen0403/agent-skills-standard/main/skills/golang/golang-database/SKILL.md",
+      "relations": [],
+      "kits": [
+        "backend-go"
+      ],
+      "install": "npx skills add HoangNguyen0403/agent-skills-standard --skill golang-database",
+      "skills_sh": "https://skills.sh/hoangnguyen0403/agent-skills-standard/golang-database"
     },
     {
       "name": "internal-comms",
@@ -616,8 +1334,76 @@
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/SKILL.md",
       "relations": [],
+      "kits": [],
       "install": "npx skills add anthropics/skills --skill internal-comms",
       "skills_sh": "https://skills.sh/anthropics/skills/internal-comms"
+    },
+    {
+      "name": "java-hibernate-jpa",
+      "description": "Diagnose and fix Hibernate ORM / Jakarta Persistence problems in plain Java: N+1 queries, lazy loading errors, identifier generation, entity equals/hashCode, cascades, pagination, batching, locking, caching, Lombok on entities, and Hibernate 6/7 differences. Use when reviewing or writing JPA entities, mappings, and queries. Framework-neutral",
+      "category": "🖥️ Backend",
+      "tags": [
+        "java",
+        "orm",
+        "sql",
+        "performance"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "stable",
+      "license": "MIT",
+      "last_edit": "2026-10-21",
+      "cost": {
+        "invoke": 1004,
+        "always_on": 58,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "github/awesome-copilot",
+        "url": "https://github.com/github/awesome-copilot/tree/main/skills/java-hibernate-jpa"
+      },
+      "source": "https://raw.githubusercontent.com/github/awesome-copilot/main/skills/java-hibernate-jpa/SKILL.md",
+      "relations": [],
+      "kits": [
+        "backend-java"
+      ],
+      "install": "npx skills add github/awesome-copilot --skill java-hibernate-jpa",
+      "skills_sh": "https://skills.sh/github/awesome-copilot/java-hibernate-jpa"
+    },
+    {
+      "name": "java-springboot",
+      "description": "Write and review application code in an existing Spring Boot 3/4 project: controllers, validation and ProblemDetail errors, Spring Data JPA/JDBC, RestClient and HTTP interfaces, configuration properties, Kafka/AMQP, caching, scheduling, virtual threads, AOT and startup tuning. Use when adding or changing features. To scaffold a new project use create-spring-boot-java-project instead",
+      "category": "🖥️ Backend",
+      "tags": [
+        "java",
+        "spring",
+        "api"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "stable",
+      "license": "MIT",
+      "last_edit": "2026-10-22",
+      "cost": {
+        "invoke": 715,
+        "always_on": 65,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "github/awesome-copilot",
+        "url": "https://github.com/github/awesome-copilot/tree/main/skills/java-springboot"
+      },
+      "source": "https://raw.githubusercontent.com/github/awesome-copilot/main/skills/java-springboot/SKILL.md",
+      "relations": [],
+      "kits": [
+        "backend-java"
+      ],
+      "install": "npx skills add github/awesome-copilot --skill java-springboot",
+      "skills_sh": "https://skills.sh/github/awesome-copilot/java-springboot"
     },
     {
       "name": "karpathy-guidelines",
@@ -651,6 +1437,7 @@
           "reason": "Both are guardrails against over-engineering: karpathy-guidelines is a skill, ponytail-lite a single AGENTS.md file."
         }
       ],
+      "kits": [],
       "install": "npx skills add forrestchang/andrej-karpathy-skills --skill karpathy-guidelines",
       "skills_sh": "https://skills.sh/forrestchang/andrej-karpathy-skills/karpathy-guidelines"
     },
@@ -680,6 +1467,7 @@
       },
       "source": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/literature-review/SKILL.md",
       "relations": [],
+      "kits": [],
       "install": "npx skills add K-Dense-AI/scientific-agent-skills --skill literature-review",
       "skills_sh": "https://skills.sh/k-dense-ai/scientific-agent-skills/literature-review"
     },
@@ -711,8 +1499,76 @@
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/SKILL.md",
       "relations": [],
+      "kits": [],
       "install": "npx skills add anthropics/skills --skill mcp-builder",
       "skills_sh": "https://skills.sh/anthropics/skills/mcp-builder"
+    },
+    {
+      "name": "nestjs-expert",
+      "description": "Creates and configures NestJS modules, controllers, services, DTOs, guards, and interceptors for enterprise-grade TypeScript backend applications. Use when building NestJS REST APIs or GraphQL services, implementing dependency injection, scaffolding modular architecture, adding JWT/Passport authentication, integrating TypeORM or Prisma, or working with .module.ts, .controller.ts, and .service.ts files. Invoke for guards, interceptors, pipes, validation, Swagger documentation, and unit/E2E testing in NestJS projects",
+      "category": "🖥️ Backend",
+      "tags": [
+        "typescript",
+        "nodejs",
+        "nestjs",
+        "api",
+        "auth"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "stable",
+      "license": "MIT",
+      "last_edit": "2026-12-17",
+      "cost": {
+        "invoke": 1182,
+        "always_on": 79,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "jeffallan/claude-skills",
+        "url": "https://github.com/jeffallan/claude-skills/tree/main/plugin/skills/nestjs-expert"
+      },
+      "source": "https://raw.githubusercontent.com/jeffallan/claude-skills/main/plugin/skills/nestjs-expert/SKILL.md",
+      "relations": [],
+      "kits": [
+        "backend-node"
+      ],
+      "install": "npx skills add jeffallan/claude-skills --skill nestjs-expert",
+      "skills_sh": "https://skills.sh/jeffallan/claude-skills/nestjs-expert"
+    },
+    {
+      "name": "observability",
+      "description": "Design application observability through structured logs, metrics, traces, correlation, health signals, and actionable operational diagnostics",
+      "category": "🖥️ Backend",
+      "tags": [
+        "observability",
+        "logging"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "stable",
+      "license": "MIT",
+      "last_edit": "2026-11-29",
+      "cost": {
+        "invoke": 521,
+        "always_on": 21,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "sivaprasadreddy/sivalabs-agent-skills",
+        "url": "https://github.com/sivaprasadreddy/sivalabs-agent-skills/tree/main/skills/observability"
+      },
+      "source": "https://raw.githubusercontent.com/sivaprasadreddy/sivalabs-agent-skills/main/skills/observability/SKILL.md",
+      "relations": [],
+      "kits": [
+        "backend"
+      ],
+      "install": "npx skills add sivaprasadreddy/sivalabs-agent-skills --skill observability",
+      "skills_sh": "https://skills.sh/sivaprasadreddy/sivalabs-agent-skills/observability"
     },
     {
       "name": "obsidian-markdown",
@@ -741,6 +1597,7 @@
       },
       "source": "https://raw.githubusercontent.com/obsidianmd/obsidian-skills/main/plugins/obsidian/skills/obsidian-markdown/SKILL.md",
       "relations": [],
+      "kits": [],
       "install": "npx skills add obsidianmd/obsidian-skills --skill obsidian-markdown",
       "skills_sh": "https://skills.sh/obsidianmd/obsidian-skills/obsidian-markdown"
     },
@@ -771,6 +1628,9 @@
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md",
       "relations": [],
+      "kits": [
+        "office-documents"
+      ],
       "install": "npx skills add anthropics/skills --skill pdf",
       "skills_sh": "https://skills.sh/anthropics/skills/pdf"
     },
@@ -801,6 +1661,7 @@
       },
       "source": "https://raw.githubusercontent.com/microsoft/playwright-cli/main/skills/playwright-cli/SKILL.md",
       "relations": [],
+      "kits": [],
       "install": "npx skills add microsoft/playwright-cli --skill playwright-cli",
       "skills_sh": "https://skills.sh/microsoft/playwright-cli/playwright-cli"
     },
@@ -831,6 +1692,7 @@
       },
       "source": null,
       "relations": [],
+      "kits": [],
       "install": null,
       "skills_sh": null
     },
@@ -861,8 +1723,192 @@
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/SKILL.md",
       "relations": [],
+      "kits": [
+        "office-documents"
+      ],
       "install": "npx skills add anthropics/skills --skill pptx",
       "skills_sh": "https://skills.sh/anthropics/skills/pptx"
+    },
+    {
+      "name": "prisma-patterns",
+      "description": "Prisma ORM patterns for TypeScript backends — schema design, query optimization, transactions, pagination, and critical traps like updateMany returning count not records, $transaction timeouts, migrate dev resetting the DB, @updatedAt skipped on bulk writes, and serverless connection exhaustion. Use when writing a Prisma schema or query, or debugging transactions, migrations, or serverless connection limits",
+      "category": "🖥️ Backend",
+      "tags": [
+        "typescript",
+        "nodejs",
+        "prisma",
+        "orm",
+        "sql",
+        "postgres",
+        "migrations"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "stable",
+      "license": "MIT",
+      "last_edit": "2026-08-12",
+      "cost": {
+        "invoke": 2885,
+        "always_on": 72,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "affaan-m/everything-claude-code",
+        "url": "https://github.com/affaan-m/everything-claude-code/tree/main/skills/prisma-patterns"
+      },
+      "source": "https://raw.githubusercontent.com/affaan-m/everything-claude-code/main/skills/prisma-patterns/SKILL.md",
+      "relations": [],
+      "kits": [
+        "backend-node"
+      ],
+      "install": "npx skills add affaan-m/everything-claude-code --skill prisma-patterns",
+      "skills_sh": "https://skills.sh/affaan-m/everything-claude-code/prisma-patterns"
+    },
+    {
+      "name": "python-observability",
+      "description": "Python observability patterns including structured logging, metrics, and distributed tracing. Use when adding logging, implementing metrics collection, setting up tracing, or debugging production systems",
+      "category": "🖥️ Backend",
+      "tags": [
+        "python",
+        "observability",
+        "logging"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "stable",
+      "license": "MIT",
+      "last_edit": "2026-10-30",
+      "cost": {
+        "invoke": 976,
+        "always_on": 32,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "wshobson/agents",
+        "url": "https://github.com/wshobson/agents/tree/main/plugins/python-development/skills/python-observability"
+      },
+      "source": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/python-development/skills/python-observability/SKILL.md",
+      "relations": [
+        {
+          "skill": "observability",
+          "kind": "pairs_with",
+          "reason": "observability sets what to log, measure and trace in any language; python-observability does it in Python with structlog and correlation IDs."
+        }
+      ],
+      "kits": [
+        "backend-python"
+      ],
+      "install": "npx skills add wshobson/agents --skill python-observability",
+      "skills_sh": "https://skills.sh/wshobson/agents/python-observability"
+    },
+    {
+      "name": "rc-axum",
+      "description": "Implements and reviews Axum 0.8+ APIs in Rust — routing, State, extractors, Tower middleware, typed errors, WebSockets, CORS, timeouts, hardening. Use when building or changing Axum backends, handlers, middleware, or WS endpoints. Do not use for SvelteKit (rc-sveltekit), the SQLx data layer alone (rc-sqlx), or Rust language idioms (rc-rust)",
+      "category": "🖥️ Backend",
+      "tags": [
+        "rust",
+        "axum",
+        "api"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "beta",
+      "license": "MIT",
+      "last_edit": "2026-08-06",
+      "cost": {
+        "invoke": 610,
+        "always_on": 65,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "rodolfochicone/rc-project",
+        "url": "https://github.com/rodolfochicone/rc-project/tree/main/skills/stacks/rc-axum"
+      },
+      "source": "https://raw.githubusercontent.com/rodolfochicone/rc-project/main/skills/stacks/rc-axum/SKILL.md",
+      "relations": [
+        {
+          "skill": "rc-sqlx",
+          "kind": "pairs_with",
+          "reason": "rc-axum covers the HTTP layer and rc-sqlx the Postgres data layer of the same Rust backend."
+        }
+      ],
+      "kits": [
+        "backend-rust"
+      ],
+      "install": "npx skills add rodolfochicone/rc-project --skill rc-axum",
+      "skills_sh": "https://skills.sh/rodolfochicone/rc-project/rc-axum"
+    },
+    {
+      "name": "rc-sqlx",
+      "description": "Implements and reviews SQLx 0.8+ with PostgreSQL in Rust — PgPool, query/query_as, bind parameters, transactions, migrations, compile-time macros, database tests. Use when writing or changing SQLx/Postgres access from Rust. Do not use for Axum routing alone (rc-axum), SvelteKit (rc-sveltekit), Rust idioms (rc-rust), or non-Rust ORMs",
+      "category": "🖥️ Backend",
+      "tags": [
+        "rust",
+        "sql",
+        "postgres",
+        "migrations"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "beta",
+      "license": "MIT",
+      "last_edit": "2026-08-06",
+      "cost": {
+        "invoke": 536,
+        "always_on": 60,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "rodolfochicone/rc-project",
+        "url": "https://github.com/rodolfochicone/rc-project/tree/main/skills/stacks/rc-sqlx"
+      },
+      "source": "https://raw.githubusercontent.com/rodolfochicone/rc-project/main/skills/stacks/rc-sqlx/SKILL.md",
+      "relations": [],
+      "kits": [
+        "backend-rust"
+      ],
+      "install": "npx skills add rodolfochicone/rc-project --skill rc-sqlx",
+      "skills_sh": "https://skills.sh/rodolfochicone/rc-project/rc-sqlx"
+    },
+    {
+      "name": "rust-async-patterns",
+      "description": "Master Rust async programming with Tokio, async traits, error handling, and concurrent patterns. Use when building async Rust applications, implementing concurrent systems, or debugging async code",
+      "category": "🖥️ Backend",
+      "tags": [
+        "rust",
+        "async"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "stable",
+      "license": "MIT",
+      "last_edit": "2026-05-22",
+      "cost": {
+        "invoke": 471,
+        "always_on": 35,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "wshobson/agents",
+        "url": "https://github.com/wshobson/agents/tree/main/plugins/systems-programming/skills/rust-async-patterns"
+      },
+      "source": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/systems-programming/skills/rust-async-patterns/SKILL.md",
+      "relations": [],
+      "kits": [
+        "backend-rust"
+      ],
+      "install": "npx skills add wshobson/agents --skill rust-async-patterns",
+      "skills_sh": "https://skills.sh/wshobson/agents/rust-async-patterns"
     },
     {
       "name": "semgrep",
@@ -891,6 +1937,9 @@
       },
       "source": "https://raw.githubusercontent.com/trailofbits/skills/main/plugins/static-analysis/skills/semgrep/SKILL.md",
       "relations": [],
+      "kits": [
+        "security-review"
+      ],
       "install": "npx skills add trailofbits/skills --skill semgrep",
       "skills_sh": "https://skills.sh/trailofbits/skills/semgrep"
     },
@@ -926,6 +1975,9 @@
           "reason": "Anthropic's skill-creator guides creating and packaging a new skill; obra's writing-skills covers authoring practice and testing a skill TDD-style."
         }
       ],
+      "kits": [
+        "skill-authoring"
+      ],
       "install": "npx skills add anthropics/skills --skill skill-creator",
       "skills_sh": "https://skills.sh/anthropics/skills/skill-creator"
     },
@@ -956,8 +2008,42 @@
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/slack-gif-creator/SKILL.md",
       "relations": [],
+      "kits": [],
       "install": "npx skills add anthropics/skills --skill slack-gif-creator",
       "skills_sh": "https://skills.sh/anthropics/skills/slack-gif-creator"
+    },
+    {
+      "name": "spring-security",
+      "description": "Configure, test and review Spring Security 6/7 in Spring Boot 3/4 apps: SecurityFilterChain lambda DSL, method security, OAuth2 resource server with JWT, OIDC login, CSRF/CORS, password encoding, headers, actuator protection, and MockMvc security tests. Use when adding or auditing authentication and authorization",
+      "category": "🖥️ Backend",
+      "tags": [
+        "java",
+        "spring",
+        "auth"
+      ],
+      "trigger": "auto",
+      "agents": [
+        "✅ any"
+      ],
+      "maturity": "stable",
+      "license": "MIT",
+      "last_edit": "2026-10-22",
+      "cost": {
+        "invoke": 759,
+        "always_on": 56,
+        "measured": "2026-12"
+      },
+      "repo": {
+        "label": "github/awesome-copilot",
+        "url": "https://github.com/github/awesome-copilot/tree/main/skills/spring-security"
+      },
+      "source": "https://raw.githubusercontent.com/github/awesome-copilot/main/skills/spring-security/SKILL.md",
+      "relations": [],
+      "kits": [
+        "backend-java"
+      ],
+      "install": "npx skills add github/awesome-copilot --skill spring-security",
+      "skills_sh": "https://skills.sh/github/awesome-copilot/spring-security"
     },
     {
       "name": "subagent-driven-development",
@@ -988,6 +2074,9 @@
       },
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md",
       "relations": [],
+      "kits": [
+        "plan-test-debug"
+      ],
       "install": "npx skills add obra/superpowers --skill subagent-driven-development",
       "skills_sh": "https://skills.sh/obra/superpowers/subagent-driven-development"
     },
@@ -1018,6 +2107,9 @@
       },
       "source": "https://raw.githubusercontent.com/supabase/agent-skills/main/skills/supabase-postgres-best-practices/SKILL.md",
       "relations": [],
+      "kits": [
+        "backend"
+      ],
       "install": "npx skills add supabase/agent-skills --skill supabase-postgres-best-practices",
       "skills_sh": "https://skills.sh/supabase/agent-skills/supabase-postgres-best-practices"
     },
@@ -1048,6 +2140,7 @@
       },
       "source": "https://raw.githubusercontent.com/twostraws/SwiftUI-Agent-Skill/main/swiftui-pro/SKILL.md",
       "relations": [],
+      "kits": [],
       "install": "npx skills add twostraws/SwiftUI-Agent-Skill --skill swiftui-pro",
       "skills_sh": "https://skills.sh/twostraws/swiftui-agent-skill/swiftui-pro"
     },
@@ -1083,6 +2176,9 @@
           "reason": "systematic-debugging finds the cause; test-driven-development writes the failing test that proves the fix."
         }
       ],
+      "kits": [
+        "plan-test-debug"
+      ],
       "install": "npx skills add obra/superpowers --skill systematic-debugging",
       "skills_sh": "https://skills.sh/obra/superpowers/systematic-debugging"
     },
@@ -1113,6 +2209,9 @@
       },
       "source": "https://raw.githubusercontent.com/hashicorp/agent-skills/main/plugins/terraform/skills/terraform-style-guide/SKILL.md",
       "relations": [],
+      "kits": [
+        "devops"
+      ],
       "install": "npx skills add hashicorp/agent-skills --skill terraform-style-guide",
       "skills_sh": "https://skills.sh/hashicorp/agent-skills/terraform-style-guide"
     },
@@ -1143,6 +2242,10 @@
       },
       "source": "https://raw.githubusercontent.com/obra/superpowers/main/skills/test-driven-development/SKILL.md",
       "relations": [],
+      "kits": [
+        "plan-test-debug",
+        "skill-authoring"
+      ],
       "install": "npx skills add obra/superpowers --skill test-driven-development",
       "skills_sh": "https://skills.sh/obra/superpowers/test-driven-development"
     },
@@ -1173,6 +2276,9 @@
       },
       "source": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/react-best-practices/SKILL.md",
       "relations": [],
+      "kits": [
+        "frontend"
+      ],
       "install": "npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices",
       "skills_sh": "https://skills.sh/vercel-labs/agent-skills/vercel-react-best-practices"
     },
@@ -1203,6 +2309,9 @@
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/web-artifacts-builder/SKILL.md",
       "relations": [],
+      "kits": [
+        "frontend"
+      ],
       "install": "npx skills add anthropics/skills --skill web-artifacts-builder",
       "skills_sh": "https://skills.sh/anthropics/skills/web-artifacts-builder"
     },
@@ -1234,6 +2343,9 @@
       },
       "source": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/web-design-guidelines/SKILL.md",
       "relations": [],
+      "kits": [
+        "frontend"
+      ],
       "install": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines",
       "skills_sh": "https://skills.sh/vercel-labs/agent-skills/web-design-guidelines"
     },
@@ -1270,6 +2382,9 @@
           "reason": "Both drive a browser with Playwright: webapp-testing tests a local web app, playwright-cli is a general browser CLI."
         }
       ],
+      "kits": [
+        "frontend"
+      ],
       "install": "npx skills add anthropics/skills --skill webapp-testing",
       "skills_sh": "https://skills.sh/anthropics/skills/webapp-testing"
     },
@@ -1305,6 +2420,9 @@
           "reason": "writing-plans produces the plan that subagent-driven-development carries out task by task."
         }
       ],
+      "kits": [
+        "plan-test-debug"
+      ],
       "install": "npx skills add obra/superpowers --skill writing-plans",
       "skills_sh": "https://skills.sh/obra/superpowers/writing-plans"
     },
@@ -1339,7 +2457,15 @@
           "skill": "test-driven-development",
           "kind": "requires",
           "reason": "writing-skills applies the red-green-refactor cycle that test-driven-development defines."
+        },
+        {
+          "skill": "find-skills",
+          "kind": "pairs_with",
+          "reason": "find-skills looks for an existing skill first; writing-skills writes and tests a new one when none fits."
         }
+      ],
+      "kits": [
+        "skill-authoring"
       ],
       "install": "npx skills add obra/superpowers --skill writing-skills",
       "skills_sh": "https://skills.sh/obra/superpowers/writing-skills"
@@ -1371,6 +2497,9 @@
       },
       "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md",
       "relations": [],
+      "kits": [
+        "office-documents"
+      ],
       "install": "npx skills add anthropics/skills --skill xlsx",
       "skills_sh": "https://skills.sh/anthropics/skills/xlsx"
     }

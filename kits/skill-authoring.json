@@ -1,0 +1,10 @@
+{
+  "name": "skill-authoring",
+  "title": "Skill authoring",
+  "description": "Find an existing agent skill, or write and test a new one.",
+  "tags": [
+    "skills",
+    "authoring"
+  ],
+  "reviewed": "2026-12"
+}

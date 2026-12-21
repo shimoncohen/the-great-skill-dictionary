@@ -1,0 +1,5 @@
+# Skills tagged queues
+
+1 skill:
+
+- [external-integrations-and-messaging](https://raw.githubusercontent.com/sivaprasadreddy/sivalabs-agent-skills/main/skills/external-integrations-and-messaging/SKILL.md): Design resilient integrations with external services and asynchronous messaging, including timeouts, retries, idempotency, delivery guarantees, and failure recovery. Category: 🖥️ Backend. Tags: api, queues. Maturity: stable. Install: `npx skills add sivaprasadreddy/sivalabs-agent-skills --skill external-integrations-and-messaging`

@@ -1,0 +1,12 @@
+{
+  "name": "backend-python",
+  "title": "Backend: Python",
+  "description": "Python backends with FastAPI or Django, on top of the Backend kit.",
+  "tags": [
+    "python",
+    "fastapi",
+    "django"
+  ],
+  "reviewed": "2026-12",
+  "extends": "backend"
+}

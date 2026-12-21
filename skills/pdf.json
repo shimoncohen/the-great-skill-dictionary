@@ -23,5 +23,8 @@
     "label": "anthropics/skills",
     "url": "https://github.com/anthropics/skills/tree/main/skills/pdf"
   },
-  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md"
+  "source": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md",
+  "kits": [
+    "office-documents"
+  ]
 }

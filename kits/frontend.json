@@ -1,0 +1,13 @@
+{
+  "name": "frontend",
+  "title": "Frontend",
+  "description": "Design, build, review and test web interfaces.",
+  "tags": [
+    "frontend",
+    "ui-design",
+    "react",
+    "accessibility",
+    "css"
+  ],
+  "reviewed": "2026-12"
+}

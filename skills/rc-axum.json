@@ -1,0 +1,37 @@
+{
+  "name": "rc-axum",
+  "description": "Implements and reviews Axum 0.8+ APIs in Rust — routing, State, extractors, Tower middleware, typed errors, WebSockets, CORS, timeouts, hardening. Use when building or changing Axum backends, handlers, middleware, or WS endpoints. Do not use for SvelteKit (rc-sveltekit), the SQLx data layer alone (rc-sqlx), or Rust language idioms (rc-rust)",
+  "category": "🖥️ Backend",
+  "tags": [
+    "rust",
+    "axum",
+    "api"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "beta",
+  "license": "MIT",
+  "last_edit": "2026-08-06",
+  "cost": {
+    "invoke": 610,
+    "always_on": 65,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "rodolfochicone/rc-project",
+    "url": "https://github.com/rodolfochicone/rc-project/tree/main/skills/stacks/rc-axum"
+  },
+  "source": "https://raw.githubusercontent.com/rodolfochicone/rc-project/main/skills/stacks/rc-axum/SKILL.md",
+  "relations": [
+    {
+      "skill": "rc-sqlx",
+      "kind": "pairs_with",
+      "reason": "rc-axum covers the HTTP layer and rc-sqlx the Postgres data layer of the same Rust backend."
+    }
+  ],
+  "kits": [
+    "backend-rust"
+  ]
+}

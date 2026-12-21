@@ -29,6 +29,14 @@
       "skill": "test-driven-development",
       "kind": "requires",
       "reason": "writing-skills applies the red-green-refactor cycle that test-driven-development defines."
+    },
+    {
+      "skill": "find-skills",
+      "kind": "pairs_with",
+      "reason": "find-skills looks for an existing skill first; writing-skills writes and tests a new one when none fits."
     }
+  ],
+  "kits": [
+    "skill-authoring"
   ]
 }

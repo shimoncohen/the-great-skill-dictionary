@@ -1,0 +1,11 @@
+{
+  "name": "devops",
+  "title": "DevOps",
+  "description": "Containers, CI pipelines and infrastructure as code.",
+  "tags": [
+    "docker",
+    "ci-cd",
+    "infrastructure-as-code"
+  ],
+  "reviewed": "2026-12"
+}

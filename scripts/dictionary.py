@@ -23,6 +23,7 @@ from catalog import (
     CATEGORIES, README, clean_cell, closest_tags, cost_cell, load_skills, load_tags,
     parse_agents, save_skill, save_tags, skill_path, validate_fields,
 )
+from kits import fitting_kits, load_kits
 from outputs import write_outputs
 
 # --- Constants ---------------------------------------------------------------
@@ -448,6 +449,10 @@ def cmd_add(issue_body_file, date):
         "repo": {"label": owner_repo, "url": dir_url},
         "source": raw_url,
     }
+    kits = load_kits()
+    joined = fitting_kits(skill, kits, load_skills())[0] if kits else []
+    if joined:
+        skill["kits"] = joined
     save_skill(skill)  # validates tag format before the vocabulary is written
     save_tags(vocabulary)
     write_outputs()

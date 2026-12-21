@@ -1,0 +1,33 @@
+{
+  "name": "django-perf-review",
+  "description": "Django performance code review. Use when asked to \"review Django performance\", \"find N+1 queries\", \"optimize Django\", \"check queryset performance\", \"database performance\", \"Django ORM issues\", or audit Django code for performance problems",
+  "category": "🖥️ Backend",
+  "tags": [
+    "python",
+    "django",
+    "performance",
+    "code-review",
+    "sql",
+    "orm"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "Apache-2.0",
+  "last_edit": "2026-09-28",
+  "cost": {
+    "invoke": 2059,
+    "always_on": 42,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "getsentry/skills",
+    "url": "https://github.com/getsentry/skills/tree/main/skills/django-perf-review"
+  },
+  "source": "https://raw.githubusercontent.com/getsentry/skills/main/skills/django-perf-review/SKILL.md",
+  "kits": [
+    "backend-python"
+  ]
+}

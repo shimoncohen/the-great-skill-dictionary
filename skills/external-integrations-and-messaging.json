@@ -1,0 +1,29 @@
+{
+  "name": "external-integrations-and-messaging",
+  "description": "Design resilient integrations with external services and asynchronous messaging, including timeouts, retries, idempotency, delivery guarantees, and failure recovery",
+  "category": "🖥️ Backend",
+  "tags": [
+    "api",
+    "queues"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MIT",
+  "last_edit": "2026-11-29",
+  "cost": {
+    "invoke": 577,
+    "always_on": 25,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "sivaprasadreddy/sivalabs-agent-skills",
+    "url": "https://github.com/sivaprasadreddy/sivalabs-agent-skills/tree/main/skills/external-integrations-and-messaging"
+  },
+  "source": "https://raw.githubusercontent.com/sivaprasadreddy/sivalabs-agent-skills/main/skills/external-integrations-and-messaging/SKILL.md",
+  "kits": [
+    "backend"
+  ]
+}

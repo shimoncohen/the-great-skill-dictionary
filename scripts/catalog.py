@@ -19,7 +19,7 @@ FOOTNOTE = "*Token counts approximate, measured as of {}.*"
 
 CATEGORIES = {
     "🪙 Token Reduction", "🛠️ Engineering Workflow", "🧪 Testing",
-    "🎨 Design & Frontend", "🌐 Web Development", "📚 Documentation",
+    "🎨 Design & Frontend", "🌐 Web Development", "🖥️ Backend", "📚 Documentation",
     "🔒 Security", "🔌 API & Integration", "🧠 Memory & Knowledge",
     "⚙️ Automation & Scheduling", "🧩 Meta", "🔍 Research",
     "📄 Documents", "💼 Business & Productivity", "☁️ DevOps & Cloud",
@@ -33,7 +33,7 @@ RELATION_KINDS = {"pairs_with", "alternative_to", "replaces", "requires"}
 # Field order of a skill file, so every file diffs the same way.
 FIELDS = ("name", "description", "category", "tags", "trigger", "agents", "maturity",
           "license", "last_edit", "cost", "repo", "source")
-OPTIONAL_FIELDS = ("relations",)
+OPTIONAL_FIELDS = ("relations", "kits")
 
 # SECURITY: the name comes from an untrusted SKILL.md and becomes a file name.
 # This is the Agent Skills spec's own rule (lowercase, digits, single hyphens),
@@ -143,6 +143,10 @@ def validate_skill(skill):
         raise ValueError(f"source must be null or a raw.githubusercontent.com URL: {skill['name']}")
     if "relations" in skill:
         validate_relations(skill)
+    kits = skill.get("kits")
+    if "kits" in skill and not (isinstance(kits, list) and kits and len(set(kits)) == len(kits)
+                                and all(isinstance(k, str) and _NAME_RE.match(k) for k in kits)):
+        raise ValueError(f"kits must be a non-empty list of distinct kit names when present: {skill['name']}")
 
 
 def validate_relations(skill):
@@ -271,7 +275,8 @@ def render_readme(text, skills):
     return text
 
 
-def render_index(skills):
+def render_index(skills, kits=()):
+    """`kits`: kit summaries (scripts/kits.py `summary`)."""
     tag_counts = {}
     for skill in skills:
         for tag in skill["tags"]:
@@ -279,8 +284,9 @@ def render_index(skills):
     index = {
         "categories": sorted(CATEGORIES),
         "tags": dict(sorted(tag_counts.items())),
-        "skills": [dict({k: s[k] for k in FIELDS}, relations=s.get("relations", []), install=install_command(s),
-                        skills_sh=skills_sh_url(s))
+        "kits": list(kits),
+        "skills": [dict({k: s[k] for k in FIELDS}, relations=s.get("relations", []), kits=s.get("kits", []),
+                        install=install_command(s), skills_sh=skills_sh_url(s))
                    for s in sorted(skills, key=lambda s: s["name"])],
     }
     return json.dumps(index, indent=2, ensure_ascii=False) + "\n"

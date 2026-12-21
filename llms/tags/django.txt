@@ -1,0 +1,5 @@
+# Skills tagged django
+
+1 skill:
+
+- [django-perf-review](https://raw.githubusercontent.com/getsentry/skills/main/skills/django-perf-review/SKILL.md): Django performance code review. Use when asked to "review Django performance", "find N+1 queries", "optimize Django", "check queryset performance", "database performance", "Django ORM issues", or audit Django code for performance problems. Category: 🖥️ Backend. Tags: python, django, performance, code-review, sql, orm. Maturity: stable. Install: `npx skills add getsentry/skills --skill django-perf-review`

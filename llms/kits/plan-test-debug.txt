@@ -1,0 +1,23 @@
+# Starter kit: Plan, test and debug
+
+Plan work before coding, build it test-first, debug by finding the cause, and hand tasks to subagents.
+
+6 skills, ~140 tokens always on and ~14k if every skill is invoked:
+
+- [brainstorming](https://raw.githubusercontent.com/obra/superpowers/main/skills/brainstorming/SKILL.md): Turns ideas into validated designs through collaborative dialogue before any code. Category: 🛠️ Engineering Workflow. Tags: planning, design-docs, requirements. Maturity: stable. Requires: writing-plans. Install: `npx skills add obra/superpowers --skill brainstorming`
+- [dispatching-parallel-agents](https://raw.githubusercontent.com/obra/superpowers/main/skills/dispatching-parallel-agents/SKILL.md): Splits two or more independent tasks across parallel agents. Category: 🤖 Agents & Orchestration. Tags: subagents, parallel-work. Maturity: stable. Install: `npx skills add obra/superpowers --skill dispatching-parallel-agents`
+- [subagent-driven-development](https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md): Executes an implementation plan task by task through subagents, with review between tasks. Category: 🤖 Agents & Orchestration. Tags: subagents, planning. Maturity: stable. Goes well with: writing-plans. Install: `npx skills add obra/superpowers --skill subagent-driven-development`
+- [systematic-debugging](https://raw.githubusercontent.com/obra/superpowers/main/skills/systematic-debugging/SKILL.md): Root-cause-first debugging discipline; forbids guess-and-check fixes. Category: 🛠️ Engineering Workflow. Tags: debugging, guardrails. Maturity: stable. Goes well with: test-driven-development. Install: `npx skills add obra/superpowers --skill systematic-debugging`
+- [test-driven-development](https://raw.githubusercontent.com/obra/superpowers/main/skills/test-driven-development/SKILL.md): Red-green-refactor loop enforcement for every feature and bugfix. Category: 🛠️ Engineering Workflow. Tags: tdd, unit-testing, guardrails. Maturity: stable. Goes well with: systematic-debugging. Required by: writing-skills. Install: `npx skills add obra/superpowers --skill test-driven-development`
+- [writing-plans](https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-plans/SKILL.md): Produces bite-sized, zero-context implementation plans from specs. Category: 🛠️ Engineering Workflow. Tags: planning, design-docs. Maturity: stable. Goes well with: subagent-driven-development. Required by: brainstorming. Install: `npx skills add obra/superpowers --skill writing-plans`
+
+Install them all:
+
+```bash
+npx skills add obra/superpowers --skill brainstorming
+npx skills add obra/superpowers --skill dispatching-parallel-agents
+npx skills add obra/superpowers --skill subagent-driven-development
+npx skills add obra/superpowers --skill systematic-debugging
+npx skills add obra/superpowers --skill test-driven-development
+npx skills add obra/superpowers --skill writing-plans
+```

@@ -30,5 +30,8 @@
       "kind": "requires",
       "reason": "brainstorming ends by handing the approved design to writing-plans."
     }
+  ],
+  "kits": [
+    "plan-test-debug"
   ]
 }

@@ -29,5 +29,8 @@
       "kind": "pairs_with",
       "reason": "systematic-debugging finds the cause; test-driven-development writes the failing test that proves the fix."
     }
+  ],
+  "kits": [
+    "plan-test-debug"
   ]
 }

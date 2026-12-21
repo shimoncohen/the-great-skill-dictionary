@@ -1,0 +1,10 @@
+{
+  "name": "backend-go",
+  "title": "Backend: Go",
+  "description": "Go backends: idiomatic Go, HTTP services and database access, on top of the Backend kit.",
+  "tags": [
+    "go"
+  ],
+  "reviewed": "2026-12",
+  "extends": "backend"
+}

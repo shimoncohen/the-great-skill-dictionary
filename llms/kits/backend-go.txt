@@ -1,0 +1,31 @@
+# Starter kit: Backend: Go
+
+Go backends: idiomatic Go, HTTP services and database access, on top of the Backend kit.
+
+It builds on the [Backend](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/backend.txt) kit, whose skills come first below and install with it.
+
+9 skills, ~520 tokens always on and ~11k if every skill is invoked:
+
+- [api-design-principles](https://raw.githubusercontent.com/wshobson/agents/main/plugins/backend-development/skills/api-design-principles/SKILL.md): Master REST and GraphQL API design principles to build intuitive, scalable, and maintainable APIs that delight developers. Use when designing new APIs, reviewing API specifications, or establishing API design standards. Category: 🖥️ Backend. Tags: api, graphql. Maturity: stable. Install: `npx skills add wshobson/agents --skill api-design-principles`
+- [auth-implementation-patterns](https://raw.githubusercontent.com/wshobson/agents/main/plugins/developer-essentials/skills/auth-implementation-patterns/SKILL.md): Master authentication and authorization patterns including JWT, OAuth2, session management, and RBAC to build secure, scalable access control systems. Use when implementing auth systems, securing APIs, or debugging security issues. Category: 🖥️ Backend. Tags: auth, api. Maturity: stable. Install: `npx skills add wshobson/agents --skill auth-implementation-patterns`
+- [docker-compose-patterns](https://raw.githubusercontent.com/docker/skills/main/skills/docker-compose-patterns/SKILL.md): Creates, changes, and debugs Docker Compose setups, with a compose validation script. Category: ☁️ DevOps & Cloud. Tags: docker, containers. Maturity: stable. Install: `npx skills add docker/skills --skill docker-compose-patterns`
+- [external-integrations-and-messaging](https://raw.githubusercontent.com/sivaprasadreddy/sivalabs-agent-skills/main/skills/external-integrations-and-messaging/SKILL.md): Design resilient integrations with external services and asynchronous messaging, including timeouts, retries, idempotency, delivery guarantees, and failure recovery. Category: 🖥️ Backend. Tags: api, queues. Maturity: stable. Install: `npx skills add sivaprasadreddy/sivalabs-agent-skills --skill external-integrations-and-messaging`
+- [observability](https://raw.githubusercontent.com/sivaprasadreddy/sivalabs-agent-skills/main/skills/observability/SKILL.md): Design application observability through structured logs, metrics, traces, correlation, health signals, and actionable operational diagnostics. Category: 🖥️ Backend. Tags: observability, logging. Maturity: stable. Goes well with: python-observability. Install: `npx skills add sivaprasadreddy/sivalabs-agent-skills --skill observability`
+- [supabase-postgres-best-practices](https://raw.githubusercontent.com/supabase/agent-skills/main/skills/supabase-postgres-best-practices/SKILL.md): Postgres schema, query, and index practices from Supabase, for any Postgres. Category: 📊 Data & Analytics. Tags: sql, postgres, performance. Maturity: stable. Install: `npx skills add supabase/agent-skills --skill supabase-postgres-best-practices`
+- [go](https://raw.githubusercontent.com/spf13/go-skills/main/go/SKILL.md): Use when the user writes, reviews, debugs, or refactors Go code — a `.go` file, `go.mod`, a Go package or web service, "golang", a goroutine or interface design question, or an error-handling decision. Not for Cobra/Viper CLI wiring (use cobra-viper), cutting a release (use go-release), reviewing a design doc or spec (use go-spec-reviewer), a Wails desktop app (use wails), or cross-filesystem moves and untrusted path segments (use fileflow-pathologize). Current through Go 1.27. Category: 🖥️ Backend. Tags: go, code-review. Maturity: stable. Install: `npx skills add spf13/go-skills --skill go`
+- [golang-api-server](https://raw.githubusercontent.com/HoangNguyen0403/agent-skills-standard/main/skills/golang/golang-api-server/SKILL.md): Build HTTP services, REST APIs, and middleware in Go. Use when building Go HTTP servers, REST APIs, or custom middleware. Category: 🖥️ Backend. Tags: go, api. Maturity: stable. Install: `npx skills add HoangNguyen0403/agent-skills-standard --skill golang-api-server`
+- [golang-database](https://raw.githubusercontent.com/HoangNguyen0403/agent-skills-standard/main/skills/golang/golang-database/SKILL.md): Implement Go database access with context, pool tuning, transaction boundaries, and repository seams. Use when building repositories, tuning `sql.DB` or `pgx`, or reviewing DB transaction flow in Go. Category: 🖥️ Backend. Tags: go, sql, postgres. Maturity: stable. Install: `npx skills add HoangNguyen0403/agent-skills-standard --skill golang-database`
+
+Install them all:
+
+```bash
+npx skills add wshobson/agents --skill api-design-principles
+npx skills add wshobson/agents --skill auth-implementation-patterns
+npx skills add docker/skills --skill docker-compose-patterns
+npx skills add sivaprasadreddy/sivalabs-agent-skills --skill external-integrations-and-messaging
+npx skills add sivaprasadreddy/sivalabs-agent-skills --skill observability
+npx skills add supabase/agent-skills --skill supabase-postgres-best-practices
+npx skills add spf13/go-skills --skill go
+npx skills add HoangNguyen0403/agent-skills-standard --skill golang-api-server
+npx skills add HoangNguyen0403/agent-skills-standard --skill golang-database
+```
