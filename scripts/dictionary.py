@@ -59,17 +59,14 @@ def parse_frontmatter(text):
         line = lines[i]
         if ":" in line and not line.startswith((" ", "\t", "#")):
             key, _, value = line.partition(":")
-            value = value.strip().strip("\"'")
-            if value in _BLOCK_SCALAR_INDICATORS:
-                # Consume following more-indented lines as the scalar value
-                block_lines = []
+            value = value.strip()
+            parts = [] if value in _BLOCK_SCALAR_INDICATORS else [value]
+            i += 1
+            while i < len(lines) and lines[i].startswith((" ", "\t")):
+                parts.append(lines[i].strip())
                 i += 1
-                while i < len(lines) and lines[i].startswith((" ", "\t")):
-                    block_lines.append(lines[i].strip())
-                    i += 1
-                fm[key.strip()] = " ".join(block_lines)
-                continue
-            fm[key.strip()] = value
+            fm[key.strip()] = " ".join(parts).strip("\"'")
+            continue
         i += 1
     if not fm.get("name") or not fm.get("description"):
         raise ValueError("frontmatter missing name or description")

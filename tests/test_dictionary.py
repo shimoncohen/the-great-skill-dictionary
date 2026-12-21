@@ -36,6 +36,12 @@ class TestFrontmatter(unittest.TestCase):
         fm = dictionary.parse_frontmatter(text)
         self.assertEqual(fm["description"], "line one line two")
 
+    def test_plain_scalar_continued_on_indented_lines(self):
+        text = "---\nname: x\ndescription: line one\n  line two\n  line three\nlicense: MIT\n---\nbody"
+        fm = dictionary.parse_frontmatter(text)
+        self.assertEqual(fm["description"], "line one line two line three")
+        self.assertEqual(fm["license"], "MIT")
+
 
 class TestTokens(unittest.TestCase):
     def test_estimate_words_times_1_3(self):
