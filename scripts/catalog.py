@@ -33,7 +33,7 @@ RELATION_KINDS = {"pairs_with", "alternative_to", "replaces", "requires"}
 # Field order of a skill file, so every file diffs the same way.
 FIELDS = ("name", "description", "category", "tags", "trigger", "agents", "maturity",
           "license", "last_edit", "cost", "repo", "source")
-OPTIONAL_FIELDS = ("relations", "kits")
+OPTIONAL_FIELDS = ("relations", "kits", "skills_sh_page")
 
 # SECURITY: the name comes from an untrusted SKILL.md and becomes a file name.
 # This is the Agent Skills spec's own rule (lowercase, digits, single hyphens),
@@ -147,6 +147,8 @@ def validate_skill(skill):
     if "kits" in skill and not (isinstance(kits, list) and kits and len(set(kits)) == len(kits)
                                 and all(isinstance(k, str) and _NAME_RE.match(k) for k in kits)):
         raise ValueError(f"kits must be a non-empty list of distinct kit names when present: {skill['name']}")
+    if skill.get("skills_sh_page", False) is not False:
+        raise ValueError(f"skills_sh_page may only be false, for a skill skills.sh has no page for: {skill['name']}")
 
 
 def validate_relations(skill):
@@ -228,12 +230,17 @@ def install_command(skill):
     return f"npx skills add {owner_repo} --skill {skill['name']}"
 
 
-def skills_sh_url(skill):
-    """The skill's skills.sh page (installs and security audits); None when it has no SKILL.md."""
+def skills_sh_page(skill):
+    """Where the skill's skills.sh page would be, whether or not skills.sh has one; None without a SKILL.md."""
     if not skill["source"]:
         return None
     owner_repo = "/".join(skill["repo"]["url"].split("/")[3:5])
-    return f"https://skills.sh/{owner_repo}/{skill['name']}".lower()  # skills.sh lowercases ids
+    return f"https://www.skills.sh/{owner_repo}/{skill['name']}".lower()  # skills.sh lowercases ids
+
+
+def skills_sh_url(skill):
+    """The link shown for the skill's skills.sh page (installs and security audits), or None."""
+    return None if skill.get("skills_sh_page") is False else skills_sh_page(skill)
 
 
 def skill_row(skill):

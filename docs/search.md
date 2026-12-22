@@ -50,7 +50,8 @@ and CI fails when any of them is out of date.
   [duplicates.md](duplicates.md)), `kits` (empty when it is in none), plus `install`: the `npx skills add` command, and
   `skills_sh`: the skill's [skills.sh](https://skills.sh) page, which shows its install count and its security audits
   from skills.sh's partners (Gen Agent Trust Hub, Socket, Snyk and others), each linking to its report. Both are
-  `null` when the skill has no `SKILL.md`.
+  `null` when the skill has no `SKILL.md`, and `skills_sh` is also `null` when skills.sh has no page for it
+  (`"skills_sh_page": false` in its file).
 - **[llms.txt](../llms.txt):** the entry point, in the [llms.txt](https://llmstxt.org/) format. It says how to
   read the catalog, lists the starter kits and lists every tag with how many skills carry it, a few tokens per tag.
 - **`llms/kits/<kit>.txt`:** a starter kit's description, its totals, one line per skill (the parent kit's first) in

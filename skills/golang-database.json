@@ -26,5 +26,6 @@
   "source": "https://raw.githubusercontent.com/HoangNguyen0403/agent-skills-standard/main/skills/golang/golang-database/SKILL.md",
   "kits": [
     "backend-go"
-  ]
+  ],
+  "skills_sh_page": false
 }
