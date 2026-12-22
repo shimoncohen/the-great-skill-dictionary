@@ -48,6 +48,12 @@ _BLOCK_SCALAR_INDICATORS = {">", ">-", ">+", "|", "|-", "|+", ""}
 # --- Text and issue-body parsing ----------------------------------------------
 
 
+def _unquote(value):
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        return value[1:-1]
+    return value
+
+
 def parse_frontmatter(text):
     m = re.match(r"\A---\s*\n(.*?)\n---\s*\n", text, re.S)
     if not m:
@@ -65,7 +71,7 @@ def parse_frontmatter(text):
             while i < len(lines) and lines[i].startswith((" ", "\t")):
                 parts.append(lines[i].strip())
                 i += 1
-            fm[key.strip()] = " ".join(parts).strip("\"'")
+            fm[key.strip()] = _unquote(" ".join(parts))
             continue
         i += 1
     if not fm.get("name") or not fm.get("description"):

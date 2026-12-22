@@ -36,6 +36,15 @@ class TestFrontmatter(unittest.TestCase):
         fm = dictionary.parse_frontmatter(text)
         self.assertEqual(fm["description"], "line one line two")
 
+    def test_unquoted_value_keeps_a_closing_quotation(self):
+        text = '---\nname: x\ndescription: Use for requests like "make a GIF."\n---\nbody'
+        self.assertEqual(dictionary.parse_frontmatter(text)["description"], 'Use for requests like "make a GIF."')
+
+    def test_quoted_value_loses_only_its_own_quotes(self):
+        text = "---\nname: 'x'\ndescription: \"Say 'hi'\"\n---\nbody"
+        fm = dictionary.parse_frontmatter(text)
+        self.assertEqual((fm["name"], fm["description"]), ("x", "Say 'hi'"))
+
     def test_plain_scalar_continued_on_indented_lines(self):
         text = "---\nname: x\ndescription: line one\n  line two\n  line three\nlicense: MIT\n---\nbody"
         fm = dictionary.parse_frontmatter(text)
