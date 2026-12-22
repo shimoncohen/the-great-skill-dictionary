@@ -21,7 +21,7 @@ A kit is a curated set of skills for one kind of work, with every install comman
 - [Office documents](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/office-documents.txt): Create, edit and read Word, PDF, PowerPoint and Excel files. 4 skills, ~610 tokens always on.
 - [Plan, test and debug](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/plan-test-debug.txt): Plan work before coding, build it test-first, debug by finding the cause, and hand tasks to subagents. 6 skills, ~140 tokens always on.
 - [Security review](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/security-review.txt): Review code changes for vulnerabilities, by reading the diff and with static analysis. 2 skills, ~240 tokens always on.
-- [Skill authoring](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/skill-authoring.txt): Find an existing agent skill, or write and test a new one. 4 skills, ~170 tokens always on.
+- [Skill authoring](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/skill-authoring.txt): Find an existing agent skill, or write and test a new one. 4 skills, ~150 tokens always on.
 
 ## Tags
 

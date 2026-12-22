@@ -12,11 +12,11 @@
   ],
   "maturity": "stable",
   "license": "MIT",
-  "last_edit": "2026-07-10",
+  "last_edit": "2026-12-22",
   "cost": {
-    "invoke": 1100,
-    "always_on": 70,
-    "measured": "2026-11"
+    "invoke": 1228,
+    "always_on": 47,
+    "measured": "2026-12"
   },
   "repo": {
     "label": "vercel-labs/skills",

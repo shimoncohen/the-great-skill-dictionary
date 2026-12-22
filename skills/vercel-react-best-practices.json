@@ -13,7 +13,7 @@
   ],
   "maturity": "stable",
   "license": "MIT",
-  "last_edit": "2026-04-14",
+  "last_edit": "2026-12-11",
   "cost": {
     "invoke": 1200,
     "always_on": 60,

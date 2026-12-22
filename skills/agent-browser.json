@@ -11,10 +11,10 @@
   ],
   "maturity": "stable",
   "license": "Apache-2.0",
-  "last_edit": "2026-11-13",
+  "last_edit": "2026-12-21",
   "cost": {
-    "invoke": 614,
-    "always_on": 176,
+    "invoke": 668,
+    "always_on": 164,
     "measured": "2026-12"
   },
   "repo": {
