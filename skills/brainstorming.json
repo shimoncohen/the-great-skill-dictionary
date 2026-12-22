@@ -15,8 +15,8 @@
   "license": "MIT",
   "last_edit": "2026-07-10",
   "cost": {
-    "invoke": 3500,
-    "always_on": 40,
+    "invoke": 4086,
+    "always_on": 44,
     "measured": "2026-12"
   },
   "repo": {

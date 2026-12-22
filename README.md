@@ -80,9 +80,9 @@ A kit is a set of skills for one kind of work, picked so they work together with
 | [DevOps](llms/kits/devops.txt) | Containers, CI pipelines and infrastructure as code | docker-compose-patterns, github-actions-templates, terraform-style-guide | ~3.9k / ~140 |
 | [Frontend](llms/kits/frontend.txt) | Design, build, review and test web interfaces | frontend-design, vercel-react-best-practices, web-artifacts-builder, web-design-guidelines, webapp-testing | ~4.8k / ~220 |
 | [Office documents](llms/kits/office-documents.txt) | Create, edit and read Word, PDF, PowerPoint and Excel files | docx, pdf, pptx, xlsx | ~10k / ~610 |
-| [Plan, test and debug](llms/kits/plan-test-debug.txt) | Plan work before coding, build it test-first, debug by finding the cause, and hand tasks to subagents | brainstorming, dispatching-parallel-agents, subagent-driven-development, systematic-debugging, test-driven-development, writing-plans | ~14k / ~140 |
+| [Plan, test and debug](llms/kits/plan-test-debug.txt) | Plan work before coding, build it test-first, debug by finding the cause, and hand tasks to subagents | brainstorming, dispatching-parallel-agents, subagent-driven-development, systematic-debugging, test-driven-development, writing-plans | ~15k / ~140 |
 | [Security review](llms/kits/security-review.txt) | Review code changes for vulnerabilities, by reading the diff and with static analysis | differential-review, semgrep | ~4.2k / ~240 |
-| [Skill authoring](llms/kits/skill-authoring.txt) | Find an existing agent skill, or write and test a new one | find-skills, skill-creator, test-driven-development, writing-skills | ~13k / ~170 |
+| [Skill authoring](llms/kits/skill-authoring.txt) | Find an existing agent skill, or write and test a new one | find-skills, skill-creator, test-driven-development, writing-skills | ~13k / ~150 |
 
 ## Categories
 
@@ -124,7 +124,7 @@ Process discipline for day-to-day development: brainstorming, planning, TDD, deb
 
 | Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo | Install |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| brainstorming | Turns ideas into validated designs through collaborative dialogue before any code | auto | ✅ any | ~3.5k / ~40 | stable | MIT | 2026-07-10 | [obra/superpowers](https://github.com/obra/superpowers) | `npx skills add obra/superpowers --skill brainstorming` |
+| brainstorming | Turns ideas into validated designs through collaborative dialogue before any code | auto | ✅ any | ~4.1k / ~40 | stable | MIT | 2026-07-10 | [obra/superpowers](https://github.com/obra/superpowers) | `npx skills add obra/superpowers --skill brainstorming` |
 | karpathy-guidelines | Behavioral guardrails against common LLM coding mistakes: overcomplication, non-surgical edits | auto | ✅ any | ~480 / ~40 | stable | — | 2026-04-20 | [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) | `npx skills add forrestchang/andrej-karpathy-skills --skill karpathy-guidelines` |
 | ponytail-lite | Single AGENTS.md that stops agents over-engineering — think like a lazy senior dev. Lite, plugin-free fork of ponytail | always-on | ✅ any | ~540 / ~540 | stable | MIT | 2026-06-28 | [ilindaniel/ponytail-lite](https://github.com/ilindaniel/ponytail-lite) | see repo |
 | systematic-debugging | Root-cause-first debugging discipline; forbids guess-and-check fixes | auto | ✅ any | ~1.9k / ~20 | stable | MIT | 2026-07-10 | [obra/superpowers](https://github.com/obra/superpowers) | `npx skills add obra/superpowers --skill systematic-debugging` |
@@ -151,7 +151,7 @@ Visual design quality, UI component work, and frontend best practices.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | frontend-design | Produces distinctive, production-grade frontend interfaces instead of generic AI styling | auto | ✅ any | ~2k / ~40 | stable | Apache-2.0 | 2026-09-03 | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | `npx skills add anthropics/skills --skill frontend-design` |
 | slack-gif-creator | Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like "make me a GIF of X doing Y for Slack | auto | CC | ~1.4k / ~50 | stable | — | 2026-04-20 | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator) | `npx skills add anthropics/skills --skill slack-gif-creator` |
-| vercel-react-best-practices | React and Next.js performance patterns from the Vercel team | auto | ✅ any | ~1.2k / ~60 | stable | MIT | 2026-04-14 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices) | `npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices` |
+| vercel-react-best-practices | React and Next.js performance patterns from the Vercel team | auto | ✅ any | ~1.2k / ~60 | stable | MIT | 2026-12-11 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices) | `npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices` |
 | web-design-guidelines | Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against best practices" | auto | ✅ any | ~330 / ~40 | stable | — | 2026-11-09 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) | `npx skills add vercel-labs/agent-skills --skill web-design-guidelines` |
 
 *Token counts approximate, measured as of 2026-12.*
@@ -275,7 +275,7 @@ Recurring tasks, background workers, and scheduled agent runs.
 
 | Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo | Install |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| agent-browser | Browser automation CLI for agents: navigate, fill forms, click, screenshot, extract | auto | CC | ~610 / ~180 | stable | Apache-2.0 | 2026-11-13 | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser/tree/main/skills/agent-browser) | `npx skills add vercel-labs/agent-browser --skill agent-browser` |
+| agent-browser | Browser automation CLI for agents: navigate, fill forms, click, screenshot, extract | auto | CC | ~670 / ~160 | stable | Apache-2.0 | 2026-12-21 | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser/tree/main/skills/agent-browser) | `npx skills add vercel-labs/agent-browser --skill agent-browser` |
 | playwright-cli | Automates browser interactions and web testing through the Playwright CLI | auto | CC · CP | ~2.8k / ~20 | stable | Apache-2.0 | 2026-12-10 | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli/tree/main/skills/playwright-cli) | `npx skills add microsoft/playwright-cli --skill playwright-cli` |
 
 *Token counts approximate, measured as of 2026-12.*
@@ -297,11 +297,11 @@ Skills for making skills: skill/plugin/agent development and skill discovery.
 
 | Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo | Install |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| find-skills | Discovers and installs skills from the open ecosystem when you ask "how do I X" | auto | ✅ any | ~1.1k / ~70 | stable | MIT | 2026-07-10 | [vercel-labs/skills](https://github.com/vercel-labs/skills/tree/main/skills/find-skills) | `npx skills add vercel-labs/skills --skill find-skills` |
+| find-skills | Discovers and installs skills from the open ecosystem when you ask "how do I X" | auto | ✅ any | ~1.2k / ~50 | stable | MIT | 2026-12-22 | [vercel-labs/skills](https://github.com/vercel-labs/skills/tree/main/skills/find-skills) | `npx skills add vercel-labs/skills --skill find-skills` |
 | skill-creator | Guides creating, structuring, and packaging new skills | auto | ✅ any | ~6.8k / ~60 | stable | Apache-2.0 | 2026-04-20 | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/skill-creator) | `npx skills add anthropics/skills --skill skill-creator` |
 | writing-skills | Best practices for authoring and testing skills, TDD-style | auto | ✅ any | ~3.1k / ~20 | stable | MIT | 2026-07-10 | [obra/superpowers](https://github.com/obra/superpowers) | `npx skills add obra/superpowers --skill writing-skills` |
 
-*Token counts approximate, measured as of 2026-11.*
+*Token counts approximate, measured as of 2026-12.*
 
 ## 🔍 Research
 

@@ -2,7 +2,7 @@
 
 Plan work before coding, build it test-first, debug by finding the cause, and hand tasks to subagents.
 
-6 skills, ~140 tokens always on and ~14k if every skill is invoked:
+6 skills, ~140 tokens always on and ~15k if every skill is invoked:
 
 - [brainstorming](https://raw.githubusercontent.com/obra/superpowers/main/skills/brainstorming/SKILL.md): Turns ideas into validated designs through collaborative dialogue before any code. Category: 🛠️ Engineering Workflow. Tags: planning, design-docs, requirements. Maturity: stable. Requires: writing-plans. Install: `npx skills add obra/superpowers --skill brainstorming`
 - [dispatching-parallel-agents](https://raw.githubusercontent.com/obra/superpowers/main/skills/dispatching-parallel-agents/SKILL.md): Splits two or more independent tasks across parallel agents. Category: 🤖 Agents & Orchestration. Tags: subagents, parallel-work. Maturity: stable. Install: `npx skills add obra/superpowers --skill dispatching-parallel-agents`

@@ -420,8 +420,8 @@
         "test-driven-development",
         "writing-plans"
       ],
-      "always_on": 140,
-      "invoke": 14330,
+      "always_on": 144,
+      "invoke": 14916,
       "install": [
         "npx skills add obra/superpowers --skill brainstorming",
         "npx skills add obra/superpowers --skill dispatching-parallel-agents",
@@ -468,8 +468,8 @@
         "test-driven-development",
         "writing-skills"
       ],
-      "always_on": 170,
-      "invoke": 12900,
+      "always_on": 147,
+      "invoke": 13028,
       "install": [
         "npx skills add vercel-labs/skills --skill find-skills",
         "npx skills add anthropics/skills --skill skill-creator",
@@ -492,10 +492,10 @@
       ],
       "maturity": "stable",
       "license": "Apache-2.0",
-      "last_edit": "2026-11-13",
+      "last_edit": "2026-12-21",
       "cost": {
-        "invoke": 614,
-        "always_on": 176,
+        "invoke": 668,
+        "always_on": 164,
         "measured": "2026-12"
       },
       "repo": {
@@ -626,8 +626,8 @@
       "license": "MIT",
       "last_edit": "2026-07-10",
       "cost": {
-        "invoke": 3500,
-        "always_on": 40,
+        "invoke": 4086,
+        "always_on": 44,
         "measured": "2026-12"
       },
       "repo": {
@@ -1116,11 +1116,11 @@
       ],
       "maturity": "stable",
       "license": "MIT",
-      "last_edit": "2026-07-10",
+      "last_edit": "2026-12-22",
       "cost": {
-        "invoke": 1100,
-        "always_on": 70,
-        "measured": "2026-11"
+        "invoke": 1228,
+        "always_on": 47,
+        "measured": "2026-12"
       },
       "repo": {
         "label": "vercel-labs/skills",
@@ -2264,7 +2264,7 @@
       ],
       "maturity": "stable",
       "license": "MIT",
-      "last_edit": "2026-04-14",
+      "last_edit": "2026-12-11",
       "cost": {
         "invoke": 1200,
         "always_on": 60,
