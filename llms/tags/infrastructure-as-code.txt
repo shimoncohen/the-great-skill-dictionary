@@ -1,5 +1,6 @@
 # Skills tagged infrastructure-as-code
 
-1 skill:
+2 skills:
 
 - [terraform-style-guide](https://raw.githubusercontent.com/hashicorp/agent-skills/main/plugins/terraform/skills/terraform-style-guide/SKILL.md): HashiCorp's official HCL style conventions for writing and reviewing Terraform. Category: ☁️ DevOps & Cloud. Tags: terraform, infrastructure-as-code, code-review. Maturity: stable. Install: `npx skills add hashicorp/agent-skills --skill terraform-style-guide`
+- [terraform-test](https://raw.githubusercontent.com/hashicorp/agent-skills/main/plugins/terraform/skills/terraform-test/SKILL.md): Comprehensive guide for writing and running Terraform tests. Use when creating test files (.tftest.hcl), writing test scenarios with run blocks, validating infrastructure behavior with assertions, mocking providers and data sources, testing module outputs and resource configurations, or troubleshooting Terraform test syntax and execution. Category: ☁️ DevOps & Cloud. Tags: terraform, infrastructure-as-code, unit-testing. Maturity: stable. Install: `npx skills add hashicorp/agent-skills --skill terraform-test`

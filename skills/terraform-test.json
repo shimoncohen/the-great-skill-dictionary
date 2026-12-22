@@ -1,0 +1,30 @@
+{
+  "name": "terraform-test",
+  "description": "Comprehensive guide for writing and running Terraform tests. Use when creating test files (.tftest.hcl), writing test scenarios with run blocks, validating infrastructure behavior with assertions, mocking providers and data sources, testing module outputs and resource configurations, or troubleshooting Terraform test syntax and execution",
+  "category": "☁️ DevOps & Cloud",
+  "tags": [
+    "terraform",
+    "infrastructure-as-code",
+    "unit-testing"
+  ],
+  "trigger": "auto",
+  "agents": [
+    "✅ any"
+  ],
+  "maturity": "stable",
+  "license": "MPL-2.0",
+  "last_edit": "2026-08-10",
+  "cost": {
+    "invoke": 1876,
+    "always_on": 57,
+    "measured": "2026-12"
+  },
+  "repo": {
+    "label": "hashicorp/agent-skills",
+    "url": "https://github.com/hashicorp/agent-skills/tree/main/plugins/terraform/skills/terraform-test"
+  },
+  "source": "https://raw.githubusercontent.com/hashicorp/agent-skills/main/plugins/terraform/skills/terraform-test/SKILL.md",
+  "kits": [
+    "devops"
+  ]
+}
