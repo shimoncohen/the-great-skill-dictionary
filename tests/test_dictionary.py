@@ -13,6 +13,7 @@ import kits
 import outputs
 import related
 import relations
+import skills_sh
 
 
 class TestFrontmatter(unittest.TestCase):
@@ -1051,8 +1052,18 @@ class TestIndexAndLlms(unittest.TestCase):
     def test_index_links_the_lowercased_skills_sh_page_when_installable(self):
         skills = [_skill(url="https://github.com/Ab/Repo/tree/main/alpha"), _skill("bare", source=None)]
         index = json.loads(catalog.render_index(skills))
-        self.assertEqual(index["skills"][0]["skills_sh"], "https://skills.sh/ab/repo/alpha")
+        self.assertEqual(index["skills"][0]["skills_sh"], "https://www.skills.sh/ab/repo/alpha")
         self.assertIsNone(index["skills"][1]["skills_sh"])
+
+    def test_index_hides_the_skills_sh_link_of_a_skill_without_a_page(self):
+        index = json.loads(catalog.render_index([_skill(skills_sh_page=False)]))
+        self.assertIsNone(index["skills"][0]["skills_sh"])
+        self.assertNotIn("skills_sh_page", index["skills"][0])
+
+    def test_skills_sh_page_may_only_be_false(self):
+        catalog.validate_skill(_skill(skills_sh_page=False))
+        with self.assertRaisesRegex(ValueError, "skills_sh_page"):
+            catalog.validate_skill(_skill(skills_sh_page=True))
 
     def test_llms_index_lists_every_tag_with_its_count(self):
         text = outputs.render_llms(self.skills())
@@ -1148,7 +1159,7 @@ class TestFind(unittest.TestCase):
 
     def test_hit_links_skills_sh_only_when_installable(self):
         index = json.loads(catalog.render_index([_skill(), _skill("bare", source=None)]))["skills"]
-        self.assertIn("   installs and security audits: https://skills.sh/a/r/alpha", find.format_hit(1, index[0]))
+        self.assertIn("   installs and security audits: https://www.skills.sh/a/r/alpha", find.format_hit(1, index[0]))
         self.assertNotIn("skills.sh", find.format_hit(1, index[1]))
 
     def test_main_exit_codes_and_json(self):
@@ -1572,3 +1583,23 @@ class TestKitOutputs(unittest.TestCase):
         with mock.patch.object(kits, "load_kits", return_value=[_kit("web")]):
             with self.assertRaisesRegex(ValueError, "kit web has no skills"):
                 outputs.kit_summaries([_skill()])
+
+
+class TestSkillsShCheck(unittest.TestCase):
+    def test_reports_a_shown_link_whose_page_is_missing(self):
+        lines = skills_sh.report([_skill()], lambda url: False)
+        self.assertEqual(lines, ["alpha: https://www.skills.sh/a/r/alpha is a missing page; "
+                                 'set "skills_sh_page": false in skills/alpha.json'])
+
+    def test_reports_a_hidden_link_whose_page_now_exists(self):
+        lines = skills_sh.report([_skill(skills_sh_page=False)], lambda url: True)
+        self.assertEqual(lines, ["alpha: https://www.skills.sh/a/r/alpha now exists; "
+                                 'remove "skills_sh_page" from skills/alpha.json'])
+
+    def test_says_nothing_when_pages_match_or_cannot_be_read(self):
+        skills = [_skill(), _skill("beta", skills_sh_page=False), _skill("bare", source=None)]
+        self.assertEqual(skills_sh.report(skills, lambda url: url.endswith("alpha") or None), [])
+
+    def test_a_page_with_the_noindex_tag_is_missing(self):
+        self.assertFalse(skills_sh.is_real_page('<meta name="robots" content="noindex, follow"/>'))
+        self.assertTrue(skills_sh.is_real_page("<title>alpha</title>"))

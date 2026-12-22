@@ -33,5 +33,6 @@
   ],
   "kits": [
     "backend-rust"
-  ]
+  ],
+  "skills_sh_page": false
 }
