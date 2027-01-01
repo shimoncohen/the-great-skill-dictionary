@@ -4,7 +4,7 @@ Rust backends with Tokio, Axum and SQLx, on top of the Backend kit.
 
 It builds on the [Backend](https://raw.githubusercontent.com/shimoncohen/the-great-skill-dictionary/main/llms/kits/backend.txt) kit, whose skills come first below and install with it.
 
-9 skills, ~520 tokens always on and ~6.1k if every skill is invoked:
+9 skills, ~520 tokens always on and ~6.2k if every skill is invoked:
 
 - [api-design-principles](https://raw.githubusercontent.com/wshobson/agents/main/plugins/backend-development/skills/api-design-principles/SKILL.md): Master REST and GraphQL API design principles to build intuitive, scalable, and maintainable APIs that delight developers. Use when designing new APIs, reviewing API specifications, or establishing API design standards. Category: 🖥️ Backend. Tags: api, graphql. Maturity: stable. Install: `npx skills add wshobson/agents --skill api-design-principles`
 - [auth-implementation-patterns](https://raw.githubusercontent.com/wshobson/agents/main/plugins/developer-essentials/skills/auth-implementation-patterns/SKILL.md): Master authentication and authorization patterns including JWT, OAuth2, session management, and RBAC to build secure, scalable access control systems. Use when implementing auth systems, securing APIs, or debugging security issues. Category: 🖥️ Backend. Tags: auth, api. Maturity: stable. Install: `npx skills add wshobson/agents --skill auth-implementation-patterns`

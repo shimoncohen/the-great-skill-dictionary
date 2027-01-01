@@ -12,11 +12,11 @@
   ],
   "maturity": "stable",
   "license": "MIT",
-  "last_edit": "2026-05-22",
+  "last_edit": "2026-12-24",
   "cost": {
-    "invoke": 471,
+    "invoke": 500,
     "always_on": 35,
-    "measured": "2026-12"
+    "measured": "2027-01"
   },
   "repo": {
     "label": "wshobson/agents",
