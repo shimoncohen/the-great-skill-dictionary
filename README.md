@@ -76,7 +76,7 @@ A kit is a set of skills for one kind of work, picked so they work together with
 | [Backend: Java](llms/kits/backend-java.txt) | Java backends with Spring Boot, Hibernate and Spring Security, on top of the Backend kit | java-hibernate-jpa, java-springboot, spring-security, plus Backend's | ~7k / ~540 |
 | [Backend: Node](llms/kits/backend-node.txt) | Node.js backends in TypeScript with NestJS or Fastify and Prisma, on top of the Backend kit | fastify-typescript, nestjs-expert, prisma-patterns, plus Backend's | ~9.6k / ~530 |
 | [Backend: Python](llms/kits/backend-python.txt) | Python backends with FastAPI or Django, on top of the Backend kit | django-perf-review, fastapi-templates, python-observability, plus Backend's | ~8.2k / ~460 |
-| [Backend: Rust](llms/kits/backend-rust.txt) | Rust backends with Tokio, Axum and SQLx, on top of the Backend kit | rc-axum, rc-sqlx, rust-async-patterns, plus Backend's | ~6.1k / ~520 |
+| [Backend: Rust](llms/kits/backend-rust.txt) | Rust backends with Tokio, Axum and SQLx, on top of the Backend kit | rc-axum, rc-sqlx, rust-async-patterns, plus Backend's | ~6.2k / ~520 |
 | [DevOps](llms/kits/devops.txt) | Containers, CI pipelines and infrastructure as code | docker-compose-patterns, github-actions-templates, terraform-style-guide | ~3.9k / ~140 |
 | [Frontend](llms/kits/frontend.txt) | Design, build, review and test web interfaces | frontend-design, vercel-react-best-practices, web-artifacts-builder, web-design-guidelines, webapp-testing | ~4.8k / ~220 |
 | [Office documents](llms/kits/office-documents.txt) | Create, edit and read Word, PDF, PowerPoint and Excel files | docx, pdf, pptx, xlsx | ~10k / ~610 |
@@ -189,10 +189,10 @@ Server-side work: APIs, auth, databases, messaging and observability, in any lan
 | python-observability | Python observability patterns including structured logging, metrics, and distributed tracing. Use when adding logging, implementing metrics collection, setting up tracing, or debugging production systems | auto | ✅ any | ~980 / ~30 | stable | MIT | 2026-10-30 | [wshobson/agents](https://github.com/wshobson/agents/tree/main/plugins/python-development/skills/python-observability) | `npx skills add wshobson/agents --skill python-observability` |
 | rc-axum | Implements and reviews Axum 0.8+ APIs in Rust — routing, State, extractors, Tower middleware, typed errors, WebSockets, CORS, timeouts, hardening. Use when building or changing Axum backends, handlers, middleware, or WS endpoints. Do not use for SvelteKit (rc-sveltekit), the SQLx data layer alone (rc-sqlx), or Rust language idioms (rc-rust) | auto | ✅ any | ~610 / ~60 | beta | MIT | 2026-08-06 | [rodolfochicone/rc-project](https://github.com/rodolfochicone/rc-project/tree/main/skills/stacks/rc-axum) | `npx skills add rodolfochicone/rc-project --skill rc-axum` |
 | rc-sqlx | Implements and reviews SQLx 0.8+ with PostgreSQL in Rust — PgPool, query/query_as, bind parameters, transactions, migrations, compile-time macros, database tests. Use when writing or changing SQLx/Postgres access from Rust. Do not use for Axum routing alone (rc-axum), SvelteKit (rc-sveltekit), Rust idioms (rc-rust), or non-Rust ORMs | auto | ✅ any | ~540 / ~60 | beta | MIT | 2026-08-06 | [rodolfochicone/rc-project](https://github.com/rodolfochicone/rc-project/tree/main/skills/stacks/rc-sqlx) | `npx skills add rodolfochicone/rc-project --skill rc-sqlx` |
-| rust-async-patterns | Master Rust async programming with Tokio, async traits, error handling, and concurrent patterns. Use when building async Rust applications, implementing concurrent systems, or debugging async code | auto | ✅ any | ~470 / ~40 | stable | MIT | 2026-05-22 | [wshobson/agents](https://github.com/wshobson/agents/tree/main/plugins/systems-programming/skills/rust-async-patterns) | `npx skills add wshobson/agents --skill rust-async-patterns` |
+| rust-async-patterns | Master Rust async programming with Tokio, async traits, error handling, and concurrent patterns. Use when building async Rust applications, implementing concurrent systems, or debugging async code | auto | ✅ any | ~500 / ~40 | stable | MIT | 2026-12-24 | [wshobson/agents](https://github.com/wshobson/agents/tree/main/plugins/systems-programming/skills/rust-async-patterns) | `npx skills add wshobson/agents --skill rust-async-patterns` |
 | spring-security | Configure, test and review Spring Security 6/7 in Spring Boot 3/4 apps: SecurityFilterChain lambda DSL, method security, OAuth2 resource server with JWT, OIDC login, CSRF/CORS, password encoding, headers, actuator protection, and MockMvc security tests. Use when adding or auditing authentication and authorization | auto | ✅ any | ~760 / ~60 | stable | MIT | 2026-10-22 | [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/main/skills/spring-security) | `npx skills add github/awesome-copilot --skill spring-security` |
 
-*Token counts approximate, measured as of 2026-12.*
+*Token counts approximate, measured as of 2027-01.*
 
 ## 📱 Mobile
 
@@ -243,7 +243,7 @@ CI/CD, containers, infrastructure as code, and cloud operations.
 | Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo | Install |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | docker-compose-patterns | Creates, changes, and debugs Docker Compose setups, with a compose validation script | auto | ✅ any | ~1.8k / ~70 | stable | Apache-2.0 | 2026-12-07 | [docker/skills](https://github.com/docker/skills/tree/main/skills/docker-compose-patterns) | `npx skills add docker/skills --skill docker-compose-patterns` |
-| github-actions-templates | Production-ready GitHub Actions workflows for testing, building, and deploying | auto | ✅ any | ~950 / ~40 | stable | MIT | 2026-09-29 | [wshobson/agents](https://github.com/wshobson/agents/tree/main/plugins/cicd-automation/skills/github-actions-templates) | `npx skills add wshobson/agents --skill github-actions-templates` |
+| github-actions-templates | Production-ready GitHub Actions workflows for testing, building, and deploying | auto | ✅ any | ~950 / ~40 | stable | MIT | 2026-12-23 | [wshobson/agents](https://github.com/wshobson/agents/tree/main/plugins/cicd-automation/skills/github-actions-templates) | `npx skills add wshobson/agents --skill github-actions-templates` |
 | terraform-style-guide | HashiCorp's official HCL style conventions for writing and reviewing Terraform | auto | ✅ any | ~1.2k / ~30 | stable | MPL-2.0 | 2026-08-10 | [hashicorp/agent-skills](https://github.com/hashicorp/agent-skills/tree/main/plugins/terraform/skills/terraform-style-guide) | `npx skills add hashicorp/agent-skills --skill terraform-style-guide` |
 
 *Token counts approximate, measured as of 2026-12.*
@@ -297,11 +297,11 @@ Skills for making skills: skill/plugin/agent development and skill discovery.
 
 | Skill | Description | Trigger | Agents | Cost ~(invoke / always-on) | Maturity | License | Last edit | Repo | Install |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| find-skills | Discovers and installs skills from the open ecosystem when you ask "how do I X" | auto | ✅ any | ~1.2k / ~50 | stable | MIT | 2026-12-22 | [vercel-labs/skills](https://github.com/vercel-labs/skills/tree/main/skills/find-skills) | `npx skills add vercel-labs/skills --skill find-skills` |
+| find-skills | Discovers and installs skills from the open ecosystem when you ask "how do I X" | auto | ✅ any | ~1.3k / ~50 | stable | MIT | 2026-12-29 | [vercel-labs/skills](https://github.com/vercel-labs/skills/tree/main/skills/find-skills) | `npx skills add vercel-labs/skills --skill find-skills` |
 | skill-creator | Guides creating, structuring, and packaging new skills | auto | ✅ any | ~6.8k / ~60 | stable | Apache-2.0 | 2026-04-20 | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/skill-creator) | `npx skills add anthropics/skills --skill skill-creator` |
 | writing-skills | Best practices for authoring and testing skills, TDD-style | auto | ✅ any | ~3.1k / ~20 | stable | MIT | 2026-07-10 | [obra/superpowers](https://github.com/obra/superpowers) | `npx skills add obra/superpowers --skill writing-skills` |
 
-*Token counts approximate, measured as of 2026-12.*
+*Token counts approximate, measured as of 2027-01.*
 
 ## 🔍 Research
 
